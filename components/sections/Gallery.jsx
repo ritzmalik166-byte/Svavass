@@ -1,114 +1,108 @@
-'use client';
+import { Fragment } from "react";
+import { sx } from "@/lib/sx";
 
-import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { images } from '@/lib/images';
-import { gallery } from '@/lib/site';
-import Icon from '../Icon';
-import Reveal from '../Reveal';
-import { Kicker } from '../ui';
-
-export default function Gallery() {
-  const dialogRef = useRef(null);
-  const [index, setIndex] = useState(null);
-  const total = gallery.length;
-
-  const openAt = (i) => {
-    setIndex(i);
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
-  const step = useCallback((dir) => setIndex((i) => (i + dir + total) % total), [total]);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const onKey = (e) => {
-      if (e.key === 'ArrowRight') step(1);
-      if (e.key === 'ArrowLeft') step(-1);
-    };
-    const onClose = () => {
-      setIndex(null);
-      document.body.style.overflow = '';
-    };
-    dialog.addEventListener('keydown', onKey);
-    dialog.addEventListener('close', onClose);
-    return () => {
-      dialog.removeEventListener('keydown', onKey);
-      dialog.removeEventListener('close', onClose);
-    };
-  }, [step]);
-
-  useEffect(() => {
-    if (index !== null) document.body.style.overflow = 'hidden';
-  }, [index]);
-
-  const item = index !== null ? gallery[index] : null;
-
+export default function Gallery({ v }) {
   return (
-    <section id="gallery" className="section gallery" aria-labelledby="gallery-title">
-      <div className="container">
-        <div className="section-head">
-          <div>
-            <Kicker>Gallery</Kicker>
-            <h2 id="gallery-title">
-              Small moments, <em>every day</em>
-            </h2>
-          </div>
-          <p className="section-head-note">Select any photograph to view it larger.</p>
+    <section
+      id="gallery"
+      className="pattern light"
+      style={{
+        backgroundColor: "#194339",
+        color: "#FFFFFF",
+        padding: "clamp(72px, 8vw, 120px) 0",
+      }}
+    >
+      <div className="wrap g">
+        <div style={{ gridColumn: "1 / span 7" }}>
+          <p
+            style={{
+              margin: "0",
+              fontSize: "0.72em",
+              fontWeight: "700",
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: "#CDB27A",
+            }}
+          >
+            The gallery
+          </p>
+          <h2
+            className="reveal"
+            style={{
+              margin: "18px 0 0",
+              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontWeight: "400",
+              fontSize: "clamp(2em, 3.2vw, 3em)",
+              lineHeight: "1.1",
+              color: "#FFFFFF",
+            }}
+          >
+            A Closer Look at Life Here
+          </h2>
         </div>
-
-        <ul className="gallery-grid">
-          {gallery.map((g, i) => (
-            <Reveal as="li" key={g.img} className={`gallery-item ${g.wide ? 'is-wide' : ''} ${g.tall ? 'is-tall' : ''}`} delay={(i % 4) * 60}>
-              <button type="button" className="gallery-btn" onClick={() => openAt(i)} aria-label={`View larger: ${g.alt}`}>
-                <Image
-                  src={images[g.img]}
-                  alt={g.alt}
-                  sizes={g.wide ? '(max-width: 700px) 100vw, 50vw' : '(max-width: 700px) 50vw, 25vw'}
-                  placeholder="blur"
-                />
-                <span className="gallery-zoom" aria-hidden="true">
-                  <Icon name="expand" size={20} />
-                </span>
+        <div
+          role="group"
+          aria-label="Filter the gallery"
+          style={{
+            gridColumn: "1 / -1",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+          }}
+        >
+          {v.galFilters.map((f, i) => (
+            <Fragment key={i}>
+              <button
+                type="button"
+                aria-pressed={f.pressed}
+                onClick={f.go}
+                style={sx(f.style)}
+              >
+                {f.name}
               </button>
-            </Reveal>
+            </Fragment>
           ))}
-        </ul>
-        <p className="fine-print">Photographs are representative of the intended lifestyle.</p>
+        </div>
+        <div
+          aria-live="polite"
+          style={{
+            gridColumn: "1 / -1",
+            display: "grid",
+            gridTemplateColumns:
+              "repeat(auto-fill, minmax(min(300px, 100%), 1fr))",
+            gap: "24px",
+          }}
+        >
+          {v.galItems.map((gi, i) => (
+            <Fragment key={i}>
+              <figure style={{ margin: "0", animation: "fadein .45s ease" }}>
+                <div
+                  className="zoom"
+                  style={{
+                    aspectRatio: "4 / 3",
+                    overflow: "hidden",
+                    borderRadius: "28px 28px 0 0",
+                    background: "#3C4A45",
+                  }}
+                >
+                  <img src={gi.img} alt={gi.alt} style={sx(gi.imgStyle)} />
+                </div>
+                <figcaption
+                  style={{
+                    marginTop: "10px",
+                    fontSize: "0.78em",
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "#CDB27A",
+                  }}
+                >
+                  {gi.cat}
+                </figcaption>
+              </figure>
+            </Fragment>
+          ))}
+        </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        className="lightbox"
-        aria-label="Image viewer"
-        onClick={(e) => e.target === dialogRef.current && close()}
-      >
-        {item && (
-          <div className="lightbox-inner">
-            <figure className="lightbox-figure">
-              <div className="lightbox-img">
-                <Image src={images[item.img]} alt={item.alt} fill sizes="90vw" placeholder="blur" />
-              </div>
-              <figcaption>
-                <span>{item.alt}</span>
-                <span className="lightbox-count" aria-live="polite">
-                  {index + 1} / {total}
-                </span>
-              </figcaption>
-            </figure>
-            <button type="button" className="lightbox-btn lightbox-prev" onClick={() => step(-1)} aria-label="Previous image">
-              <Icon name="arrowLeft" />
-            </button>
-            <button type="button" className="lightbox-btn lightbox-next" onClick={() => step(1)} aria-label="Next image">
-              <Icon name="arrow" />
-            </button>
-            <button type="button" className="lightbox-btn lightbox-close" onClick={close} aria-label="Close image viewer" autoFocus>
-              <Icon name="close" />
-            </button>
-          </div>
-        )}
-      </dialog>
     </section>
   );
 }
