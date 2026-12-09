@@ -30,7 +30,7 @@ export default function Estate({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
@@ -83,7 +83,7 @@ export default function Estate({ v }) {
                   <button
                     type="button"
                     aria-pressed={p.pressed}
-                    onMouseEnter={p.show}
+                    onMouseEnter={p.hover}
                     onFocus={p.show}
                     onClick={p.show}
                     style={sx(p.rowStyle)}
@@ -107,134 +107,147 @@ export default function Estate({ v }) {
             position: "relative",
           }}
         >
-          <div
-            style={{
-              position: "relative",
-              aspectRatio: "1448 / 1086",
-              borderRadius: "18px",
-              overflow: "hidden",
-              boxShadow: "0 18px 40px rgba(0, 0, 0, 0.28)",
-            }}
-          >
-            <div className="zoomwrap" style={sx(v.zoomStyle)}>
-              <img
-                src="/assets/estate-map.jpg"
-                alt="Illustrated bird’s-eye map of the estate: the clubhouse and pool, three low-rise towers, the lotus pond with a yoga pavilion, flower and herb gardens, the amphitheatre and lawn, the temple, sports courts with a putting green, and a water body lined with cabanas, all ringed by a walking path inside a gated wall"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: "block",
-                }}
-              />
-              {v.places.map((p, i) => (
-                <Fragment key={i}>
-                  <button
-                    type="button"
-                    aria-label={p.label}
-                    aria-pressed={p.pressed}
-                    onMouseEnter={p.show}
-                    onFocus={p.show}
-                    onClick={p.show}
-                    className="pin"
-                    style={sx(p.pinStyle)}
-                  >
-                    {p.n}
-                  </button>
-                </Fragment>
-              ))}
-            </div>
-          </div>
-          {v.hasActive && (
-            <>
-              <div
-                className="map-card"
-                role="region"
-                aria-label={v.active.label}
-                style={sx(v.cardStyle)}
-              >
-                <div
+          <div style={{ position: "relative" }}>
+            <div
+              style={{
+                position: "relative",
+                aspectRatio: "1448 / 1086",
+                borderRadius: "18px",
+                overflow: "hidden",
+                boxShadow: "0 18px 40px rgba(0, 0, 0, 0.28)",
+              }}
+            >
+              <div className="zoomwrap" style={sx(v.zoomStyle)}>
+                <img
+                  src="/assets/estate-map.jpg"
+                  alt="Illustrated bird’s-eye map of the estate: the clubhouse and pool, three low-rise towers, the lotus pond with a yoga pavilion, flower and herb gardens, the amphitheatre and lawn, the temple, sports courts with a putting green, and a water body lined with cabanas, all ringed by a walking path inside a gated wall"
                   style={{
-                    position: "relative",
-                    aspectRatio: "4 / 3",
-                    overflow: "hidden",
-                    borderRadius: "10px",
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
                   }}
-                >
-                  <img
-                    src={v.active.img}
-                    alt={v.active.alt}
-                    style={sx(
-                      `width: 100%; height: 100%; object-fit: cover; object-position: ${v.active.pos}; display: block`,
-                    )}
-                  />
-                </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    justifyContent: "space-between",
-                    gap: "8px",
-                    marginTop: "12px",
-                  }}
-                >
-                  <p
-                    style={{
-                      margin: "0",
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
-                      fontSize: "1.1em",
-                      lineHeight: "1.2",
-                      color: "#194339",
-                    }}
-                  >
-                    {v.active.title}
-                  </p>
-                  <button
-                    type="button"
-                    aria-label="Close preview"
-                    onClick={v.clearPlace}
-                    style={{
-                      flex: "0 0 36px",
-                      width: "36px",
-                      height: "36px",
-                      margin: "-6px -6px 0 0",
-                      border: "0",
-                      borderRadius: "50%",
-                      background: "#F1EBDF",
-                      color: "#194339",
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <svg
-                      aria-hidden="true"
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
+                />
+                {v.places.map((p, i) => (
+                  <Fragment key={i}>
+                    <button
+                      type="button"
+                      aria-label={p.label}
+                      aria-pressed={p.pressed}
+                      onMouseEnter={p.hover}
+                      onFocus={p.show}
+                      onClick={p.show}
+                      className="pin"
+                      style={sx(p.pinStyle)}
                     >
-                      <path d="M6 6l12 12M18 6L6 18" />
-                    </svg>
-                  </button>
-                </div>
-                <p
-                  style={{
-                    margin: "6px 0 0",
-                    fontSize: "0.8em",
-                    lineHeight: "1.45",
-                    color: "#3C4A45",
-                  }}
-                >
-                  {v.active.caption}
-                </p>
+                      {p.n}
+                    </button>
+                  </Fragment>
+                ))}
               </div>
-            </>
-          )}
+            </div>
+            {v.hasShown && (
+              <>
+                <div
+                  key={v.cardKey}
+                  className="map-card"
+                  role="region"
+                  aria-label={v.active.label}
+                  aria-hidden={v.hasActive ? undefined : "true"}
+                  data-open={v.hasActive ? "true" : "false"}
+                  style={sx(v.cardStyle)}
+                >
+                  <div
+                    style={{
+                      position: "relative",
+                      aspectRatio: "4 / 3",
+                      overflow: "hidden",
+                      borderRadius: "10px",
+                      background: "#E9E2D2",
+                    }}
+                  >
+                    {v.places.map((p) => (
+                      <img
+                        key={p.n}
+                        src={p.img}
+                        alt={p.n === v.shownN ? p.alt : ""}
+                        aria-hidden={p.n === v.shownN ? undefined : "true"}
+                        decoding="async"
+                        style={sx(p.imgStyle)}
+                      />
+                    ))}
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      justifyContent: "space-between",
+                      gap: "8px",
+                      marginTop: "12px",
+                    }}
+                  >
+                    <p
+                      key={v.shownN}
+                      className="map-card-text"
+                      style={{
+                        margin: "0",
+                        fontFamily: "var(--font-heading), Georgia, serif",
+                        fontSize: "1.1em",
+                        lineHeight: "1.2",
+                        color: "#194339",
+                      }}
+                    >
+                      {v.active.title}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label="Close preview"
+                      onClick={v.clearPlace}
+                      style={{
+                        flex: "0 0 36px",
+                        width: "36px",
+                        height: "36px",
+                        margin: "-6px -6px 0 0",
+                        border: "0",
+                        borderRadius: "50%",
+                        background: "#F1EBDF",
+                        color: "#194339",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <svg
+                        aria-hidden="true"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                      >
+                        <path d="M6 6l12 12M18 6L6 18" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p
+                    key={v.shownN}
+                    className="map-card-text"
+                    style={{
+                      margin: "6px 0 0",
+                      fontSize: "0.8em",
+                      lineHeight: "1.45",
+                      color: "#3C4A45",
+                    }}
+                  >
+                    {v.active.caption}
+                  </p>
+                </div>
+              </>
+            )}
+          </div>
           <figcaption
             style={{ marginTop: "12px", fontSize: "0.74em", color: "#BFD0CA" }}
           >
@@ -260,7 +273,7 @@ export default function Estate({ v }) {
                 <p
                   style={{
                     margin: "0",
-                    fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                    fontFamily: "var(--font-heading), Georgia, serif",
                     fontSize: "2.1em",
                     lineHeight: "1",
                     color: "#CDB27A",

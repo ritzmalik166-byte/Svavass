@@ -23,7 +23,7 @@ export default function Pricing() {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
@@ -158,7 +158,7 @@ export default function Pricing() {
                       borderBottom: "1px solid #E8E0CF",
                       fontSize: "0.95em",
                       textAlign: "left",
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                      fontFamily: "var(--font-heading), Georgia, serif",
                       fontWeight: "400",
                       fontSize: "1.25em",
                     }}
@@ -202,7 +202,7 @@ export default function Pricing() {
                       borderBottom: "1px solid #E8E0CF",
                       fontSize: "0.95em",
                       textAlign: "left",
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                      fontFamily: "var(--font-heading), Georgia, serif",
                       fontWeight: "400",
                       fontSize: "1.25em",
                     }}
@@ -246,7 +246,7 @@ export default function Pricing() {
                       borderBottom: "1px solid #E8E0CF",
                       fontSize: "0.95em",
                       textAlign: "left",
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                      fontFamily: "var(--font-heading), Georgia, serif",
                       fontWeight: "400",
                       fontSize: "1.25em",
                     }}

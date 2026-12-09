@@ -30,7 +30,7 @@ export default function Gardens({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
@@ -86,7 +86,7 @@ export default function Gardens({ v }) {
                       <p
                         style={{
                           margin: "6px 0 0",
-                          fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                          fontFamily: "var(--font-heading), Georgia, serif",
                           fontSize: "1.5em",
                           lineHeight: "1.1",
                           color: "#194339",

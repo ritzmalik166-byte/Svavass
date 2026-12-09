@@ -56,7 +56,6 @@ export default function TopBar({ v }) {
     //     </div> */}
     //   </div>
     // </div>
-    <>
-    </>
+    <></>
   );
 }

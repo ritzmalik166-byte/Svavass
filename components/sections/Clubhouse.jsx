@@ -26,7 +26,7 @@ export default function Clubhouse({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
@@ -96,7 +96,7 @@ export default function Clubhouse({ v }) {
                     <span aria-hidden="true" style={sx(c.dotStyle)} />
                     <span
                       style={{
-                        fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                        fontFamily: "var(--font-heading), Georgia, serif",
                         fontSize: "1.4em",
                         lineHeight: "1.1",
                       }}
@@ -106,7 +106,7 @@ export default function Clubhouse({ v }) {
                   </span>
                   <span
                     style={{
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                      fontFamily: "var(--font-heading), Georgia, serif",
                       fontSize: "1em",
                       color: "#7A6232",
                     }}

@@ -25,7 +25,7 @@ export default function DayAtSvavass({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
@@ -88,7 +88,7 @@ export default function DayAtSvavass({ v }) {
             <p
               style={{
                 margin: "0",
-                fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                fontFamily: "var(--font-heading), Georgia, serif",
                 fontSize: "1.9em",
                 lineHeight: "1",
               }}
@@ -96,7 +96,7 @@ export default function DayAtSvavass({ v }) {
               7:00{" "}
               <span
                 style={{
-                  fontFamily: "'Grift', 'Figtree', sans-serif",
+                  fontFamily: "var(--font-body), sans-serif",
                   fontSize: "0.4em",
                   fontWeight: "700",
                   letterSpacing: "0.08em",
@@ -141,7 +141,7 @@ export default function DayAtSvavass({ v }) {
           <h3
             style={{
               margin: "20px 0 6px",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "1.35em",
               fontWeight: "400",
               lineHeight: "1.2",
@@ -163,7 +163,7 @@ export default function DayAtSvavass({ v }) {
             <p
               style={{
                 margin: "0",
-                fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                fontFamily: "var(--font-heading), Georgia, serif",
                 fontSize: "1.9em",
                 lineHeight: "1",
               }}
@@ -171,7 +171,7 @@ export default function DayAtSvavass({ v }) {
               11:00{" "}
               <span
                 style={{
-                  fontFamily: "'Grift', 'Figtree', sans-serif",
+                  fontFamily: "var(--font-body), sans-serif",
                   fontSize: "0.4em",
                   fontWeight: "700",
                   letterSpacing: "0.08em",
@@ -216,7 +216,7 @@ export default function DayAtSvavass({ v }) {
           <h3
             style={{
               margin: "20px 0 6px",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "1.35em",
               fontWeight: "400",
               lineHeight: "1.2",
@@ -238,7 +238,7 @@ export default function DayAtSvavass({ v }) {
             <p
               style={{
                 margin: "0",
-                fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                fontFamily: "var(--font-heading), Georgia, serif",
                 fontSize: "1.9em",
                 lineHeight: "1",
               }}
@@ -246,7 +246,7 @@ export default function DayAtSvavass({ v }) {
               4:00{" "}
               <span
                 style={{
-                  fontFamily: "'Grift', 'Figtree', sans-serif",
+                  fontFamily: "var(--font-body), sans-serif",
                   fontSize: "0.4em",
                   fontWeight: "700",
                   letterSpacing: "0.08em",
@@ -291,7 +291,7 @@ export default function DayAtSvavass({ v }) {
           <h3
             style={{
               margin: "20px 0 6px",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "1.35em",
               fontWeight: "400",
               lineHeight: "1.2",
@@ -313,7 +313,7 @@ export default function DayAtSvavass({ v }) {
             <p
               style={{
                 margin: "0",
-                fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                fontFamily: "var(--font-heading), Georgia, serif",
                 fontSize: "1.9em",
                 lineHeight: "1",
               }}
@@ -321,7 +321,7 @@ export default function DayAtSvavass({ v }) {
               7:00{" "}
               <span
                 style={{
-                  fontFamily: "'Grift', 'Figtree', sans-serif",
+                  fontFamily: "var(--font-body), sans-serif",
                   fontSize: "0.4em",
                   fontWeight: "700",
                   letterSpacing: "0.08em",
@@ -366,7 +366,7 @@ export default function DayAtSvavass({ v }) {
           <h3
             style={{
               margin: "20px 0 6px",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "1.35em",
               fontWeight: "400",
               lineHeight: "1.2",

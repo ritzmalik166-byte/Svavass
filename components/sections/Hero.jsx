@@ -64,7 +64,7 @@ export default function Hero({ v }) {
           <h1
             style={{
               margin: "22px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2.8em, 5.4vw, 4.8em)",
               lineHeight: "1.02",
@@ -77,7 +77,7 @@ export default function Hero({ v }) {
           <p
             style={{
               margin: "14px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "clamp(1.3em, 2vw, 1.7em)",
               lineHeight: "1.2",
               color: "#CDB27A",
@@ -214,7 +214,7 @@ export default function Hero({ v }) {
                   <p
                     style={{
                       margin: "8px 0 0",
-                      fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                      fontFamily: "var(--font-heading), Georgia, serif",
                       fontSize: "1.45em",
                       lineHeight: "1.2",
                       color: "#FFFFFF",
@@ -233,7 +233,7 @@ export default function Hero({ v }) {
                 display: "flex",
                 alignItems: "baseline",
                 gap: "6px",
-                fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+                fontFamily: "var(--font-heading), Georgia, serif",
                 color: "#FFFFFF",
               }}
             >

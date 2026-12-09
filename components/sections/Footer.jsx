@@ -18,7 +18,7 @@ export default function Footer() {
           <p
             style={{
               margin: "22px 0 0",
-              fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+              fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "1.5em",
               lineHeight: "1.2",
               color: "#CDB27A",

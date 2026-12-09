@@ -23,7 +23,7 @@ export default function Rera() {
         <p
           style={{
             margin: "0",
-            fontFamily: "'Gohdtail', 'Gloock', Georgia, serif",
+            fontFamily: "var(--font-heading), Georgia, serif",
             fontSize: "1.35em",
           }}
         >

@@ -1,7 +1,7 @@
 "use client";
 
 import { Component } from "react";
-import TopBar from "./sections/TopBar";
+import ScrollAnimations from "./ScrollAnimations";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
 import ProjectInfo from "./sections/ProjectInfo";
@@ -138,6 +138,7 @@ export default class HomePage extends Component {
     this.startTimer();
   }
   componentWillUnmount() {
+    clearTimeout(this.placeTimer);
     clearTimeout(this.timer);
     clearTimeout(this.kick);
     this.timers.forEach((t) => clearTimeout(t));
@@ -447,10 +448,13 @@ export default class HomePage extends Component {
     });
     const cur = this.state.place;
     const active = places.find((q) => q.n === cur) || null;
+    // Keep the last place around so the preview card can fade out smoothly.
+    if (active) this.lastPlace = active;
+    const shown = active || this.lastPlace || null;
     const pinBase =
       "position: absolute; transform: translate(-50%, -50%); width: 2.3em; height: 2.3em; padding: 0; border-radius: 50%; font-family: inherit; font-size: 0.9em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background-color .2s, color .2s; ";
     const rowBase =
-      "display: flex; align-items: center; gap: 14px; width: 100%; min-height: 50px; padding: 8px 0; border: 0; background: transparent; font-family: inherit; font-size: 0.9em; text-align: left; cursor: pointer; ";
+      "display: flex; align-items: center; gap: 18px; width: 100%; min-height: 64px; padding: 16px 0; border: 0; background: transparent; font-family: inherit; font-size: 0.9em; text-align: left; cursor: pointer; ";
     const numBase =
       "flex: 0 0 30px; height: 30px; border-radius: 50%; color: #231F20; font-weight: 700; font-size: 0.85em; display: flex; align-items: center; justify-content: center; ";
     const placeList = places.map((q) => {
@@ -458,7 +462,26 @@ export default class HomePage extends Component {
       return Object.assign({}, q, {
         label: q.n + ". " + q.title,
         pressed: on ? "true" : "false",
-        show: () => this.setState({ place: q.n }),
+        show: () => {
+          clearTimeout(this.placeTimer);
+          this.setState({ place: q.n });
+        },
+        // Hover intent: a short delay so passing over pins doesn't flicker.
+        hover: () => {
+          clearTimeout(this.placeTimer);
+          this.placeTimer = setTimeout(
+            () => this.setState({ place: q.n }),
+            this.state.place ? 140 : 60,
+          );
+        },
+        imgStyle:
+          "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: " +
+          q.pos +
+          "; display: block; transition: opacity .6s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); opacity: " +
+          (shown && shown.n === q.n ? "1" : "0") +
+          "; transform: scale(" +
+          (shown && shown.n === q.n ? "1" : "1.06") +
+          ");",
         pinStyle:
           pinBase +
           "left: " +
@@ -478,22 +501,49 @@ export default class HomePage extends Component {
           numBase + (on ? "background: #FFFFFF;" : "background: #BB9A58;"),
       });
     });
+    // Fixed origin + translate so moving between pins glides instead of jumping.
+    const zs = 1.45;
     const zoomStyle =
-      "transition: transform .8s cubic-bezier(.2,.7,.2,1); " +
+      "transform-origin: 0 0; will-change: transform; transition: transform 1.1s cubic-bezier(.22,.61,.36,1); " +
       (active
-        ? "transform: scale(1.45); transform-origin: " +
-          active.x +
-          "% " +
-          active.y +
-          "%;"
-        : "transform: scale(1); transform-origin: 50% 50%;");
+        ? "transform: translate(" +
+          ((1 - zs) * active.x).toFixed(3) +
+          "%, " +
+          ((1 - zs) * active.y).toFixed(3) +
+          "%) scale(" +
+          zs +
+          ");"
+        : "transform: translate(0%, 0%) scale(1);");
+    // The preview card sits right beside the hovered number and glides between pins.
     let cardStyle =
-      "position: absolute; z-index: 3; width: min(48%, 300px); padding: 12px 14px 16px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); ";
-    if (active) {
+      "position: absolute; z-index: 3; width: min(44%, 280px); padding: 12px 14px 16px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); ";
+    // New key each time the preview opens, so it fades in at the hovered pin
+    // instead of sliding over from wherever it was last shown.
+    if (active && !this.placeOpen) this.openId = (this.openId || 0) + 1;
+    this.placeOpen = !!active;
+    const cardKey = "card" + (this.openId || 0);
+    if (shown) {
+      const leftSide = shown.x > 50;
       cardStyle +=
-        (active.x > 50 ? "left: 20px; " : "right: 20px; ") +
-        (active.y > 50 ? "top: 20px;" : "bottom: 54px;");
+        "left: calc(" +
+        shown.x +
+        "% " +
+        (leftSide ? "- 40px" : "+ 40px") +
+        "); top: " +
+        shown.y +
+        "%; translate: " +
+        (leftSide ? "-100%" : "0%") +
+        " -" +
+        shown.y +
+        "%; ";
     }
+    const cardMove =
+      "left .7s cubic-bezier(.22,.61,.36,1), top .7s cubic-bezier(.22,.61,.36,1), translate .7s cubic-bezier(.22,.61,.36,1)";
+    cardStyle += active
+      ? "opacity: 1; transform: none; visibility: visible; transition: opacity .45s ease, transform .55s cubic-bezier(.2,.7,.2,1), " +
+        cardMove +
+        ";"
+      : "opacity: 0; transform: translateY(10px) scale(.98); visibility: hidden; pointer-events: none; transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;";
     const statDefs = [
       [20, "Acres", "Estate setting"],
       [3.6, "Acres", "Residential community"],
@@ -535,7 +585,7 @@ export default class HomePage extends Component {
     };
     const cstep = this.state.careStep;
     const cs = (i) =>
-      "width: 56px; height: 56px; border-radius: 50%; font-family: 'Gohdtail', 'Gloock', Georgia, serif; font-size: 1.3em; display: flex; align-items: center; justify-content: center; transition: background-color .5s ease, color .5s ease, box-shadow .5s ease; " +
+      "width: 56px; height: 56px; border-radius: 50%; font-family: var(--font-heading), Georgia, serif; font-size: 1.3em; display: flex; align-items: center; justify-content: center; transition: background-color .5s ease, color .5s ease, box-shadow .5s ease; " +
       (cstep >= i
         ? "background: #BB9A58; color: #231F20; box-shadow: 0 0 0 8px rgba(187, 154, 88, 0.28);"
         : "background: #194339; color: #CDB27A; box-shadow: 0 0 0 0 rgba(187, 154, 88, 0);");
@@ -1057,8 +1107,8 @@ export default class HomePage extends Component {
             ? "Book a visit for my parents"
             : "Book a private visit",
       places: placeList,
-      active: active
-        ? Object.assign({}, active, { label: "Preview: " + active.title })
+      active: shown
+        ? Object.assign({}, shown, { label: "Preview: " + shown.title })
         : {
             title: "",
             caption: "",
@@ -1068,6 +1118,9 @@ export default class HomePage extends Component {
             label: "",
           },
       hasActive: !!active,
+      hasShown: !!shown,
+      shownN: shown ? shown.n : 0,
+      cardKey: cardKey,
       noActive: !active,
       slides: slides,
       togglePause: () => this.togglePause(),
@@ -1080,7 +1133,10 @@ export default class HomePage extends Component {
       pauseIcon: this.state.paused
         ? "M8 5v14l11-7z"
         : "M7 5h4v14H7zM13 5h4v14h-4z",
-      clearPlace: () => this.setState({ place: null }),
+      clearPlace: () => {
+        clearTimeout(this.placeTimer);
+        this.setState({ place: null });
+      },
       zoomStyle: zoomStyle,
       cardStyle: cardStyle,
       basePx: px,
@@ -1103,7 +1159,7 @@ export default class HomePage extends Component {
       <div
         className="page"
         style={{
-          fontFamily: "'Grift', 'Figtree', 'Segoe UI', system-ui, sans-serif",
+          fontFamily: "var(--font-body), 'Segoe UI', system-ui, sans-serif",
           "--base-px": v.basePx,
           lineHeight: 1.6,
           color: "#231F20",
@@ -1114,8 +1170,8 @@ export default class HomePage extends Component {
         onMouseMove={v.birdMove}
         onMouseLeave={v.birdLeave}
       >
-        <TopBar v={v} />
-        <Header />
+        <ScrollAnimations />
+        <Header v={v} />
         <Hero v={v} />
         <ProjectInfo />
         <Estate v={v} />
