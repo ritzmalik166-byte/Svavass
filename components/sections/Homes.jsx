@@ -53,6 +53,7 @@ export default function Homes({ v }) {
         </div>
         <div style={{ gridColumn: "8 / span 5" }}>
           <div
+            className="homes-dots"
             ref={v.bindHomes}
             role="img"
             aria-label="One hundred dots, one for each home: 40 one-bedroom, 40 two-bedroom and 20 three-bedroom"
@@ -71,6 +72,7 @@ export default function Homes({ v }) {
             ))}
           </div>
           <ul
+            className="homes-dots"
             style={{
               listStyle: "none",
               margin: "18px 0 0 auto",

@@ -1101,9 +1101,10 @@ export default class HomePage extends Component {
     const v = this.renderVals();
     return (
       <div
+        className="page"
         style={{
           fontFamily: "'Grift', 'Figtree', 'Segoe UI', system-ui, sans-serif",
-          fontSize: v.basePx,
+          "--base-px": v.basePx,
           lineHeight: 1.6,
           color: "#231F20",
           background: "#FFFFFF",

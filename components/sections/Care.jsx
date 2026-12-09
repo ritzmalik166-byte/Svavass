@@ -219,6 +219,7 @@ export default function Care({ v }) {
         </div>
         <div style={{ gridColumn: "1 / span 6", alignSelf: "center" }}>
           <div
+            className="photo-tall"
             style={{
               aspectRatio: "4 / 5",
               overflow: "hidden",

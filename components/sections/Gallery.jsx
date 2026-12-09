@@ -64,6 +64,7 @@ export default function Gallery({ v }) {
           ))}
         </div>
         <div
+          className="gal-grid"
           aria-live="polite"
           style={{
             gridColumn: "1 / -1",

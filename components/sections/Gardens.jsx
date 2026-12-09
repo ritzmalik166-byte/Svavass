@@ -149,6 +149,7 @@ export default function Gardens({ v }) {
             </svg>
           </button>
           <div
+            className="g-stops"
             role="group"
             aria-label="Choose a stop"
             style={{
@@ -189,7 +190,10 @@ export default function Gardens({ v }) {
                   >
                     <span style={sx(g.dot)} />
                   </span>
-                  <span style={{ display: "block", marginTop: "10px" }}>
+                  <span
+                    className="g-stop-label"
+                    style={{ display: "block", marginTop: "10px" }}
+                  >
                     {g.name}
                   </span>
                 </button>

@@ -243,6 +243,7 @@ export default function Estate({ v }) {
           </figcaption>
         </figure>
         <div
+          className="stats-grid"
           ref={v.bindStats}
           style={{
             gridColumn: "1 / -1",

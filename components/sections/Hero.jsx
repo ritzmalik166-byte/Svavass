@@ -345,6 +345,7 @@ export default function Hero({ v }) {
           </div>
         </div>
         <div
+          className="hero-tabs"
           role="group"
           aria-label="Choose a scene"
           style={{

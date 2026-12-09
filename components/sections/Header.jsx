@@ -1,6 +1,40 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+const LINKS = [
+  ["#estate", "The Estate"],
+  ["#day", "A Day Here"],
+  ["#residences", "Residences"],
+  ["#care", "Wellness & Care"],
+  ["#club", "The Club"],
+  ["#gallery", "Gallery"],
+  ["#location", "Location"],
+  ["#questions", "Questions"],
+];
+
 export default function Header() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  // Close the mobile menu on Escape, and when the screen becomes wide enough
+  // for the full navigation bar.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const wide = window.matchMedia("(min-width: 1181px)");
+    const onWide = () => wide.matches && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [open]);
+
   return (
     <header
+      className="site-header"
       style={{
         position: "sticky",
         top: "0",
@@ -10,85 +44,68 @@ export default function Header() {
         boxShadow: "0 6px 20px rgba(16, 48, 42, 0.06)",
       }}
     >
-      <div
-        className="wrap"
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "12px 28px",
-          paddingTop: "14px",
-          paddingBottom: "14px",
-        }}
-      >
+      <div className="wrap header-row">
         <a
           href="#top"
           aria-label="DFPL Group home"
           style={{ display: "block" }}
+          onClick={close}
         >
           <img
+            className="header-logo"
             src="/assets/logo-dfpl.png"
             alt="DFPL Group"
-            style={{ height: "54px", width: "auto", display: "block" }}
+            style={{ width: "auto", display: "block" }}
           />
         </a>
         <nav
-          className="nav"
+          id="main-nav"
+          className={"nav main-nav" + (open ? " is-open" : "")}
           aria-label="Main"
-          style={{ display: "flex", flexWrap: "wrap", gap: "6px 22px" }}
         >
-          <a href="#estate" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            The Estate
-          </a>
-          <a href="#day" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            A Day Here
-          </a>
+          {LINKS.map(([href, label]) => (
+            <a key={href} href={href} onClick={close}>
+              {label}
+            </a>
+          ))}
           <a
-            href="#residences"
-            style={{ fontSize: "0.86em", fontWeight: "500" }}
+            className="btn-gold header-cta nav-cta"
+            href="#visit"
+            onClick={close}
           >
-            Residences
-          </a>
-          <a href="#care" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            Wellness &amp; Care
-          </a>
-          <a href="#club" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            The Club
-          </a>
-          <a href="#gallery" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            Gallery
-          </a>
-          <a href="#location" style={{ fontSize: "0.86em", fontWeight: "500" }}>
-            Location
-          </a>
-          <a
-            href="#questions"
-            style={{ fontSize: "0.86em", fontWeight: "500" }}
-          >
-            Questions
+            Plan a Private Visit
           </a>
         </nav>
         <a
-          className="btn-gold"
+          className="btn-gold header-cta bar-cta"
           href="#visit"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "10px",
-            minHeight: "52px",
-            padding: "0 26px",
-            background: "#BB9A58",
-            color: "#231F20",
-            fontSize: "0.95em",
-            fontWeight: "700",
-            textDecoration: "none",
-            borderRadius: "999px",
-          }}
+          onClick={close}
         >
           Plan a Private Visit
         </a>
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open ? "true" : "false"}
+          aria-controls="main-nav"
+          onClick={() => setOpen(!open)}
+        >
+          <svg
+            aria-hidden="true"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <path
+              d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
+            />
+          </svg>
+        </button>
       </div>
     </header>
   );

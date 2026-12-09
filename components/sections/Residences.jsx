@@ -265,6 +265,7 @@ export default function Residences({ v }) {
           style={{ gridColumn: "7 / span 6", margin: "0", alignSelf: "center" }}
         >
           <div
+            className="photo-tall"
             style={{
               position: "relative",
               aspectRatio: "4 / 5",
