@@ -51,7 +51,7 @@ export default function Visit() {
               lineHeight: "1.06",
             }}
           >
-            Picture a Day That Feels Entirely Yours
+            Picture a Day That Feels Entirely Yours.
           </h2>
           <p
             style={{

@@ -31,7 +31,7 @@ export default function Care({ v }) {
               lineHeight: "1.1",
             }}
           >
-            Wellness That Fits Into Life. Not the Other Way Around
+            Wellness That Fits Into Life. Not the Other Way Around.
           </h2>
           <p
             style={{
@@ -472,7 +472,7 @@ export default function Care({ v }) {
                 borderRadius: "999px",
               }}
             >
-              Explore Wellness &amp; Care
+              Explore Wellbeing &amp; Care
             </a>
           </div>
         </div>

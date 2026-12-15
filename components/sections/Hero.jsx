@@ -59,20 +59,20 @@ export default function Hero({ v }) {
               color: "#CDB27A",
             }}
           >
-            SVAVASS by DFPL Group | Independent Senior Living
+            SVAVASS | An Estate for Wellbeing &amp; Senior Living
           </p>
           <h1
             style={{
               margin: "22px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
-              fontSize: "clamp(2.8em, 5.4vw, 4.8em)",
-              lineHeight: "1.02",
+              fontSize: "clamp(2.2em, 4vw, 3.6em)",
+              lineHeight: "1.08",
               letterSpacing: "-0.01em",
               color: "#FFFFFF",
             }}
           >
-            Ab Zindagi Aur Bhi Apni
+            Your Own Home. Your Own Plans. Plenty of Life Around You.
           </h1>
           <p
             style={{
@@ -83,7 +83,7 @@ export default function Hero({ v }) {
               color: "#CDB27A",
             }}
           >
-            Your home. Your plans. Your kind of day
+            Ab Zindagi Aur Bhi Apni
           </p>
           <p
             style={{

@@ -24,7 +24,7 @@ export default function Gallery({ v }) {
               color: "#CDB27A",
             }}
           >
-            The gallery
+            Location &amp; gallery
           </p>
           <h2
             className="reveal"
@@ -39,6 +39,18 @@ export default function Gallery({ v }) {
           >
             A Closer Look at Life Here
           </h2>
+          <p
+            style={{
+              margin: "20px 0 0",
+              maxWidth: "38em",
+              fontSize: "1em",
+              color: "#D6E2DE",
+            }}
+          >
+            Discover SVAVASS in the Bareilly region of Uttar Pradesh. Explore
+            the architecture, landscapes and spaces envisioned for everyday
+            living.
+          </p>
         </div>
         <div
           role="group"

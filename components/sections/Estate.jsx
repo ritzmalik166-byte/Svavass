@@ -24,7 +24,7 @@ export default function Estate({ v }) {
               color: "#CDB27A",
             }}
           >
-            The estate at a glance
+            The estate
           </p>
           <h2
             className="reveal"
@@ -37,7 +37,7 @@ export default function Estate({ v }) {
               color: "#FFFFFF",
             }}
           >
-            So Much Around You. All Yours to Explore
+            So Much Around You. All Yours to Explore.
           </h2>
           <p
             style={{
@@ -255,6 +255,19 @@ export default function Estate({ v }) {
             [Master plan to be supplied by DFPL]
           </figcaption>
         </figure>
+        <h3
+          style={{
+            gridColumn: "1 / -1",
+            margin: "0",
+            fontFamily: "var(--font-heading), Georgia, serif",
+            fontWeight: "400",
+            fontSize: "clamp(1.5em, 2.2vw, 2em)",
+            lineHeight: "1.15",
+            color: "#FFFFFF",
+          }}
+        >
+          The Estate in Numbers
+        </h3>
         <div
           className="stats-grid"
           ref={v.bindStats}
@@ -280,6 +293,21 @@ export default function Estate({ v }) {
                     fontVariantNumeric: "tabular-nums",
                   }}
                 >
+                  {t.pre && (
+                    <span
+                      style={{
+                        display: "block",
+                        marginBottom: "6px",
+                        fontFamily: "var(--font-body), sans-serif",
+                        fontSize: "0.34em",
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "#D6E2DE",
+                      }}
+                    >
+                      {t.pre}
+                    </span>
+                  )}
                   {t.v}
                   <span style={{ marginLeft: "6px", fontSize: "0.5em" }}>
                     {t.unit}

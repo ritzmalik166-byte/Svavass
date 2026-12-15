@@ -11,9 +11,9 @@ export default function Footer() {
       <div className="wrap g">
         <div style={{ gridColumn: "1 / span 4" }}>
           <img
-            src="/assets/logo-dfpl-light.png"
-            alt="DFPL Group"
-            style={{ width: "150px", height: "auto", display: "block" }}
+            src="/assets/logo-svavass-gold.png"
+            alt="SVAVASS, an estate for wellbeing and senior living"
+            style={{ width: "230px", maxWidth: "100%", height: "auto", display: "block" }}
           />
           <p
             style={{

@@ -61,7 +61,7 @@ export default function Location() {
                 borderRadius: "999px",
               }}
             >
-              Request Location Information
+              View Location
             </a>
           </div>
         </div>

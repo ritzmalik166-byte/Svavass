@@ -10,9 +10,9 @@ export default function CareersPage() {
       <div className="wrap">
         <a href="/" aria-label="SVAVASS home">
           <img
-            src="/assets/logo-dfpl.png"
-            alt="DFPL Group"
-            style={{ height: 54, width: "auto" }}
+            src="/assets/logo-svavass.png"
+            alt="SVAVASS, an estate for wellbeing and senior living"
+            style={{ height: 64, width: "auto" }}
           />
         </a>
         <p className="careers-eyebrow">Careers</p>

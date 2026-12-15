@@ -10,7 +10,6 @@ import DayAtSvavass from "./sections/DayAtSvavass";
 import Care from "./sections/Care";
 import Residences from "./sections/Residences";
 import Homes from "./sections/Homes";
-import Pricing from "./sections/Pricing";
 import Clubhouse from "./sections/Clubhouse";
 import Amenities from "./sections/Amenities";
 import Gardens from "./sections/Gardens";
@@ -252,7 +251,7 @@ export default class HomePage extends Component {
         n: 1,
         x: 70.4,
         y: 12.5,
-        title: "Three Low-Rise Residential Towers",
+        title: "Residences",
         img: "/assets/living-room-private-garden.jpg",
         pos: "50% 60%",
         alt: "A bright living room with glass doors open to a private garden",
@@ -262,7 +261,7 @@ export default class HomePage extends Component {
         n: 2,
         x: 18.6,
         y: 13.5,
-        title: "The Clubhouse",
+        title: "The Club",
         img: "/assets/club-library-reading.jpg",
         pos: "50% 40%",
         alt: "A resident reading the newspaper in the club library",
@@ -545,11 +544,12 @@ export default class HomePage extends Component {
         ";"
       : "opacity: 0; transform: translateY(10px) scale(.98); visibility: hidden; pointer-events: none; transition: opacity .35s ease, transform .35s ease, visibility 0s linear .35s;";
     const statDefs = [
-      [20, "Acres", "Estate setting"],
+      [20, "Acres", "Larger estate setting"],
       [3.6, "Acres", "Residential community"],
       [100, "", "Planned residences"],
-      [3, "", "Ground-plus-four-floor towers"],
-      [68700, "Sq. Ft.", "Planned clubhouse"],
+      [3, "", "G+4 towers"],
+      [68700, "Sq. Ft.", "Planned clubhouse", "Approx."],
+      [12, "Acres", "Landscaped area", "Approx."],
     ];
     const sp = this.state.statsP;
     const stats = statDefs.map((d) => ({
@@ -559,6 +559,7 @@ export default class HomePage extends Component {
           : Math.round(d[0] * sp).toLocaleString("en-IN"),
       unit: d[1],
       label: d[2],
+      pre: d[3] || "",
     }));
     const sunPts = [
       [12.5, 33.9, "#CDB27A"],
@@ -1179,7 +1180,6 @@ export default class HomePage extends Component {
         <Care v={v} />
         <Residences v={v} />
         <Homes v={v} />
-        <Pricing />
         <Clubhouse v={v} />
         <Amenities />
         <Gardens v={v} />

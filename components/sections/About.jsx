@@ -5,7 +5,7 @@ export default function About() {
       className="pattern-cream"
       style={{ background: "#FFFFFF", padding: "clamp(72px, 8vw, 120px) 0" }}
     >
-      <div className="wrap" style={{ maxWidth: "820px", textAlign: "center" }}>
+      <div className="wrap" style={{ maxWidth: "1180px", textAlign: "center" }}>
         <p
           style={{
             margin: "0",
@@ -16,7 +16,7 @@ export default function About() {
             color: "#7A6232",
           }}
         >
-          The developer
+          Our foundation
         </p>
         <h2
           className="reveal"
@@ -28,23 +28,28 @@ export default function About() {
             lineHeight: "1.1",
           }}
         >
-          SVAVASS by DFPL Group
+          A Strong Foundation. A Human Purpose.
         </h2>
         <p
           style={{
             margin: "18px auto 0",
-            maxWidth: "34em",
+            maxWidth: "52em",
             fontSize: "1.05em",
             color: "#3C4A45",
           }}
         >
-          A thoughtfully planned community designed around a more personal idea
-          of living.
+          With a business journey that began in 2005, DFPL Group has built a
+          diversified presence across food processing, nutrition, warehousing
+          and infrastructure development. With SVAVASS, the Group brings these
+          perspectives together to envision an estate centred on personal
+          independence and holistic wellbeing.
         </p>
         <div style={{ marginTop: "28px" }}>
           <a
             className="btn-line"
-            href="#about"
+            href="https://www.dfplgroup.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             style={{
               display: "inline-flex",
               alignItems: "center",

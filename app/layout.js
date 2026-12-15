@@ -1,16 +1,21 @@
-import { Inter, Quattrocento } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
+// Fonts are self-hosted from app/fonts (latin subset), so builds and the dev
+// server never depend on reaching Google Fonts.
 // Headings: Quattrocento. Body copy: Inter.
-const heading = Quattrocento({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+const heading = localFont({
+  src: [
+    { path: "./fonts/quattrocento-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/quattrocento-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-heading",
   display: "swap",
 });
 
-const body = Inter({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  weight: "100 900",
   variable: "--font-body",
   display: "swap",
 });

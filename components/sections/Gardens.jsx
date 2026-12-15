@@ -36,7 +36,7 @@ export default function Gardens({ v }) {
               lineHeight: "1.1",
             }}
           >
-            Some Days Are Better Without a Shortcut
+            Take the Longer Way Home
           </h2>
         </div>
         <p
@@ -48,8 +48,8 @@ export default function Gardens({ v }) {
             color: "#56625E",
           }}
         >
-          Take the walking path, pause by the water or find a quiet place under
-          the trees. There is no fixed route to a good afternoon.
+          Green spaces, walking paths, gardens and places to pause outdoors.
+          Make time for nature, movement or a quiet moment of your own.
         </p>
         <div style={{ gridColumn: "1 / -1" }}>
           <div

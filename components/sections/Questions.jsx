@@ -90,10 +90,9 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              SVAVASS by DFPL Group is a planned independent senior living
-              community near Bareilly, bringing together private residences,
-              green spaces, recreation, wellness and everyday support within a
-              larger estate setting.
+              A planned independent senior living community near Bareilly,
+              bringing together private residences, green spaces, recreation,
+              wellness and everyday support.
             </p>
           </details>
           <details
@@ -178,9 +177,8 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              The residential community is planned with 100 homes across three
-              low-rise, ground-plus-four-floor towers: 40 one-bedroom homes, 40
-              two-bedroom homes and 20 three-bedroom homes.
+              100 homes across three G+4 towers, with one-, two- and
+              three-bedroom options.
             </p>
           </details>
           <details
@@ -266,9 +264,8 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              Yes. The planned 3.6-acre residential community is situated within
-              a larger 20-acre estate setting, with approximately 12 acres
-              identified for landscaping in the current project details.
+              Yes, the planned 3.6-acre residential community is within a larger
+              20-acre estate.
             </p>
           </details>
           <details

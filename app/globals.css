@@ -532,7 +532,7 @@ html {
   padding-bottom: 14px;
 }
 .header-logo {
-  height: 54px;
+  height: 64px;
 }
 .main-nav {
   display: flex;
@@ -557,6 +557,11 @@ html {
   border-radius: 999px;
   white-space: nowrap;
 }
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+}
 .nav-cta,
 .nav-toggle {
   display: none;
@@ -577,8 +582,9 @@ html {
   .nav-toggle {
     display: inline-flex;
   }
-  .bar-cta {
+  .header-end {
     margin-left: auto;
+    gap: 12px;
   }
   .header-row {
     gap: 12px;
@@ -613,7 +619,7 @@ html {
 }
 @media (max-width: 480px) {
   .header-logo {
-    height: 46px;
+    height: 50px;
   }
   .header-cta {
     min-height: 46px;
@@ -741,7 +747,7 @@ html {
   transition: height 0.3s ease;
 }
 .site-header.is-scrolled .header-logo {
-  height: 44px;
+  height: 52px;
 }
 .scroll-progress {
   position: absolute;
@@ -810,9 +816,21 @@ html {
   display: none;
 }
 @media (min-width: 1361px) {
+  /* Equal side columns keep the links centred on the page itself, not just
+     in the space left between the logo and the buttons. */
+  .header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .header-row > a:first-child {
+    justify-self: start;
+  }
+  .header-end {
+    justify-self: end;
+  }
   .main-nav {
-    flex: 1 1 auto;
     justify-content: center;
+    align-items: center;
   }
   .main-nav a:not(.header-cta)::after {
     content: "";

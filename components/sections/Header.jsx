@@ -128,14 +128,14 @@ export default function Header({ v }) {
       <div className="wrap header-row">
         <a
           href="#top"
-          aria-label="DFPL Group home"
+          aria-label="SVAVASS home"
           style={{ display: "block" }}
           onClick={close}
         >
           <img
             className="header-logo"
-            src="/assets/logo-dfpl.png"
-            alt="DFPL Group"
+            src="/assets/logo-svavass.png"
+            alt="SVAVASS, an estate for wellbeing and senior living"
             style={{ width: "auto", display: "block" }}
           />
         </a>
@@ -158,37 +158,39 @@ export default function Header({ v }) {
             Plan a Private Visit
           </a>
         </nav>
-        <TextSize v={v} className="bar-text-size" />
-        <a
-          className="btn-gold header-cta bar-cta"
-          href="#visit"
-          onClick={close}
-        >
-          Plan a Private Visit
-        </a>
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open ? "true" : "false"}
-          aria-controls="main-nav"
-          onClick={() => setOpen(!open)}
-        >
-          <svg
-            aria-hidden="true"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+        <div className="header-end">
+          <TextSize v={v} className="bar-text-size" />
+          <a
+            className="btn-gold header-cta bar-cta"
+            href="#visit"
+            onClick={close}
           >
-            <path
-              d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
-            />
-          </svg>
-        </button>
+            Plan a Private Visit
+          </a>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open ? "true" : "false"}
+            aria-controls="main-nav"
+            onClick={() => setOpen(!open)}
+          >
+            <svg
+              aria-hidden="true"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              <path
+                d={open ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
+              />
+            </svg>
+          </button>
+        </div>
       </div>
       <span className="scroll-progress" aria-hidden="true" />
     </header>

@@ -37,7 +37,7 @@ export default function Homes({ v }) {
               color: "#FFFFFF",
             }}
           >
-            One Hundred Homes. A Hundred Different Ways to Live
+            A Home of Your Own
           </h2>
           <p
             style={{
@@ -47,8 +47,8 @@ export default function Homes({ v }) {
               color: "#D6E2DE",
             }}
           >
-            Three low-rise towers. One-, two- and three-bedroom residences.
-            Choose the space that feels right for the life you want to make.
+            Private 1, 2 and 3 BHK residences in a low-rise planned community.
+            Explore the home that suits your plans.
           </p>
         </div>
         <div style={{ gridColumn: "8 / span 5" }}>
@@ -102,7 +102,7 @@ export default function Homes({ v }) {
                   background: "#BB9A58",
                 }}
               />
-              40 one-bedroom homes
+              1 BHK — 40 planned homes
             </li>
             <li
               style={{
@@ -123,7 +123,7 @@ export default function Homes({ v }) {
                   background: "#FFFFFF",
                 }}
               />
-              40 two-bedroom homes
+              2 BHK — 40 planned homes
             </li>
             <li
               style={{
@@ -144,7 +144,7 @@ export default function Homes({ v }) {
                   border: "3px solid #BB9A58",
                 }}
               />
-              20 three-bedroom homes
+              3 BHK — 20 planned homes
             </li>
           </ul>
         </div>
@@ -291,7 +291,7 @@ export default function Homes({ v }) {
         >
           <a
             className="btn-line-light"
-            href="#pricing"
+            href="#residences"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -307,7 +307,7 @@ export default function Homes({ v }) {
               borderRadius: "999px",
             }}
           >
-            Explore Floor Plans
+            Explore Residences
             <svg
               aria-hidden="true"
               width="20"
@@ -340,7 +340,7 @@ export default function Homes({ v }) {
               borderRadius: "999px",
             }}
           >
-            Request a Call Back
+            Request Floor Plans &amp; Pricing
           </a>
         </div>
       </div>
