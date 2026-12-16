@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { sx } from "@/lib/sx";
 
 export default function DayAtSvavass({ v }) {
@@ -379,6 +380,7 @@ export default function DayAtSvavass({ v }) {
             gathering or head home to unwind.
           </p>
         </article>
+        <ImageNote kind="lifestyle" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

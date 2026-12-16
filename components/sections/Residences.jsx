@@ -301,7 +301,7 @@ export default function Residences({ v }) {
           <figcaption
             style={{ marginTop: "10px", fontSize: "0.74em", color: "#56625E" }}
           >
-            Illustrative interior; approved specifications prevail.
+            Artist’s impression. Subject to change as per approved plans.
           </figcaption>
         </figure>
       </div>

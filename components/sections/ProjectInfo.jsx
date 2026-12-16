@@ -91,7 +91,7 @@ export default function ProjectInfo() {
                 fontWeight: "600",
               }}
             >
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
           <div style={{ padding: "14px 0", borderTop: "1px solid #E8E0CF" }}>
@@ -113,7 +113,7 @@ export default function ProjectInfo() {
                 fontWeight: "600",
               }}
             >
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
           <div style={{ padding: "14px 0", borderTop: "1px solid #E8E0CF" }}>
@@ -135,7 +135,7 @@ export default function ProjectInfo() {
                 fontWeight: "600",
               }}
             >
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
           <div style={{ padding: "14px 0", borderTop: "1px solid #E8E0CF" }}>
@@ -157,7 +157,7 @@ export default function ProjectInfo() {
                 fontWeight: "600",
               }}
             >
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
         </dl>

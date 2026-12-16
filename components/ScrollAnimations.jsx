@@ -72,7 +72,13 @@ export default function ScrollAnimations() {
     // 2. Photos: wipe open from their side, then drift (parallax) on scroll.
     const parallax = [];
     all("img").forEach((img) => {
-      if (img.closest(".g-scene, .map-card") || img.width < 60) return;
+      // Logos are not photos: no zoom, wipe or parallax drift.
+      if (
+        img.closest(".g-scene, .map-card") ||
+        img.classList.contains("logo") ||
+        img.width < 60
+      )
+        return;
       let frame = img.parentElement;
       const pinned =
         frame.classList.contains("zoomwrap") || frame.querySelector(".pin");

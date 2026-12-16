@@ -1020,7 +1020,7 @@ export default class HomePage extends Component {
         count: d[4],
         headline: d[5],
         desc: d[6],
-        size: "[TBC]",
+        size: "",
         price: "On request",
         enqLabel: "Enquire about a " + d[3] + " home",
         planLabel: "See the " + d[3] + " floor plan",

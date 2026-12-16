@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
 import { sx } from "@/lib/sx";
 
@@ -212,6 +213,7 @@ export default function Clubhouse({ v }) {
             </a>
           </div>
         </div>
+        <ImageNote kind="render" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

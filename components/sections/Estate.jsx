@@ -251,8 +251,14 @@ export default function Estate({ v }) {
           <figcaption
             style={{ marginTop: "12px", fontSize: "0.74em", color: "#BFD0CA" }}
           >
-            Illustrative layout, not to scale. Photographs are representative.
-            [Master plan to be supplied by DFPL]
+            <strong style={{ display: "block", fontSize: "1.25em", color: "#FFFFFF" }}>
+              Discover the Estate
+            </strong>
+            Thoughtfully planned to bring residences, wellness spaces,
+            recreation and community experiences together.
+            <span style={{ display: "block", marginTop: "6px" }}>
+              Artist’s impression. Subject to change as per approved plans.
+            </span>
           </figcaption>
         </figure>
         <h3

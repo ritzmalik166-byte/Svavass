@@ -50,7 +50,7 @@ export default function Rera() {
               RERA registration
             </dt>
             <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
           <div>
@@ -66,7 +66,7 @@ export default function Rera() {
               Registered developer entity
             </dt>
             <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>
-              [To be confirmed]
+              Available on request
             </dd>
           </div>
         </dl>

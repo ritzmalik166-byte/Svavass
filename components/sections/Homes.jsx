@@ -226,12 +226,12 @@ export default function Homes({ v }) {
                   style={{
                     margin: "20px 0 0",
                     display: "grid",
-                    gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+                    gridTemplateColumns: k.size ? "repeat(2, minmax(0, 1fr))" : "1fr",
                     gap: "0 16px",
                     borderTop: "1px solid #E8E0CF",
                   }}
                 >
-                  <div style={{ paddingTop: "14px" }}>
+                  {k.size && (<div style={{ paddingTop: "14px" }}>
                     <dt
                       style={{
                         fontSize: "0.7em",
@@ -252,7 +252,7 @@ export default function Homes({ v }) {
                     >
                       {k.size}
                     </dd>
-                  </div>
+                  </div>)}
                   <div style={{ paddingTop: "14px" }}>
                     <dt
                       style={{

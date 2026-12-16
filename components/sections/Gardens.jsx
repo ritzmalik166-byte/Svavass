@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
 import { sx } from "@/lib/sx";
 
@@ -225,6 +226,7 @@ export default function Gardens({ v }) {
             · Golf Putting Green
           </span>
         </p>
+        <ImageNote kind="both" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

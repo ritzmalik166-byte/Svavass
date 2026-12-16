@@ -11,6 +11,7 @@ export default function Footer() {
       <div className="wrap g">
         <div style={{ gridColumn: "1 / span 4" }}>
           <img
+            className="logo"
             src="/assets/logo-svavass-gold.png"
             alt="SVAVASS, an estate for wellbeing and senior living"
             style={{ width: "230px", maxWidth: "100%", height: "auto", display: "block" }}
@@ -134,17 +135,12 @@ export default function Footer() {
             Contact
           </p>
           <p style={{ margin: "0", fontSize: "0.88em" }}>
-            <a href="tel:" style={{ textDecoration: "none" }}>
-              [Verified sales phone]
+            <a href="#contact" style={{ textDecoration: "none" }}>
+              Send us an enquiry
             </a>
           </p>
           <p style={{ margin: "4px 0 0", fontSize: "0.88em" }}>
-            <a href="mailto:" style={{ textDecoration: "none" }}>
-              [Verified email]
-            </a>
-          </p>
-          <p style={{ margin: "4px 0 0", fontSize: "0.88em" }}>
-            [Verified project/site address]
+            Bareilly Region, Uttar Pradesh
           </p>
           <p
             style={{
@@ -160,8 +156,7 @@ export default function Footer() {
             RERA
           </p>
           <p style={{ margin: "0", fontSize: "0.82em" }}>
-            [Verified project registration number/status and required regulator
-            link, once supplied]
+            Registration details available on request.
           </p>
         </div>
         <div

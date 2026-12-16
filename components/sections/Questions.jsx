@@ -220,9 +220,8 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              The current project information gives an approximate overall
-              unit-size range of 1,000–3,000 sq. ft. Configuration-wise areas
-              and approved floor plans will be shared after confirmation.
+              Thoughtfully planned 1, 2 and 3 BHK residences designed to support
+              comfortable and independent living.
             </p>
           </details>
           <details
@@ -351,11 +350,9 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              The updated project list includes a 24/7 on-site ambulance,
-              doctor-on-call arrangements, physiotherapy, health counselling,
-              in-home panic buttons and an estate control room for
-              emergency-response monitoring. The exact operating arrangements
-              and service conditions should be verified with the project team.
+              SVAVASS is planned to offer dedicated wellness facilities,
+              preventive care and emergency assistance to support independent
+              living and everyday wellbeing.
             </p>
           </details>
           <details
@@ -397,7 +394,7 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              The planned estate includes 36 guest rooms, a children’s play area
+              The planned estate includes 36 Guest Rooms, a children’s play area
               and gathering spaces. Guest-stay access, booking rules and
               charges, if any, will be shared by the project team.
             </p>
@@ -485,8 +482,7 @@ export default function Questions() {
                 color: "#D6E2DE",
               }}
             >
-              Use the enquiry form or contact DFPL Group through its verified
-              sales details. The team can share approved floor plans,
+              Use the enquiry form and our team will get in touch. The team can share approved floor plans,
               availability, pricing and visit arrangements when released.
             </p>
           </details>

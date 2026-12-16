@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 export default function Visit() {
   return (
     <section
@@ -87,6 +88,7 @@ export default function Visit() {
             </a>
           </div>
         </div>
+        <ImageNote kind="lifestyle" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { sx } from "@/lib/sx";
 
 export default function Care({ v }) {
@@ -476,6 +477,7 @@ export default function Care({ v }) {
             </a>
           </div>
         </div>
+        <ImageNote kind="lifestyle" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

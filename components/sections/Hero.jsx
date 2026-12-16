@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
 import { sx } from "@/lib/sx";
 
@@ -6,7 +7,7 @@ export default function Hero({ v }) {
     <section
       id="top"
       aria-roledescription="carousel"
-      aria-label="Life at Svavass"
+      aria-label="Life at SVAVASS"
       style={{
         position: "relative",
         background: "#10302A",
@@ -381,6 +382,7 @@ export default function Hero({ v }) {
             </Fragment>
           ))}
         </div>
+        <ImageNote kind="both" light style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

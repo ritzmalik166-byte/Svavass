@@ -1,3 +1,4 @@
+import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
 import { sx } from "@/lib/sx";
 
@@ -115,6 +116,7 @@ export default function Gallery({ v }) {
             </Fragment>
           ))}
         </div>
+        <ImageNote kind="both" light style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

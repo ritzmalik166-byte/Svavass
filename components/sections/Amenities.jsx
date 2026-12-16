@@ -1046,8 +1046,7 @@ export default function Amenities() {
                     <path d="M5 19l8-8" />
                   </svg>
                   <span>
-                    Guest rooms and suite rooms (36 guest rooms stated in
-                    project highlights)
+                    36 Guest Rooms
                   </span>
                 </li>
                 <li
@@ -1608,7 +1607,7 @@ export default function Amenities() {
                     <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                     <path d="M5 19l8-8" />
                   </svg>
-                  <span>Water-harvesting system</span>
+                  <span>Rainwater Harvesting System</span>
                 </li>
                 <li
                   style={{

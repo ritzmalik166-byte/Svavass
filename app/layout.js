@@ -22,7 +22,7 @@ const body = localFont({
 
 export const metadata = {
   title: "SVAVASS | Ab Zindagi Aur Bhi Apni",
-  description: "SVAVASS by DFPL Group.",
+  description: "SVAVASS — An Estate for Wellbeing & Senior Living by DFPL Group. Ab Zindagi Aur Bhi Apni.",
 };
 
 export default function RootLayout({ children }) {

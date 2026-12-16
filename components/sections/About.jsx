@@ -1,3 +1,16 @@
+const LEADERS = [
+  {
+    name: "Mr. Naveen Khandelwal",
+    role: "Founder & Chairman, DFPL Group",
+    bio: "Driven by entrepreneurial vision and a long-term approach to enterprise, Mr. Naveen Khandelwal has guided DFPL Group’s evolution into a diversified business group with interests across food processing, nutrition, warehousing and infrastructure development. With SVAVASS, this journey extends into wellbeing-led real estate development.",
+  },
+  {
+    name: "Mrs. Sangeeta Khandelwal",
+    role: "Co-Promoter, DFPL Group",
+    bio: "An entrepreneur with experience in the real estate sector, Mrs. Sangeeta Khandelwal brings a complementary business perspective to DFPL Group. Her experience contributes to the Group’s vision of creating thoughtfully planned living environments centred around wellbeing.",
+  },
+];
+
 export default function About() {
   return (
     <section
@@ -44,6 +57,69 @@ export default function About() {
           perspectives together to envision an estate centred on personal
           independence and holistic wellbeing.
         </p>
+        <div style={{ marginTop: "56px", textAlign: "center" }}>
+          <h3
+            className="reveal"
+            style={{
+              margin: "0",
+              fontFamily: "var(--font-heading), Georgia, serif",
+              fontWeight: "400",
+              fontSize: "clamp(1.6em, 2.4vw, 2.2em)",
+              lineHeight: "1.15",
+              color: "#194339",
+            }}
+          >
+            The Vision Behind SVAVASS
+          </h3>
+          <div
+            style={{
+              marginTop: "28px",
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: "24px",
+              textAlign: "left",
+            }}
+          >
+            {LEADERS.map((l) => (
+              <article
+                key={l.name}
+                style={{
+                  padding: "28px",
+                  borderRadius: "18px",
+                  background: "#F7F2E8",
+                  border: "1px solid #E8E0CF",
+                }}
+              >
+                <h4
+                  style={{
+                    margin: "0",
+                    fontFamily: "var(--font-heading), Georgia, serif",
+                    fontWeight: "400",
+                    fontSize: "1.4em",
+                    color: "#194339",
+                  }}
+                >
+                  {l.name}
+                </h4>
+                <p
+                  style={{
+                    margin: "6px 0 0",
+                    fontSize: "0.72em",
+                    fontWeight: "700",
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    color: "#7A6232",
+                  }}
+                >
+                  {l.role}
+                </p>
+                <p style={{ margin: "14px 0 0", fontSize: "0.95em", color: "#3C4A45" }}>
+                  {l.bio}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
         <div style={{ marginTop: "28px" }}>
           <a
             className="btn-line"

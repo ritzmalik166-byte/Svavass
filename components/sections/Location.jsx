@@ -29,7 +29,7 @@ export default function Location() {
               lineHeight: "1.1",
             }}
           >
-            Green Around You. The World Within Reach
+            An Address for a More Fulfilled Life
           </h2>
           <p
             style={{
@@ -39,8 +39,8 @@ export default function Location() {
               color: "#3C4A45",
             }}
           >
-            Set in the Bareilly region of Uttar Pradesh, SVAVASS brings homes,
-            gardens and leisure spaces together in a larger estate setting.
+            SVAVASS brings together the comforts of independent living and the
+            experience of a wellbeing-led estate in Bareilly.
           </p>
           <div style={{ marginTop: "28px" }}>
             <a
@@ -68,7 +68,7 @@ export default function Location() {
         <div style={{ gridColumn: "7 / span 6" }}>
           <div
             role="img"
-            aria-label="Location map placeholder, to be supplied"
+            aria-label="SVAVASS, Bareilly Region, Uttar Pradesh"
             style={{
               position: "relative",
               aspectRatio: "4 / 3",
@@ -82,7 +82,7 @@ export default function Location() {
               gap: "14px",
               padding: "32px",
               textAlign: "center",
-              border: "1px dashed #A5864A",
+              border: "1px solid #D5C7A8",
             }}
           >
             <span
@@ -119,17 +119,6 @@ export default function Location() {
               }}
             >
               Bareilly Region, Uttar Pradesh
-            </p>
-            <p
-              style={{
-                margin: "0",
-                maxWidth: "24em",
-                fontSize: "0.86em",
-                color: "#56625E",
-              }}
-            >
-              [Location map, exact address and landmark distances to be supplied
-              by DFPL Group]
             </p>
           </div>
         </div>
