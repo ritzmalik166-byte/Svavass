@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  ["#about", "About Us"],
-  ["#gallery", "Gallery"],
+  ["/about", "About Us"],
+  ["/gallery", "Gallery"],
   ["/careers", "Careers"],
-  ["#contact", "Contact Us"],
+  ["/contact", "Contact Us"],
 ];
 
 // Text size: three symbol buttons (zoom out, reset, zoom in) stepping through
@@ -127,7 +127,7 @@ export default function Header({ v }) {
     >
       <div className="wrap header-row">
         <a
-          href="#top"
+          href="/"
           aria-label="SVAVASS home"
           style={{ display: "block" }}
           onClick={close}
@@ -152,7 +152,7 @@ export default function Header({ v }) {
           <TextSize v={v} className="nav-text-size" />
           <a
             className="btn-gold header-cta nav-cta"
-            href="#visit"
+            href="/contact#visit"
             onClick={close}
           >
             Plan a Private Visit
@@ -162,7 +162,7 @@ export default function Header({ v }) {
           <TextSize v={v} className="bar-text-size" />
           <a
             className="btn-gold header-cta bar-cta"
-            href="#visit"
+            href="/contact#visit"
             onClick={close}
           >
             Plan a Private Visit

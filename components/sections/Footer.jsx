@@ -57,65 +57,65 @@ export default function Footer() {
           >
             Explore
           </p>
-          <a href="#top" style={{ fontSize: "0.88em", textDecoration: "none" }}>
+          <a href="/" style={{ fontSize: "0.88em", textDecoration: "none" }}>
             Overview
           </a>
           <a
-            href="#residences"
+            href="/#residences"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Residences &amp; Floor Plans
           </a>
           <a
-            href="#amenities"
+            href="/#amenities"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Amenities
           </a>
           <a
-            href="#care"
+            href="/#care"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Wellness &amp; Care
           </a>
           <a
-            href="#gallery"
+            href="/gallery"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Gallery
           </a>
           <a
-            href="#location"
+            href="/#location"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Location
           </a>
           <a
-            href="#about"
+            href="/about"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             About DFPL Group
           </a>
           <a
-            href="#questions"
+            href="/#questions"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             FAQs
           </a>
           <a
-            href="#contact"
+            href="/contact"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Contact
           </a>
           <a
-            href="#privacy"
+            href="/#privacy"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Privacy Policy
           </a>
           <a
-            href="#terms"
+            href="/#terms"
             style={{ fontSize: "0.88em", textDecoration: "none" }}
           >
             Terms &amp; Conditions
@@ -135,7 +135,7 @@ export default function Footer() {
             Contact
           </p>
           <p style={{ margin: "0", fontSize: "0.88em" }}>
-            <a href="#contact" style={{ textDecoration: "none" }}>
+            <a href="/contact" style={{ textDecoration: "none" }}>
               Send us an enquiry
             </a>
           </p>

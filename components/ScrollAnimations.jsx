@@ -76,6 +76,7 @@ export default function ScrollAnimations() {
       if (
         img.closest(".g-scene, .map-card") ||
         img.classList.contains("logo") ||
+        img.closest(".gl-lightbox") ||
         img.width < 60
       )
         return;
@@ -94,7 +95,7 @@ export default function ScrollAnimations() {
 
     // 3. Layout blocks. A block that holds a heading animates piece by piece
     //    (label, heading words, text); other blocks glide in from their side.
-    all(":is(.g, .wrap)").forEach((box) => {
+    all(":is(.g, .wrap, .sp-wrap, .sp-split)").forEach((box) => {
       [...box.children].forEach((el, i) => {
         if (
           el.classList.contains("g") ||
