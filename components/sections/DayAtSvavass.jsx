@@ -285,6 +285,8 @@ export default function DayAtSvavass({ v }) {
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: "62% 15%",
+                transformOrigin: "62% 30%",
                 display: "block",
               }}
             />

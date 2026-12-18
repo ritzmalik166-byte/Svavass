@@ -99,7 +99,7 @@ export default function Care({ v }) {
               }}
             >
               <img
-                src="/assets/icon-ayurveda.png"
+                src="/assets/icon-ayurveda.jpg"
                 alt=""
                 aria-hidden="true"
                 style={{
@@ -125,7 +125,7 @@ export default function Care({ v }) {
               }}
             >
               <img
-                src="/assets/icon-panchakarma.png"
+                src="/assets/icon-panchakarma.jpg"
                 alt=""
                 aria-hidden="true"
                 style={{
@@ -151,7 +151,7 @@ export default function Care({ v }) {
               }}
             >
               <img
-                src="/assets/icon-naturopathy.png"
+                src="/assets/icon-naturopathy.jpg"
                 alt=""
                 aria-hidden="true"
                 style={{
@@ -203,7 +203,7 @@ export default function Care({ v }) {
               }}
             >
               <img
-                src="/assets/icon-physiotherapy.png"
+                src="/assets/icon-physiotherapy.jpg"
                 alt=""
                 aria-hidden="true"
                 style={{
