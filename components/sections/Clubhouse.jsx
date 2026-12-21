@@ -9,50 +9,20 @@ export default function Clubhouse({ v }) {
       className="pattern-cream"
       style={{ background: "#F7F2E8", padding: "clamp(72px, 8vw, 120px) 0" }}
     >
-      <div className="wrap g">
+      <div className="wrap g facilities-layout">
         <div style={{ gridColumn: "1 / span 7" }}>
-          <p
-            style={{
-              margin: "0",
-              fontSize: "0.72em",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#7A6232",
-            }}
-          >
-            The clubhouse
-          </p>
-          <h2
-            className="reveal"
-            style={{
-              margin: "18px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
-            }}
-          >
-            One Clubhouse. Plenty of Reasons to Come Back
-          </h2>
+          <p className="hs-eyebrow">The clubhouse</p>
+          <h2>One Clubhouse. Plenty of Reasons to Come Back</h2>
         </div>
-        <p
-          style={{
-            gridColumn: "9 / span 4",
-            alignSelf: "end",
-            margin: "0",
-            fontSize: "0.95em",
-            color: "#56625E",
-          }}
-        >
-          Spaces for favourite routines, unexpected interests and the simple
-          pleasure of being together.
+        <p className="facilities-intro">
+          Approximately 68,700 sq. ft. of spaces made for favourite routines,
+          unexpected interests and the simple pleasure of being together.
         </p>
         <div style={{ gridColumn: "1 / span 7" }}>
           <div
             style={{
               position: "relative",
-              aspectRatio: "4 / 3",
+              aspectRatio: "726 / 475",
               overflow: "hidden",
               borderRadius: "40px 40px 0 0",
               background: "#F1EBDF",
@@ -70,8 +40,9 @@ export default function Clubhouse({ v }) {
               </Fragment>
             ))}
           </div>
+          <ImageNote kind="render" />
         </div>
-        <div style={{ gridColumn: "8 / span 5", alignSelf: "center" }}>
+        <div style={{ gridColumn: "8 / span 5" }}>
           <div
             role="group"
             aria-label="Clubhouse spaces"
@@ -97,8 +68,7 @@ export default function Clubhouse({ v }) {
                     <span aria-hidden="true" style={sx(c.dotStyle)} />
                     <span
                       style={{
-                        fontFamily: "var(--font-heading), Georgia, serif",
-                        fontSize: "1.4em",
+                        fontSize: "0.95em",
                         lineHeight: "1.1",
                       }}
                     >
@@ -107,8 +77,7 @@ export default function Clubhouse({ v }) {
                   </span>
                   <span
                     style={{
-                      fontFamily: "var(--font-heading), Georgia, serif",
-                      fontSize: "1em",
+                      fontSize: "0.7em",
                       color: "#7A6232",
                     }}
                   >
@@ -139,7 +108,7 @@ export default function Clubhouse({ v }) {
               display: "grid",
               gridTemplateColumns:
                 "repeat(auto-fit, minmax(min(190px, 100%), 1fr))",
-              columnGap: "28px",
+              columnGap: "32px",
             }}
           >
             {v.clubItems.map((it, i) => (
@@ -150,8 +119,9 @@ export default function Clubhouse({ v }) {
                     alignItems: "center",
                     gap: "12px",
                     padding: "13px 0",
+                    minHeight: "50px",
                     borderBottom: "1px solid #E8E0CF",
-                    fontSize: "0.9em",
+                    fontSize: "0.84em",
                     lineHeight: "1.35",
                     color: "#194339",
                     animation: "fadein .45s ease",
@@ -186,8 +156,9 @@ export default function Clubhouse({ v }) {
                 alignItems: "center",
                 justifyContent: "center",
                 gap: "10px",
-                minHeight: "45px",
-                padding: "0 21px",
+                minHeight: "52px",
+                padding: "0 26px",
+                marginLeft: "clamp(0px, 100% - 360px, 24px)",
                 border: "2px solid #194339",
                 color: "#194339",
                 fontSize: "0.87em",
@@ -213,7 +184,6 @@ export default function Clubhouse({ v }) {
             </a>
           </div>
         </div>
-        <ImageNote kind="render" style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>
     </section>
   );

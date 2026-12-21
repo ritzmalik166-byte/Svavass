@@ -1,44 +1,8 @@
-@font-face {
-  font-family: "Gohdtail";
-  src: url(/fonts/gohdtail-400.woff2) format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+html {
+  --font-heading: var(--font-body);
 }
-@font-face {
-  font-family: "Grift";
-  src: url(/fonts/grift-400.woff2) format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Grift";
-  src: url(/fonts/grift-400-italic.woff2) format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Grift";
-  src: url(/fonts/grift-500.woff2) format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Grift";
-  src: url(/fonts/grift-600.woff2) format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Grift";
-  src: url(/fonts/grift-700.woff2) format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
+button, input, select, textarea, optgroup, option {
+  font-family: inherit;
 }
 body {
   margin: 0;
@@ -1134,14 +1098,14 @@ html {
 }
 
 /* Section headings: bold, 36px, kept on one line where there is room */
-section h2 {
+section:not(:where(#club, #amenities)) h2 {
   font-size: 36px !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
 }
 
 @media (max-width: 640px) {
-  section h2 { font-size: 28px !important; }
+  section:not(:where(#club, #amenities)) h2 { font-size: 28px !important; }
 }
 
 /* Wellness icons: scroll sideways on small screens */

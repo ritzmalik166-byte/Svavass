@@ -1,3 +1,5 @@
+const WORDMARK = "SVAVASS";
+
 const EXPLORE = [
   [
     ["/", "Overview"],
@@ -105,8 +107,11 @@ export default function Footer() {
         </div>
 
         <p className="ft-word" aria-hidden="true">
-          {Array.from("SVAVASS", (letter, index) => (
-            <span key={index} style={{ "--letter": index }}>{letter}</span>
+          {Array.from(WORDMARK, (letter, index) => (
+            <span key={index} style={{ "--letter": index }}>
+              {letter}
+              {index === WORDMARK.length - 1 && <i className="ft-bird" />}
+            </span>
           ))}
         </p>
 

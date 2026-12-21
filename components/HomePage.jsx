@@ -883,8 +883,8 @@ export default class HomePage extends Component {
     const clubDefs = [
       [
         "Unwind",
-        "/assets/clubhouse-pool-dusk.jpg",
-        "50% 60%",
+        "/assets/pages/clubhouse-pool.jpg",
+        "50% 50%",
         "The clubhouse pool and jacuzzi at dusk",
         "",
         [
@@ -960,7 +960,7 @@ export default class HomePage extends Component {
           (on ? 1 : 1.04) +
           ");",
         tabStyle:
-          "display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-top: 1px solid #D5C7A8; background: transparent; font-family: inherit; text-align: left; cursor: pointer; transition: color .3s ease; color: " +
+          "display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 64px; padding: 10px 0; border: 0; border-top: 1px solid #D5C7A8; background: transparent; font: inherit; text-align: left; cursor: pointer; transition: color .3s ease; color: " +
           (on ? "#194339" : "#56625E") +
           ";",
         dotStyle:

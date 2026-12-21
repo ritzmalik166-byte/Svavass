@@ -94,31 +94,23 @@ export default function Amenities() {
   return (
     <section
       id="amenities"
-      className="pattern light"
+      className="light"
       style={{
         backgroundColor: "#194339",
         color: "#FFFFFF",
         padding: "clamp(72px, 8vw, 120px) 0",
       }}
     >
-      <div className="wrap g" style={{ alignItems: "start" }}>
+      <div className="wrap g facilities-layout">
         <div style={{ gridColumn: "1 / span 7" }}>
           <p className="hs-eyebrow" style={{ color: "#CDB27A" }}>
             Amenities &amp; services
           </p>
-          <h2 className="reveal hs-title" style={{ color: "#FFFFFF" }}>
+          <h2>
             Complete Amenities &amp; Services
           </h2>
         </div>
-        <p
-          style={{
-            gridColumn: "9 / span 4",
-            alignSelf: "end",
-            margin: "0",
-            fontSize: "0.95em",
-            color: "#D6E2DE",
-          }}
-        >
+        <p className="facilities-intro">
           From the things you love doing to the details you need not think
           about, SVAVASS brings a wide variety of planned spaces and services
           together. Explore them by interest.
@@ -165,6 +157,9 @@ export default function Amenities() {
                 </li>
               ))}
             </ul>
+            <p className="am-note">
+              Planned amenities, shown for illustration. Final specifications as approved.
+            </p>
           </div>
         </div>
       </div>
