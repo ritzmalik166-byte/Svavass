@@ -10,25 +10,25 @@ const PHILOSOPHY = [
   [
     "Independence & Dignity",
     "The freedom to make your own decisions, follow your own routines and enjoy the privacy of a home that is entirely yours.",
-    "/assets/pages/living-room.jpg",
+    "/assets/pages/about-living-room",
     "A bright living room with glass doors open to a private garden",
   ],
   [
     "Safety & Peace of Mind",
     "A thoughtfully considered environment that supports everyday confidence and offers reassurance to residents and their families.",
-    "/assets/pages/doctor-resident.jpg",
+    "/assets/pages/about-senior-care",
     "A doctor chatting with a resident beside the pool",
   ],
   [
     "Active & Engaged Living",
     "Opportunities to rediscover interests, explore new experiences, build friendships and remain connected to the things that bring you joy.",
-    "/assets/pages/friends-dining.jpg",
+    "/assets/pages/about-senior-dining",
     "Four friends laughing over a meal at a round dining table",
   ],
   [
     "Preventive Wellbeing",
     "An approach that recognises the importance of movement, nourishment, emotional wellbeing and thoughtful everyday habits.",
-    "/assets/pages/pranayama.jpg",
+    "/assets/pages/about-senior-yoga",
     "Residents practising breathing exercises outdoors",
   ],
 ];
@@ -93,7 +93,7 @@ export default function AboutPage() {
         <div className="sp-wrap sp-split ab-story">
           <div className="ab-story-photo">
             <div className="sp-ph sp-arch">
-              <img src="/assets/pages/garden-path.jpg" alt="An older couple walking hand in hand along a flowering garden path" />
+              <img src="/assets/pages/about-senior-living-1200x900.jpg" srcSet="/assets/pages/about-senior-living-750x560.jpg 750w, /assets/pages/about-senior-living-1200x900.jpg 1200w" sizes="(max-width: 767px) 100vw, 50vw" alt="An older couple walking hand in hand along a flowering garden path" />
             </div>
             <div className="ab-promise">
               <p className="sp-eyebrow">Our promise</p>
@@ -157,7 +157,7 @@ export default function AboutPage() {
             {PHILOSOPHY.map(([t, d, img, alt], i) => (
               <li key={t} className="sp-card ab-approach">
                 <span className="sp-ph ab-approach-ph">
-                  <img src={img} alt={alt} />
+                  <img src={`${img}-1200x800.jpg`} srcSet={`${img}-750x500.jpg 750w, ${img}-1200x800.jpg 1200w`} sizes="(max-width: 767px) 100vw, 25vw" alt={alt} />
                 </span>
                 <span className="num">0{i + 1}</span>
                 <h3>{t}</h3>

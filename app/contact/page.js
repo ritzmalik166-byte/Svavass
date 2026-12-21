@@ -66,7 +66,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="sp-ph sp-arch is-top">
-              <img src="/assets/pages/grandmother-hug.jpg" alt="A grandmother hugging her granddaughter as the family arrives" />
+              <img src="/assets/pages/contact-banner-1536x600.jpg" srcSet="/assets/pages/contact-banner-750x600.jpg 750w, /assets/pages/contact-banner-1536x600.jpg 1536w, /assets/pages/contact-banner-1920x450.jpg 1920w" sizes="(max-width: 767px) 100vw, 50vw" alt="A grandmother hugging her granddaughter as the family arrives" />
             </div>
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function ContactPage() {
               Share a few details and our team will get in touch.
             </p>
             <div className="sp-ph sp-arch">
-              <img src="/assets/pages/library.jpg" alt="A resident reading the newspaper in the club library" />
+              <img src="/assets/pages/contact-form-960x1200.jpg" srcSet="/assets/pages/contact-form-768x1024.jpg 768w, /assets/pages/contact-form-960x1200.jpg 960w" sizes="(max-width: 767px) 100vw, 50vw" alt="A resident reading the newspaper in the club library" />
             </div>
           </div>
           <EnquiryForm />
