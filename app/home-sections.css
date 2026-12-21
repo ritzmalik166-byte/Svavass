@@ -1214,6 +1214,10 @@
   padding: 96px 0 40px;
   overflow: hidden;
 }
+.ft > .wrap {
+  max-width: 1440px;
+  font-size: min(1em, var(--base-px, 19px));
+}
 .ft a {
   text-decoration: none;
 }
@@ -1292,8 +1296,9 @@
   padding-top: 48px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr) 300px;
-  gap: 48px 64px;
+  align-items: start;
+  grid-template-columns: minmax(240px, 300fr) minmax(0, 536fr) minmax(200px, 300fr);
+  gap: 48px clamp(24px, calc(12vw - 108px), 64px);
 }
 .ft-logo {
   width: 240px;
@@ -1301,11 +1306,57 @@
   height: auto;
   display: block;
 }
+.ft-social {
+  margin-top: 28px;
+}
+.ft-social .ft-head {
+  font-size: 0.64em;
+}
+.ft-social-links {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(100%, max(240px, 13em));
+}
+.ft-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 5px 13px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  color: white;
+  font-size: max(14px, 0.74em);
+  font-weight: 500;
+  line-height: 1.4;
+}
+.ft-social-links svg {
+  width: 14px;
+  height: 14px;
+  color: #cdb27a;
+  transform: rotate(-45deg);
+}
+.ft-social-links a:is(:hover, :focus-visible) {
+  border-color: #cdb27a;
+  color: #cdb27a;
+}
 .ft-cols {
   margin-top: 20px;
   display: flex;
   gap: 12px 56px;
   flex-wrap: wrap;
+}
+@media (min-width: 1101px) {
+  .ft-cols {
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    column-gap: 0;
+  }
+  .ft-cols ul:first-child {
+    padding-right: 12px;
+  }
 }
 .ft-cols ul {
   list-style: none;
@@ -1339,6 +1390,7 @@
   transform: none;
 }
 .ft-contact {
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 18px;

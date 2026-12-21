@@ -75,7 +75,7 @@ export default function ScrollAnimations() {
       // Logos are not photos: no zoom, wipe or parallax drift.
       if (
         img.closest(".g-scene, .map-card, .cr-art, .wl, .gal-grid") ||
-        img.classList.contains("logo") ||
+        img.matches(".logo, .ft-logo") ||
         img.closest(".gl-lightbox") ||
         img.width < 60
       )

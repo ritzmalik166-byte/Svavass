@@ -14,6 +14,14 @@ const EXPLORE = [
   ],
 ];
 
+// Temporary destinations until the SVAVASS profile URLs are available.
+const SOCIAL_LINKS = [
+  ["Instagram", "https://www.instagram.com/"],
+  ["Facebook", "https://www.facebook.com/"],
+  ["YouTube", "https://www.youtube.com/"],
+  ["LinkedIn", "https://www.linkedin.com/"],
+];
+
 const Arrow = () => (
   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -52,6 +60,17 @@ export default function Footer() {
               src="/assets/logo-svavass-gold.png"
               alt="SVAVASS, an estate for wellbeing and senior living"
             />
+            <nav className="ft-social" aria-label="Social media">
+              <p className="ft-head">Follow Along</p>
+              <div className="ft-social-links">
+                {SOCIAL_LINKS.map(([name, href]) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+                    {name}
+                    <Arrow />
+                  </a>
+                ))}
+              </div>
+            </nav>
           </div>
           <nav aria-label="Footer">
             <p className="ft-head">Explore</p>
