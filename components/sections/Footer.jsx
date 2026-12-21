@@ -14,12 +14,11 @@ const EXPLORE = [
   ],
 ];
 
-// Temporary destinations until the SVAVASS profile URLs are available.
 const SOCIAL_LINKS = [
-  ["Instagram", "https://www.instagram.com/"],
-  ["Facebook", "https://www.facebook.com/"],
-  ["YouTube", "https://www.youtube.com/"],
-  ["LinkedIn", "https://www.linkedin.com/"],
+  ["Instagram", "https://www.instagram.com/svavass_/"],
+  ["Facebook", "https://www.facebook.com/svavassbydfplgroup"],
+  ["YouTube", "https://www.youtube.com/@svavass"],
+  ["LinkedIn", "https://www.linkedin.com/company/svavass/"],
 ];
 
 const Arrow = () => (
