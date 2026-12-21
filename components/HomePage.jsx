@@ -4,7 +4,6 @@ import { Component } from "react";
 import ScrollAnimations from "./ScrollAnimations";
 import Header from "./sections/Header";
 import Hero from "./sections/Hero";
-import ProjectInfo from "./sections/ProjectInfo";
 import Estate from "./sections/Estate";
 import DayAtSvavass from "./sections/DayAtSvavass";
 import Care from "./sections/Care";
@@ -1174,7 +1173,6 @@ export default class HomePage extends Component {
         <ScrollAnimations />
         <Header v={v} />
         <Hero v={v} />
-        <ProjectInfo />
         <Estate v={v} />
         <DayAtSvavass v={v} />
         <Care v={v} />
