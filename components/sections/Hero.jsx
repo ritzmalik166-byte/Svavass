@@ -50,21 +50,9 @@ export default function Hero({ v }) {
         }}
       >
         <div style={{ gridColumn: "1 / span 7" }}>
-          <p
-            style={{
-              margin: "0",
-              fontSize: "0.72em",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#CDB27A",
-            }}
-          >
-            SVAVASS | An Estate for Wellbeing &amp; Senior Living
-          </p>
           <h1
             style={{
-              margin: "22px 0 0",
+              margin: "0",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontWeight: "400",
               fontSize: "clamp(2.2em, 4vw, 3.6em)",
@@ -73,7 +61,7 @@ export default function Hero({ v }) {
               color: "#FFFFFF",
             }}
           >
-            Your Own Home. Your Own Plans. Plenty of Life Around You.
+            Your Own Home. Your Own Plans.
           </h1>
           <p
             style={{
@@ -85,18 +73,6 @@ export default function Hero({ v }) {
             }}
           >
             Ab Zindagi Aur Bhi Apni
-          </p>
-          <p
-            style={{
-              margin: "22px 0 0",
-              maxWidth: "30em",
-              fontSize: "1.05em",
-              lineHeight: "1.6",
-              color: "#E3EBE8",
-            }}
-          >
-            Some days call for good company. Some for a little quiet. And some
-            for plans you haven’t made yet. The choice is always yours.
           </p>
           <div
             style={{
@@ -126,51 +102,7 @@ export default function Hero({ v }) {
             >
               Explore the Estate
             </a>
-            <a
-              className="btn-line-light"
-              href="#visit"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "10px",
-                minHeight: "58px",
-                padding: "0 28px",
-                border: "2px solid #FFFFFF",
-                color: "#FFFFFF",
-                fontSize: "0.95em",
-                fontWeight: "700",
-                textDecoration: "none",
-                borderRadius: "999px",
-              }}
-            >
-              Plan a Private Visit
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
           </div>
-          <p
-            style={{
-              margin: "26px 0 0",
-              maxWidth: "34em",
-              fontSize: "0.84em",
-              color: "#BFD0CA",
-            }}
-          >
-            100 planned residences in a 3.6-acre community, within a larger
-            20-acre estate near Bareilly.
-          </p>
         </div>
       </div>
       <div
