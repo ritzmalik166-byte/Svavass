@@ -39,13 +39,25 @@ export default function Location() {
               color: "#3C4A45",
             }}
           >
-            SVAVASS brings together the comforts of independent living and the
-            experience of a wellbeing-led estate in Bareilly.
+            Planned in the Bareilly region, SVAVASS brings together independent
+            living, wellbeing and everyday experiences within a thoughtfully
+            connected estate.
+          </p>
+          <p
+            style={{
+              margin: "14px 0 0",
+              maxWidth: "38em",
+              fontSize: "0.95em",
+              fontWeight: "600",
+              color: "#194339",
+            }}
+          >
+            Village Meuri Khurd Kalan, Bisalpur Road, Bareilly, Uttar Pradesh
           </p>
           <div style={{ marginTop: "28px" }}>
             <a
               className="btn-gold"
-              href="#contact"
+              href="/contact#location"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -61,7 +73,7 @@ export default function Location() {
                 borderRadius: "999px",
               }}
             >
-              View Location
+              View Project Address
             </a>
           </div>
         </div>

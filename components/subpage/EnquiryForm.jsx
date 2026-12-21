@@ -7,11 +7,17 @@ const FOR = ["Myself", "Family", "Other"];
 const MSG_MAX = 500;
 const VISIT_WINDOW_DAYS = 180;
 
-// Request-a-call-back / plan-a-visit form. There is no enquiry endpoint yet,
-// so a valid submission only shows a confirmation. Wire `send` to the CRM
-// or API once one is supplied.
+// Request-a-call-back / plan-a-visit form. Posts to /api/enquiry and resolves
+// only when delivery is confirmed, so the thank-you message never shows for an
+// enquiry that went nowhere.
 async function send(data) {
-  return data;
+  const r = await fetch("/api/enquiry", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || "failed");
 }
 
 const iso = (d) => {
@@ -82,6 +88,7 @@ export default function EnquiryForm() {
   const [touched, setTouched] = useState({});
   const [msgLen, setMsgLen] = useState(0);
   const [done, setDone] = useState("");
+  const [failed, setFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
 
@@ -140,16 +147,19 @@ export default function EnquiryForm() {
     const data = Object.fromEntries(f.entries());
     data.name = String(data.name).trim().replace(/\s+/g, " ");
     data.email = String(data.email || "").trim();
-    await send({ kind, ...data });
+    setFailed(false);
+    try {
+      await send({ kind: kind === "visit" ? "Plan a Private Visit" : "Request a Call Back", ...data });
+    } catch {
+      setBusy(false);
+      setFailed(true);
+      return;
+    }
     setBusy(false);
     form.reset();
     setMsgLen(0);
     setTouched({});
-    setDone(
-      kind === "visit"
-        ? "Thank you. Our team will call you to confirm your private visit."
-        : "Thank you. Our team will call you back shortly.",
-    );
+    setDone("Thank you for your interest in SVAVASS. Our team will contact you regarding your enquiry.");
   };
 
   const bad = ORDER.filter((k) => errors[k]);
@@ -246,7 +256,7 @@ export default function EnquiryForm() {
       </fieldset>
       <div className="ct-field is-full">
         <label htmlFor="f-date">
-          Preferred Visit Date <span className="ct-hint-inline">(needed for visit requests)</span>
+          Preferred Visit Date <span className="ct-hint-inline">(for private-visit requests only)</span>
         </label>
         <div className="ct-date">
           <input id="f-date" name="date" className={"ct-input" + (ok("date") ? " is-ok" : "")} type="date" min={iso(addDays(1))} max={iso(addDays(VISIT_WINDOW_DAYS))} {...a11y("date")} />
@@ -275,9 +285,12 @@ export default function EnquiryForm() {
       <p className="ct-done" role="status" hidden={!done}>
         {done}
       </p>
+      <p className="ct-done ct-fail" role="alert" hidden={!failed}>
+        Sorry, we could not send your enquiry right now. Please try again, call +91 11 41982300 or write to{" "}
+        <a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a>.
+      </p>
       <p className="ct-legal is-full">
         We will use the details you share to respond to your SVAVASS enquiry.
-        Please refer to our <a href="/#privacy">Privacy Policy</a>.
       </p>
     </form>
   );

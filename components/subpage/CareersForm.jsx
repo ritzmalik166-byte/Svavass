@@ -3,44 +3,50 @@
 import { useState } from "react";
 import Dropdown from "./Dropdown";
 
-// Field set and placeholders follow the Figma "Enquiry Form" on the Careers
-// frame. Dropdown options are placeholders until the client confirms them.
-const TYPES = ["1 BHK", "2 BHK", "3 BHK", "Exploring Options"];
-const BUDGETS = ["Under ₹50 lakh", "₹50 lakh – ₹1 crore", "₹1 crore – ₹1.5 crore", "Above ₹1.5 crore"];
-const LOCATIONS = ["Bareilly", "Other"];
+const AREAS = ["Wellbeing & Care", "Hospitality", "Operations", "Administration", "Other"];
+const HR_EMAIL = "hr@dfplgroup.com";
+const MAX_RESUME = 5 * 1024 * 1024;
 
-// No endpoint yet: a valid submission only shows a confirmation.
-async function send(data) {
-  return data;
+// Sends to /api/careers (routed to HR). Resolves only when delivery is confirmed.
+async function send(formData) {
+  const r = await fetch("/api/careers", { method: "POST", body: formData });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.error || "failed");
 }
 
 const RULES = {
   name: (v) => {
-    const s = v.trim();
+    const s = String(v).trim();
     if (!s) return "Please enter your full name.";
     if (s.length < 2) return "Name must be at least 2 characters.";
     return "";
   },
   email: (v) => {
-    const s = v.trim();
+    const s = String(v).trim();
     if (!s) return "Please enter your email address.";
     if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(s)) return "Please enter a valid email address, like name@example.com.";
     return "";
   },
   phone: (v) => {
-    const d = v.replace(/\D/g, "");
-    if (!d) return "Please enter your phone number.";
+    const d = String(v).replace(/\D/g, "");
+    if (!d) return "Please enter your contact number.";
     if (d.length !== 10 || !/^[6-9]/.test(d)) return "Please enter a valid 10-digit mobile number.";
     return "";
   },
-  type: (v) => (v ? "" : "Please select a property type."),
+  area: (v) => (v ? "" : "Please select an area of interest."),
+  resume: (f) => {
+    if (!f || typeof f === "string" || !f.size) return "Please upload your resume.";
+    const n = (f.name || "").toLowerCase();
+    if (![".pdf", ".doc", ".docx"].some((x) => n.endsWith(x))) return "Please upload a PDF or Word document.";
+    if (f.size > MAX_RESUME) return "Resume must be under 5 MB.";
+    return "";
+  },
 };
-const ORDER = ["name", "email", "phone", "type"];
+const ORDER = ["name", "email", "phone", "area", "resume"];
 
 export default function CareersForm() {
   const [errors, setErrors] = useState({});
-  const [done, setDone] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | busy | done | fail
 
   const check = (name, value) => {
     if (!RULES[name]) return;
@@ -70,22 +76,27 @@ export default function CareersForm() {
     const f = new FormData(form);
     const next = {};
     ORDER.forEach((k) => {
-      const msg = RULES[k](String(f.get(k) || ""));
+      const msg = RULES[k](f.get(k) ?? "");
       if (msg) next[k] = msg;
     });
     setErrors(next);
-    setDone(false);
     const first = ORDER.find((k) => next[k]);
     if (first) {
       document.getElementById("cr-" + first)?.focus();
+      setStatus("idle");
       return;
     }
-    setBusy(true);
-    await send(Object.fromEntries(f.entries()));
-    setBusy(false);
-    form.reset();
-    setDone(true);
+    setStatus("busy");
+    try {
+      await send(f);
+      form.reset();
+      setStatus("done");
+    } catch {
+      setStatus("fail");
+    }
   };
+
+  const busy = status === "busy";
 
   return (
     <form
@@ -93,15 +104,15 @@ export default function CareersForm() {
       aria-labelledby="cr-form-title"
       noValidate
       onSubmit={onSubmit}
-      onBlur={(e) => e.target.name && errors[e.target.name] !== undefined && check(e.target.name, e.target.value)}
+      onBlur={(e) => e.target.name && e.target.type !== "file" && errors[e.target.name] !== undefined && check(e.target.name, e.target.value)}
       onChange={(e) => {
         const t = e.target;
         if (t.name === "phone") t.value = t.value.replace(/\D/g, "").slice(0, 10);
-        if (errors[t.name]) check(t.name, t.value);
+        if (errors[t.name]) check(t.name, t.type === "file" ? t.files?.[0] : t.value);
       }}
     >
       <div className="cr-form-head is-full">
-        <h2 id="cr-form-title">Enquiry Form</h2>
+        <h2 id="cr-form-title">Apply to SVAVASS</h2>
         <p>Fields marked * are required.</p>
       </div>
 
@@ -121,50 +132,61 @@ export default function CareersForm() {
       </div>
       <div className="ct-field">
         <label htmlFor="cr-phone">
-          Phone Number <span className="req" aria-hidden="true">*</span>
+          Contact Number <span className="req" aria-hidden="true">*</span>
         </label>
         <input id="cr-phone" name="phone" className="ct-input" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" required {...a11y("phone")} />
         {err("phone")}
       </div>
       <div className="ct-field">
-        <label htmlFor="cr-type">
-          Property Type <span className="req" aria-hidden="true">*</span>
+        <label htmlFor="cr-area">
+          Area of Interest <span className="req" aria-hidden="true">*</span>
         </label>
         <Dropdown
-          id="cr-type"
-          name="type"
-          options={TYPES}
-          placeholder="Select property type"
-          invalid={!!errors.type}
-          describedBy={errors.type ? "cr-err-type" : undefined}
+          id="cr-area"
+          name="area"
+          options={AREAS}
+          placeholder="Select an area of interest"
+          invalid={!!errors.area}
+          describedBy={errors.area ? "cr-err-area" : undefined}
           onPick={(n, v) => errors[n] && check(n, v)}
         />
-        {err("type")}
-      </div>
-      <div className="ct-field">
-        <label htmlFor="cr-budget">Budget</label>
-        <Dropdown id="cr-budget" name="budget" options={BUDGETS} placeholder="Select your budget" />
-      </div>
-      <div className="ct-field">
-        <label htmlFor="cr-location">Preferred Location</label>
-        <Dropdown id="cr-location" name="location" options={LOCATIONS} placeholder="Select a location" />
+        {err("area")}
       </div>
       <div className="ct-field is-full">
-        <label htmlFor="cr-message">Message (optional)</label>
-        <textarea id="cr-message" name="message" className="ct-input cr-textarea" maxLength={500} placeholder="Tell us what you are looking for in your new home" />
+        <label htmlFor="cr-resume">
+          Upload Resume <span className="req" aria-hidden="true">*</span>
+        </label>
+        <input
+          id="cr-resume"
+          name="resume"
+          className="ct-input cr-file"
+          type="file"
+          accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          required
+          {...a11y("resume")}
+        />
+        <p className="ct-legal">PDF or Word document, up to 5 MB.</p>
+        {err("resume")}
+      </div>
+      <div className="ct-field is-full">
+        <label htmlFor="cr-message">Message (Optional)</label>
+        <textarea id="cr-message" name="message" className="ct-input cr-textarea" maxLength={1000} placeholder="Tell us about your experience and the role you are looking for" />
       </div>
 
       <div className="is-full cr-actions">
         <button className="sp-btn is-gold btn-gold" type="submit" disabled={busy} aria-busy={busy}>
-          {busy ? "Sending…" : "Submit Enquiry"}
+          {busy ? "Submitting…" : "Submit Application"}
           <img src="/assets/pages/arrow-green.svg" alt="" width="20" height="20" />
         </button>
-        <p className="ct-done" role="status" hidden={!done}>
-          Thank you. Our team will get in touch with you shortly.
+        <p className="ct-done" role="status" hidden={status !== "done"}>
+          Thank you for your interest in SVAVASS. Your application has been received.
+        </p>
+        <p className="ct-done ct-fail" role="alert" hidden={status !== "fail"}>
+          Sorry, we could not submit your application right now. Please try again, or email your resume to{" "}
+          <a href={`mailto:${HR_EMAIL}`}>{HR_EMAIL}</a>.
         </p>
         <p className="ct-legal">
-          We will use the details you share to respond to your SVAVASS enquiry.
-          Please refer to our <a href="/#privacy">Privacy Policy</a>.
+          We will use the details you share to review your application and contact you about relevant opportunities.
         </p>
       </div>
     </form>

@@ -45,8 +45,8 @@ export default function Clubhouse({ v }) {
             color: "#56625E",
           }}
         >
-          Approximately 68,700 sq. ft. of spaces made for favourite routines,
-          unexpected interests and the simple pleasure of being together.
+          Spaces for favourite routines, unexpected interests and the simple
+          pleasure of being together.
         </p>
         <div style={{ gridColumn: "1 / span 7" }}>
           <div

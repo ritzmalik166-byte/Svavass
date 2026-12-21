@@ -54,7 +54,6 @@ export default function Amenities() {
           style={{ gridColumn: "1 / span 6", borderTop: "2px solid #BB9A58" }}
         >
           <details
-            open
             style={{ borderBottom: "1px solid rgba(187, 154, 88, 0.3)" }}
           >
             <summary

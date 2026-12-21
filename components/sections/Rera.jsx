@@ -1,3 +1,13 @@
+export const RERA_URL =
+  "https://www.up-rera.in/Projectsummary?IRSAHEB=D6PY3lyims8%3D&NPJ6RAme=EusSIsJ3LWlYWJ0PurBGfw%3D%3D&PaURJEMAN4=ZL9MNERkNdahd4b2pG%2FFpiFivl1nFcOC&UI0aPA1ISD=JwgseQAawlE%3D&hfFlag=l6PcCWcVUkHesJ6Vd+wf+Q%3D%3D";
+
+const RERA_FACTS = [
+  ["Registered project", "Senior Living"],
+  ["RERA No.", "UPRERAPRJ151100/04/2026"],
+  ["Registered promoter", "CIPL Services Private Limited"],
+  ["RERA proposed completion", "20 March 2028"],
+];
+
 export default function Rera() {
   return (
     <section
@@ -29,6 +39,7 @@ export default function Rera() {
         >
           RERA &amp; Project Disclosure
         </p>
+        {/* QR code from the approved RERA Form C goes beside this list once supplied by the client. */}
         <dl
           style={{
             margin: "0",
@@ -37,42 +48,28 @@ export default function Rera() {
             gap: "10px 40px",
           }}
         >
-          <div>
-            <dt
-              style={{
-                fontSize: "0.7em",
-                fontWeight: "700",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#7A6232",
-              }}
-            >
-              RERA registration
-            </dt>
-            <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>
-              Available on request
-            </dd>
-          </div>
-          <div>
-            <dt
-              style={{
-                fontSize: "0.7em",
-                fontWeight: "700",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "#7A6232",
-              }}
-            >
-              Registered developer entity
-            </dt>
-            <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>
-              Available on request
-            </dd>
-          </div>
+          {RERA_FACTS.map(([label, value]) => (
+            <div key={label}>
+              <dt
+                style={{
+                  fontSize: "0.7em",
+                  fontWeight: "700",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "#7A6232",
+                }}
+              >
+                {label}
+              </dt>
+              <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>{value}</dd>
+            </div>
+          ))}
         </dl>
         <a
           className="btn-line"
-          href="#rera"
+          href={RERA_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -88,7 +85,7 @@ export default function Rera() {
             borderRadius: "999px",
           }}
         >
-          View RERA Details
+          View RERA Registration
           <svg
             aria-hidden="true"
             width="20"

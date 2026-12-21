@@ -102,7 +102,7 @@ export default function GalleryAlbums() {
             <div className="sp-split gl-album-head">
               <div>
                 <p className="sp-eyebrow">
-                  0{idx}&nbsp;&nbsp;·&nbsp;&nbsp;{photos.length} photos
+                  0{idx}&nbsp;&nbsp;·&nbsp;&nbsp;{photos.length} visuals
                 </p>
                 <h2 id={id} className="sp-h3">
                   {name}

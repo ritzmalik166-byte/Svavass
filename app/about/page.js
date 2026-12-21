@@ -370,17 +370,27 @@ export default function AboutPage() {
           <div>
             <p className="sp-eyebrow">Project disclosure</p>
             <dl>
-              <dt>RERA registration</dt>
-              <dd>[To be confirmed]</dd>
+              <dt>Registered Project</dt>
+              <dd>Senior Living</dd>
             </dl>
             <span className="divider" aria-hidden="true" />
             <dl>
-              <dt>Registered developer entity</dt>
-              <dd>[To be confirmed]</dd>
+              <dt>RERA No.</dt>
+              <dd>UPRERAPRJ151100/04/2026</dd>
+            </dl>
+            <span className="divider" aria-hidden="true" />
+            <dl>
+              <dt>Registered Promoter</dt>
+              <dd>CIPL Services Private Limited</dd>
+            </dl>
+            <span className="divider" aria-hidden="true" />
+            <dl>
+              <dt>RERA Proposed Completion</dt>
+              <dd>20 March 2028</dd>
             </dl>
           </div>
-          <a className="sp-btn is-line btn-line" href="/#rera">
-            View RERA Details <Arrow />
+          <a className="sp-btn is-line btn-line" href="https://www.up-rera.in/Projectsummary?IRSAHEB=D6PY3lyims8%3D&NPJ6RAme=EusSIsJ3LWlYWJ0PurBGfw%3D%3D&PaURJEMAN4=ZL9MNERkNdahd4b2pG%2FFpiFivl1nFcOC&UI0aPA1ISD=JwgseQAawlE%3D&hfFlag=l6PcCWcVUkHesJ6Vd+wf+Q%3D%3D" target="_blank" rel="noopener noreferrer">
+            View RERA Registration <Arrow />
           </a>
         </div>
         </div>

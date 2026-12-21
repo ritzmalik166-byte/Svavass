@@ -102,7 +102,7 @@ export default function Homes({ v }) {
                   background: "#BB9A58",
                 }}
               />
-              1 BHK — 40 planned homes
+              1 BHK
             </li>
             <li
               style={{
@@ -123,7 +123,7 @@ export default function Homes({ v }) {
                   background: "#FFFFFF",
                 }}
               />
-              2 BHK — 40 planned homes
+              2 BHK
             </li>
             <li
               style={{
@@ -144,7 +144,7 @@ export default function Homes({ v }) {
                   border: "3px solid #BB9A58",
                 }}
               />
-              3 BHK — 20 planned homes
+              3 BHK
             </li>
           </ul>
         </div>

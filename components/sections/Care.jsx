@@ -380,8 +380,8 @@ export default function Care({ v }) {
                     color: "#3C4A45",
                   }}
                 >
-                  The planned services include a 24/7 on-site ambulance and
-                  doctor-on-call arrangements.
+                  The proposed medical-support facilities include an infirmary,
+                  a 24/7 on-site ambulance and doctor-on-call arrangements.
                 </p>
               </div>
             </li>

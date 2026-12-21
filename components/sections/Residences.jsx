@@ -101,7 +101,7 @@ export default function Residences({ v }) {
               color: "#7A6232",
             }}
           >
-            Also in the residences
+            Additional Home &amp; Common-Area Features
           </p>
           <ul
             style={{

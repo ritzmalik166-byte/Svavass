@@ -4,27 +4,28 @@ import EnquiryForm from "@/components/subpage/EnquiryForm";
 export const metadata = {
   title: "Contact Us | SVAVASS",
   description:
-    "Contact the SVAVASS team: request a call back, plan a private visit to the estate near Bareilly, or find our phone, email and site details.",
+    "Contact the SVAVASS team: request a call back, plan a private visit to the estate near Bareilly, or find DFPL Group contact details and the project address.",
 };
 
-// Contact details are placeholders until DFPL Group supplies verified ones.
+// Published DFPL Group contact details (dfplgroup.com/contact.html).
+export const PROJECT_ADDRESS =
+  "Khasra Nos. 1263, 1264, 1266, 1267 and 1268, Village Meuri Khurd Kalan, Bisalpur Road, Bareilly, Uttar Pradesh.";
 const WAYS = [
-  ["Phone", "Call Us", ["[Verified sales phone]", "[Office hours]"], "/assets/pages/icon-phone.svg", "Call Now", "tel:"],
-  ["Email", "Write to Us", ["[Verified email]"], "/assets/pages/icon-mail.svg", "Send an Email", "mailto:"],
-  ["WhatsApp", "Message Us", ["[WhatsApp number, if used]"], "/assets/pages/icon-chat.svg", "Chat on WhatsApp", "#"],
-  ["Site", "Visit the Estate", ["[Verified project/site address]"], "/assets/pages/icon-pin.svg", "Get Directions", "#location"],
+  ["DFPL Group Enquiries", "Call Us", ["+91 11 41982300"], "/assets/pages/icon-phone.svg", "Call Now", "tel:+911141982300"],
+  ["DFPL Group Enquiries", "Write to Us", ["contact@dfplgroup.com"], "/assets/pages/icon-mail.svg", "Send an Email", "mailto:contact@dfplgroup.com"],
+  ["Site", "Project Address", [PROJECT_ADDRESS], "/assets/pages/icon-pin.svg", "View Location", "#location"],
 ];
 
 const STEPS = [
   ["Choose a date", "Pick a day that suits you, using the form or by calling us."],
   ["We confirm by phone", "Our team calls to confirm the time and who will be joining you."],
-  ["Walk the estate", "See the homes, the clubhouse and the gardens, and ask anything along the way."],
+  ["Explore SVAVASS", "Discover the project vision, explore the approved plans and discuss the proposed amenities with our team."],
 ];
 
 const FAQS = [
   [
     "How do I get a floor plan, price list or arrange a visit?",
-    "Use the enquiry form or contact DFPL Group through its verified sales details. The team can share approved floor plans, availability, pricing and visit arrangements when released.",
+    "Use the enquiry form, call +91 11 41982300 or write to contact@dfplgroup.com. The team can share approved floor plans, availability, pricing and visit arrangements when released.",
   ],
   [
     "Can family come along on a visit?",
@@ -32,11 +33,11 @@ const FAQS = [
   ],
   [
     "Where is SVAVASS located?",
-    "SVAVASS is planned in the Bareilly region of Uttar Pradesh, within a larger 20-acre estate setting.",
+    "SVAVASS is planned at Khasra Nos. 1263, 1264, 1266, 1267 and 1268, Village Meuri Khurd Kalan, Bisalpur Road, Bareilly, Uttar Pradesh.",
   ],
   [
     "What are the RERA registration details?",
-    "The applicable registration details will be provided following confirmation by the developer.",
+    "The project is registered as Senior Living under RERA No. UPRERAPRJ151100/04/2026. The registered promoter is CIPL Services Private Limited. The RERA-proposed completion date is 20 March 2028.",
   ],
 ];
 
@@ -78,9 +79,9 @@ export default function ContactPage() {
           <h2 id="ct-ways" className="sp-h2 sp-center">
             Ways to Reach Us
           </h2>
-          <ul className="sp-cards4" style={{ marginTop: 48 }}>
+          <ul className="sp-cards4 ct-ways-3" style={{ marginTop: 48 }}>
             {WAYS.map(([label, title, lines, icon, cta, href]) => (
-              <li key={label} className="sp-card ct-ways">
+              <li key={title} className="sp-card ct-ways">
                 <span className="ct-ico">
                   <img src={icon} alt="" width="28" height="28" />
                 </span>
@@ -88,7 +89,7 @@ export default function ContactPage() {
                 <h3>{title}</h3>
                 <p>
                   {lines.map((l, i) => (
-                    <span key={l}>
+                    <span key={i}>
                       {i > 0 && <br />}
                       {l}
                     </span>
@@ -159,28 +160,16 @@ export default function ContactPage() {
               Green Around You. The World Within Reach
             </h2>
             <p className="sp-lead">
-              Set in the Bareilly region of Uttar Pradesh, SVAVASS brings homes,
-              gardens and leisure spaces together in a larger estate setting.
+              SVAVASS is planned at Village Meuri Khurd Kalan, Bisalpur Road,
+              Bareilly, Uttar Pradesh.
             </p>
-            <p className="sp-eyebrow" style={{ marginTop: 28, marginBottom: 6 }}>
-              Getting here
-            </p>
-            <p className="sp-note" style={{ marginTop: 0 }}>
-              [Distances to the nearest railway station, airport, hospital and
-              city centre to be supplied by DFPL Group]
-            </p>
-            <div className="sp-btns" style={{ marginTop: 28 }}>
-              <a className="sp-btn is-gold btn-gold" href="#" style={{ minHeight: 52 }}>
-                Get Directions
-              </a>
-            </div>
           </div>
           <div className="ct-map">
             <span className="ct-ico">
               <img src="/assets/pages/icon-map.svg" alt="" width="28" height="28" />
             </span>
-            <strong>Bareilly Region, Uttar Pradesh</strong>
-            <p>[Embedded map with exact pin to be supplied by DFPL Group]</p>
+            <strong>Project Address</strong>
+            <p>{PROJECT_ADDRESS}</p>
           </div>
         </div>
       </section>
@@ -219,15 +208,15 @@ export default function ContactPage() {
             </div>
             <dl>
               <dt>Address</dt>
-              <dd>[Corporate office address]</dd>
+              <dd>G-2, G-29, Rasvilas Salcon, Ground Floor, Saket District Center, Saket, New Delhi - 110017</dd>
             </dl>
             <dl>
               <dt>Phone</dt>
-              <dd>[Corporate phone]</dd>
+              <dd><a href="tel:+911141982300">+91 11 41982300</a></dd>
             </dl>
             <dl>
               <dt>Email</dt>
-              <dd>[Corporate email]</dd>
+              <dd><a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a></dd>
             </dl>
           </div>
         </div>

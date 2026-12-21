@@ -1898,3 +1898,14 @@ fieldset.ct-field {
     --off: 16px;
   }
 }
+
+/* Careers: text-first layout, file field, failure state */
+.cr-apply.is-text { grid-template-columns: 360fr 640fr; gap: 48px 80px; }
+.cr-hr { margin-top: 20px; }
+.cr-hr a, .ct-fail a { color: inherit; text-decoration: underline; }
+.cr-file { padding-top: 12px; padding-bottom: 12px; cursor: pointer; }
+.ct-fail { background: #fbeeee; color: #8a2a2a; }
+@media (max-width: 900px) { .cr-apply.is-text { grid-template-columns: 1fr; } }
+.sp-cards4.ct-ways-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .sp-cards4.ct-ways-3 { grid-template-columns: 1fr; } }
+.ct-office-card dd a { color: inherit; }

@@ -1,10 +1,10 @@
-import SubPageShell, { Arrow, Crumb, Eyebrow } from "@/components/subpage/SubPageShell";
+import SubPageShell, { Crumb, Eyebrow } from "@/components/subpage/SubPageShell";
 import GalleryAlbums from "@/components/subpage/GalleryAlbums";
 
 export const metadata = {
   title: "Gallery | SVAVASS",
   description:
-    "Photos of SVAVASS near Bareilly: the estate, homes, clubhouse, wellness spaces, gardens and gathering spaces.",
+    "Visuals of SVAVASS near Bareilly: the estate, homes, clubhouse, wellness spaces, gardens and gathering spaces.",
 };
 
 export default function GalleryPage() {
@@ -21,39 +21,15 @@ export default function GalleryPage() {
             A Closer Look at Life Here
           </h1>
           <p className="sp-lead">
-            Walk through the estate, the homes and the spaces in between, one
-            picture at a time.
+            Explore the homes, gardens and shared spaces envisioned at SVAVASS,
+            one visual at a time.
           </p>
         </div>
       </section>
 
-      <section className="sp-pat-light" aria-label="Photo albums" style={{ padding: "72px 0 110px" }}>
+      <section className="sp-pat-light" aria-label="Visual albums" style={{ padding: "72px 0 110px" }}>
         <div className="sp-wrap">
           <GalleryAlbums />
-        </div>
-      </section>
-
-      <section className="sp-sec sp-pat-dark" aria-labelledby="gl-video">
-        <div className="sp-wrap">
-          <div className="sp-split gl-video-head">
-            <div>
-              <Eyebrow light>Videos and virtual tour</Eyebrow>
-              <h2 id="gl-video" className="sp-h2">
-                See It in Motion
-              </h2>
-            </div>
-            <p className="sp-lead">
-              Short films and a virtual walkthrough of the estate will be added
-              here soon.
-            </p>
-          </div>
-          <div className="gl-poster">
-            <div className="gl-poster-bg" aria-hidden="true">
-              <img src="/assets/pages/clubhouse-pool.jpg" alt="" />
-            </div>
-            <img className="logo" src="/assets/pages/play.svg" alt="" width="88" height="88" />
-            <p>[Walkthrough video and 360-degree tour to be supplied by DFPL Group]</p>
-          </div>
         </div>
       </section>
 
@@ -65,15 +41,12 @@ export default function GalleryPage() {
               Like What You See? See It in Person
             </h2>
             <p className="sp-lead">
-              Photographs only tell part of the story. Walk the estate and
-              picture a day that feels entirely yours.
+              Explore the vision behind SVAVASS, discover the planned spaces and
+              arrange a private conversation with our team.
             </p>
             <div className="sp-btns">
               <a className="sp-btn is-gold btn-gold" href="/contact#visit">
                 Plan a Private Visit
-              </a>
-              <a className="sp-btn is-line btn-line" href="/contact#enquire">
-                Request a Call Back <Arrow />
               </a>
             </div>
           </div>

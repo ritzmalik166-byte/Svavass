@@ -108,18 +108,6 @@ export default function Footer() {
           >
             Contact
           </a>
-          <a
-            href="/#privacy"
-            style={{ fontSize: "0.88em", textDecoration: "none" }}
-          >
-            Privacy Policy
-          </a>
-          <a
-            href="/#terms"
-            style={{ fontSize: "0.88em", textDecoration: "none" }}
-          >
-            Terms &amp; Conditions
-          </a>
         </nav>
         <div style={{ gridColumn: "10 / span 3" }}>
           <p
@@ -134,13 +122,15 @@ export default function Footer() {
           >
             Contact
           </p>
-          <p style={{ margin: "0", fontSize: "0.88em" }}>
-            <a href="/contact" style={{ textDecoration: "none" }}>
-              Send us an enquiry
-            </a>
-          </p>
+          <p style={{ margin: "0", fontSize: "0.88em" }}>DFPL Group Enquiries</p>
           <p style={{ margin: "4px 0 0", fontSize: "0.88em" }}>
-            Bareilly Region, Uttar Pradesh
+            <a href="tel:+911141982300" style={{ textDecoration: "none" }}>
+              +91 11 41982300
+            </a>
+            {" | "}
+            <a href="mailto:contact@dfplgroup.com" style={{ textDecoration: "none" }}>
+              contact@dfplgroup.com
+            </a>
           </p>
           <p
             style={{
@@ -156,7 +146,7 @@ export default function Footer() {
             RERA
           </p>
           <p style={{ margin: "0", fontSize: "0.82em" }}>
-            Registration details available on request.
+            RERA No.: UPRERAPRJ151100/04/2026 | Registered Project: Senior Living
           </p>
         </div>
         <div

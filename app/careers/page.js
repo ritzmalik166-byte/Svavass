@@ -62,22 +62,16 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section id="apply" className="sp-sec cr-pat-cream" aria-label="Enquiry form">
-        <div className="sp-wrap cr-apply">
+      <section id="apply" className="sp-sec cr-pat-cream" aria-label="Apply to SVAVASS">
+        <div className="sp-wrap cr-apply is-text">
           <div>
             <p className="sp-lead">
-              Share a few details about the home you have in mind and our team
-              will get in touch with plans, pricing and visit options.
+              Tell us a little about your experience and the kind of opportunity
+              you are looking for. We would love to hear from you.
             </p>
-            <div className="cr-art is-small">
-              <span className="cr-paper is-white" aria-hidden="true" />
-              <div className="sp-ph cr-arch">
-                <img
-                  src="/assets/pages/living-room.jpg"
-                  alt="A bright living room with glass doors open to a private garden"
-                />
-              </div>
-            </div>
+            <p className="ct-legal cr-hr">
+              Prefer email? Write to <a href="mailto:hr@dfplgroup.com">hr@dfplgroup.com</a>.
+            </p>
           </div>
           <CareersForm />
         </div>

@@ -1,8 +1,18 @@
 import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
+import Link from "next/link";
 import { sx } from "@/lib/sx";
 
+// Homepage preview: six visuals, one per category first, then the next ones in order.
+function pickSix(items) {
+  const seen = new Set();
+  const first = items.filter((it) => !seen.has(it.cat) && seen.add(it.cat));
+  const rest = items.filter((it) => !first.includes(it));
+  return [...first, ...rest].slice(0, 6);
+}
+
 export default function Gallery({ v }) {
+  const preview = pickSix(v.galItems);
   return (
     <section
       id="gallery"
@@ -54,31 +64,7 @@ export default function Gallery({ v }) {
           </p>
         </div>
         <div
-          role="group"
-          aria-label="Filter the gallery"
-          style={{
-            gridColumn: "1 / -1",
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "10px",
-          }}
-        >
-          {v.galFilters.map((f, i) => (
-            <Fragment key={i}>
-              <button
-                type="button"
-                aria-pressed={f.pressed}
-                onClick={f.go}
-                style={sx(f.style)}
-              >
-                {f.name}
-              </button>
-            </Fragment>
-          ))}
-        </div>
-        <div
           className="gal-grid"
-          aria-live="polite"
           style={{
             gridColumn: "1 / -1",
             display: "grid",
@@ -87,7 +73,7 @@ export default function Gallery({ v }) {
             gap: "24px",
           }}
         >
-          {v.galItems.map((gi, i) => (
+          {preview.map((gi, i) => (
             <Fragment key={i}>
               <figure style={{ margin: "0", animation: "fadein .45s ease" }}>
                 <div
@@ -115,6 +101,27 @@ export default function Gallery({ v }) {
               </figure>
             </Fragment>
           ))}
+        </div>
+        <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "center" }}>
+          <Link
+            className="btn-gold"
+            href="/gallery"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: "52px",
+              padding: "0 26px",
+              background: "#BB9A58",
+              color: "#231F20",
+              fontSize: "0.95em",
+              fontWeight: "700",
+              textDecoration: "none",
+              borderRadius: "999px",
+            }}
+          >
+            Explore the Gallery
+          </Link>
         </div>
         <ImageNote kind="both" light style={{ gridColumn: "1 / -1", textAlign: "center" }} />
       </div>

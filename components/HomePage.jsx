@@ -16,7 +16,6 @@ import Location from "./sections/Location";
 import Gallery from "./sections/Gallery";
 import About from "./sections/About";
 import Visit from "./sections/Visit";
-import WhySvavass from "./sections/WhySvavass";
 import Rera from "./sections/Rera";
 import Questions from "./sections/Questions";
 import Contact from "./sections/Contact";
@@ -548,7 +547,6 @@ export default class HomePage extends Component {
       [100, "", "Planned residences"],
       [3, "", "G+4 towers"],
       [68700, "Sq. Ft.", "Planned clubhouse", "Approx."],
-      [12, "Acres", "Landscaped area", "Approx."],
     ];
     const sp = this.state.statsP;
     const stats = statDefs.map((d) => ({
@@ -690,11 +688,11 @@ export default class HomePage extends Component {
         "Another little spot worth finding.",
       ],
       [
-        "Outdoor Fitness",
+        "Sports & Recreation",
         "/assets/pickleball-courts-a.jpg",
         "40% 55%",
         "A resident playing pickleball on the estate courts",
-        "Movement, when the mood strikes.",
+        "A little friendly competition, out in the open.",
       ],
     ];
     const gN = gDefs.length;
@@ -987,7 +985,6 @@ export default class HomePage extends Component {
         "1 BHK",
         "background: #BB9A58;",
         "1 BHK",
-        "40 planned homes",
         "Just the Right Space for Your Rhythm.",
         "Your favourite routines, your own quiet corners and a home that’s comfortably yours.",
       ],
@@ -996,7 +993,6 @@ export default class HomePage extends Component {
         "2 BHK",
         "background: #FFFFFF; box-shadow: inset 0 0 0 1px #D5C7A8;",
         "2 BHK",
-        "40 planned homes",
         "Room for What Matters to You.",
         "A space for shared moments without giving up time for yourself.",
       ],
@@ -1005,7 +1001,6 @@ export default class HomePage extends Component {
         "3 BHK",
         "border: 3px solid #BB9A58;",
         "3 BHK",
-        "20 planned homes",
         "More Room for Every Side of Life.",
         "For visiting family, interests old and new, and plans that keep growing.",
       ],
@@ -1016,9 +1011,9 @@ export default class HomePage extends Component {
         label: d[1],
         pressed: on ? "true" : "false",
         name: d[3],
-        count: d[4],
-        headline: d[5],
-        desc: d[6],
+        count: d[3],
+        headline: d[4],
+        desc: d[5],
         size: "",
         price: "On request",
         enqLabel: "Enquire about a " + d[3] + " home",
@@ -1185,7 +1180,6 @@ export default class HomePage extends Component {
         <Gallery v={v} />
         <About />
         <Visit />
-        <WhySvavass />
         <Rera />
         <Questions />
         <Contact />
