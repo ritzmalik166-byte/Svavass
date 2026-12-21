@@ -127,20 +127,8 @@ a:hover {
 }
 .hero-shade {
   background:
-    linear-gradient(
-      90deg,
-      rgba(10, 36, 30, 0.86) 0%,
-      rgba(10, 36, 30, 0.62) 34%,
-      rgba(10, 36, 30, 0.12) 62%,
-      rgba(10, 36, 30, 0) 100%
-    ),
-    linear-gradient(
-      0deg,
-      rgba(10, 36, 30, 0.88) 0%,
-      rgba(10, 36, 30, 0.4) 22%,
-      rgba(10, 36, 30, 0) 44%
-    ),
-    linear-gradient(180deg, rgba(10, 36, 30, 0.3) 0%, rgba(10, 36, 30, 0) 18%);
+    linear-gradient(90deg, rgba(16, 48, 42, 0.88) 0%, rgba(16, 48, 42, 0.55) 38%, rgba(16, 48, 42, 0) 70%),
+    linear-gradient(180deg, rgba(16, 48, 42, 0) 60%, rgba(16, 48, 42, 0.75) 100%);
 }
 @media (max-width: 900px) {
   .hero-shade {
@@ -495,7 +483,7 @@ html {
    640 (phones), 400 (small phones); 1600+ scales the type up.
    ------------------------------------------------------------------ */
 :root {
-  --gutter: clamp(20px, 5vw, 80px); /* space at the left and right page edges */
+  --gutter: clamp(20px, 6.1vw, 88px); /* space at the left and right page edges */
 }
 html {
   -webkit-text-size-adjust: 100%;
@@ -528,33 +516,34 @@ html {
   align-items: center;
   justify-content: space-between;
   gap: 12px 28px;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 13px;
+  padding-bottom: 13px;
 }
 .header-logo {
-  height: 64px;
+  height: 54px;
 }
 .main-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 22px;
+  gap: 6px 24px;
 }
 .main-nav a {
-  font-size: 0.86em;
-  font-weight: 500;
+  font-size: 0.842em;
+  font-weight: 400;
+  color: #111111;
 }
 .header-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0 26px;
+  min-height: 45px;
+  padding: 8px 21px;
   background: #bb9a58;
   color: #231f20 !important;
-  font-size: 0.95em !important;
-  font-weight: 700 !important;
+  font-size: 0.842em !important;
+  font-weight: 500 !important;
   text-decoration: none !important;
-  border-radius: 999px;
+  border-radius: 26px;
   white-space: nowrap;
 }
 .header-end {
@@ -747,7 +736,7 @@ html {
   transition: height 0.3s ease;
 }
 .site-header.is-scrolled .header-logo {
-  height: 52px;
+  height: 48px;
 }
 .scroll-progress {
   position: absolute;
@@ -815,21 +804,20 @@ html {
 .nav-text-size {
   display: none;
 }
+/* not in the Figma header bar; still offered in the mobile menu */
+.bar-text-size {
+  display: none !important;
+}
 @media (min-width: 1361px) {
-  /* Equal side columns keep the links centred on the page itself, not just
-     in the space left between the logo and the buttons. */
+  /* Figma: logo left; links and button grouped on the right */
   .header-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  }
-  .header-row > a:first-child {
-    justify-self: start;
-  }
-  .header-end {
-    justify-self: end;
+    gap: 24px;
   }
   .main-nav {
-    justify-content: center;
+    margin-left: auto;
+  }
+  .main-nav {
+    justify-content: flex-end;
     align-items: center;
   }
   .main-nav a:not(.header-cta)::after {
@@ -1143,4 +1131,33 @@ html {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #7a6232;
+}
+
+/* Section headings: bold, 36px, kept on one line where there is room */
+section h2 {
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 640px) {
+  section h2 { font-size: 28px !important; }
+}
+
+/* Wellness icons: scroll sideways on small screens */
+@media (max-width: 900px) {
+  .care-icons {
+    display: flex !important;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 6px !important;
+  }
+  .care-icons li {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
 }

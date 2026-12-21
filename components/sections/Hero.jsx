@@ -1,8 +1,19 @@
-import ImageNote from "@/components/ImageNote";
 import { Fragment } from "react";
 import { sx } from "@/lib/sx";
 
+const arrowBtn = {
+  width: "52px",
+  height: "52px",
+  borderRadius: "999px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  cursor: "pointer",
+  padding: "0",
+};
+
 export default function Hero({ v }) {
+  const active = v.slides.find((s) => s.selected === "true") || v.slides[0];
   return (
     <section
       id="top"
@@ -12,309 +23,154 @@ export default function Hero({ v }) {
         position: "relative",
         background: "#10302A",
         color: "#FFFFFF",
-        minHeight: "clamp(660px, 92vh, 880px)",
+        height: "max(560px, calc(100svh - 160px))",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
       }}
     >
-      <div
-        aria-hidden="true"
-        style={{ position: "absolute", inset: "0", zIndex: "0" }}
-      >
+      <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "0" }}>
         {v.slides.map((s, i) => (
           <Fragment key={i}>
-            <img
-              className="slide-img"
-              src={s.img}
-              alt=""
-              style={sx(s.imgStyle)}
-            />
+            <img className="slide-img" src={s.img} alt="" style={sx(s.imgStyle)} />
           </Fragment>
         ))}
-        <div
-          className="hero-shade"
-          style={{ position: "absolute", inset: "0", zIndex: "3" }}
-        />
+        <div className="hero-shade" style={{ position: "absolute", inset: "0", zIndex: "3" }} />
       </div>
+
       <div
-        className="wrap g"
+        className="wrap"
         style={{
           position: "relative",
           zIndex: "1",
           width: "100%",
           flex: "1 1 auto",
-          alignItems: "center",
-          paddingTop: "clamp(56px, 7vw, 104px)",
-          paddingBottom: "40px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: "28px",
+          paddingTop: "clamp(64px, 7.8vw, 112px)",
         }}
       >
-        <div style={{ gridColumn: "1 / span 7" }}>
-          <h1
+        <div aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+          <span style={{ width: "36px", height: "1.5px", background: "#CDB27A" }} />
+          <span
             style={{
-              margin: "0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2.2em, 4vw, 3.6em)",
-              lineHeight: "1.08",
-              letterSpacing: "-0.01em",
-              color: "#FFFFFF",
-            }}
-          >
-            Your Own Home. Your Own Plans.
-          </h1>
-          <p
-            style={{
-              margin: "14px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontSize: "clamp(1.3em, 2vw, 1.7em)",
-              lineHeight: "1.2",
+              fontSize: "13px",
+              fontWeight: "700",
+              letterSpacing: "0.18em",
+              textTransform: "uppercase",
               color: "#CDB27A",
             }}
           >
-            Ab Zindagi Aur Bhi Apni
-          </p>
-          <div
-            style={{
-              marginTop: "32px",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "14px 16px",
-            }}
-          >
-            <a
-              className="btn-gold"
-              href="#estate"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                gap: "10px",
-                minHeight: "58px",
-                padding: "0 32px",
-                background: "#BB9A58",
-                color: "#231F20",
-                fontSize: "0.95em",
-                fontWeight: "700",
-                textDecoration: "none",
-                borderRadius: "999px",
-              }}
-            >
-              Explore the Estate
-            </a>
-          </div>
+            {active.tab}
+          </span>
         </div>
+        <h1
+          style={{
+            margin: "0",
+            fontWeight: "600",
+            fontSize: "clamp(2.2rem, 3.9vw, 56px)",
+            lineHeight: "1.1",
+            textTransform: "capitalize",
+            color: "#FFFFFF",
+          }}
+        >
+          Ab Zindagi Aur Bhi Apni
+        </h1>
+        <a
+          className="btn-gold"
+          href="#visit"
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            padding: "17px 30px",
+            background: "#BB9A58",
+            color: "#231F20",
+            fontSize: "16px",
+            fontWeight: "700",
+            textDecoration: "none",
+            borderRadius: "999px",
+          }}
+        >
+          Plan a private visit
+        </a>
       </div>
+
       <div
-        className="wrap light"
+        className="wrap"
         style={{
           position: "relative",
           zIndex: "1",
           width: "100%",
-          paddingBottom: "clamp(28px, 3vw, 40px)",
+          paddingBottom: "20px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "20px",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            alignItems: "flex-end",
-            justifyContent: "space-between",
-            gap: "20px 32px",
-            paddingBottom: "22px",
-            borderBottom: "1px solid rgba(255, 255, 255, 0.18)",
-          }}
-        >
-          <div
-            aria-live="polite"
-            style={{ display: "grid", minWidth: "0", maxWidth: "32em" }}
-          >
-            {v.slides.map((s, i) => (
-              <Fragment key={i}>
-                <div aria-hidden={s.hidden} style={sx(s.capStyle)}>
-                  <p
-                    style={{
-                      margin: "0",
-                      fontSize: "0.7em",
-                      fontWeight: "700",
-                      letterSpacing: "0.16em",
-                      textTransform: "uppercase",
-                      color: "#CDB27A",
-                    }}
-                  >
-                    Scene {s.num}
-                  </p>
-                  <p
-                    style={{
-                      margin: "8px 0 0",
-                      fontFamily: "var(--font-heading), Georgia, serif",
-                      fontSize: "1.45em",
-                      lineHeight: "1.2",
-                      color: "#FFFFFF",
-                    }}
-                  >
-                    {s.line}
-                  </p>
-                </div>
-              </Fragment>
-            ))}
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-            <p
-              style={{
-                margin: "0",
-                display: "flex",
-                alignItems: "baseline",
-                gap: "6px",
-                fontFamily: "var(--font-heading), Georgia, serif",
-                color: "#FFFFFF",
-              }}
-            >
-              <span
-                style={{
-                  fontSize: "1.6em",
-                  lineHeight: "1",
-                  fontVariantNumeric: "tabular-nums",
-                }}
-              >
-                {v.counter}
-              </span>
-              <span style={{ fontSize: "0.9em", color: "#BFD0CA" }}>/ 05</span>
-            </p>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <button
-                type="button"
-                aria-label="Previous scene"
-                onClick={v.prevSlide}
-                style={{
-                  flex: "0 0 48px",
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  border: "1.5px solid rgba(255, 255, 255, 0.55)",
-                  background: "rgba(16, 48, 42, 0.25)",
-                  color: "#FFFFFF",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M15 18l-6-6 6-6" />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label={v.pauseLabel}
-                onClick={v.togglePause}
-                style={{
-                  flex: "0 0 48px",
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  border: "1.5px solid rgba(255, 255, 255, 0.55)",
-                  background: "rgba(16, 48, 42, 0.25)",
-                  color: "#FFFFFF",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d={v.pauseIcon} />
-                </svg>
-              </button>
-              <button
-                type="button"
-                aria-label="Next scene"
-                onClick={v.nextSlide}
-                style={{
-                  flex: "0 0 48px",
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  border: "1.5px solid #BB9A58",
-                  background: "#BB9A58",
-                  color: "#231F20",
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <svg
-                  aria-hidden="true"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M9 6l6 6-6 6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-        <div
-          className="hero-tabs"
-          role="group"
-          aria-label="Choose a scene"
-          style={{
-            marginTop: "18px",
-            display: "grid",
-            gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-            gap: "16px",
-          }}
-        >
-          {v.slides.map((s, i) => (
-            <Fragment key={i}>
-              <button
-                type="button"
-                aria-pressed={s.selected}
-                onClick={s.go}
-                style={sx(s.tabStyle)}
-              >
-                <span
+        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+          <span style={{ fontSize: "15px", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
+            {v.counter}
+          </span>
+          <div role="group" aria-label="Choose a scene" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {v.slides.map((s, i) => {
+              const on = s.selected === "true";
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  aria-label={`Scene ${s.num}: ${s.tab}`}
+                  aria-pressed={s.selected}
+                  onClick={s.go}
                   style={{
-                    display: "block",
-                    height: "2px",
-                    borderRadius: "2px",
-                    background: "rgba(255, 255, 255, 0.28)",
-                    overflow: "hidden",
+                    padding: "10px 0",
+                    background: "none",
+                    border: "0",
+                    cursor: "pointer",
                   }}
                 >
-                  <span style={sx(s.barStyle)} />
-                </span>
-                <span style={{ display: "block", marginTop: "10px" }}>
-                  {s.tab}
-                </span>
-              </button>
-            </Fragment>
-          ))}
+                  <span
+                    style={{
+                      display: "block",
+                      width: on ? "72px" : "40px",
+                      height: on ? "3px" : "2px",
+                      borderRadius: "2px",
+                      background: on ? "#BB9A58" : "rgba(255, 255, 255, 0.35)",
+                      transition: "width .4s ease, background .4s ease",
+                    }}
+                  />
+                </button>
+              );
+            })}
+          </div>
+          <span style={{ fontSize: "15px", fontWeight: "500", color: "rgba(255, 255, 255, 0.6)" }}>
+            0{v.slides.length}
+          </span>
         </div>
-        <ImageNote kind="both" light style={{ gridColumn: "1 / -1", textAlign: "center" }} />
+        <div style={{ display: "flex", gap: "12px" }}>
+          <button
+            type="button"
+            aria-label="Previous scene"
+            onClick={v.prevSlide}
+            style={{ ...arrowBtn, background: "transparent", border: "1px solid rgba(255, 255, 255, 0.45)", color: "#FFFFFF" }}
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next scene"
+            onClick={v.nextSlide}
+            style={{ ...arrowBtn, background: "#BB9A58", border: "0", color: "#231F20" }}
+          >
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
   );

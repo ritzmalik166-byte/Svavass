@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import "./subpages.css";
+import "./home-sections.css";
 
 // Fonts are self-hosted from app/fonts (latin subset), so builds and the dev
 // server never depend on reaching Google Fonts.

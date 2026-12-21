@@ -9,43 +9,13 @@ const LINKS = [
   ["/contact", "Contact Us"],
 ];
 
-// Text size: three symbol buttons (zoom out, reset, zoom in) stepping through
-// the three sizes held by HomePage (normal, larger, largest).
+// Text size (Figma "Text Size Control"): accessibility badge, A−, the current
+// percentage (click to reset) and A+, stepping through HomePage's three sizes.
 const STEPS = [
-  ["pressedA", "setA", "normal"],
-  ["pressedB", "setB", "larger"],
-  ["pressedC", "setC", "largest"],
+  ["pressedA", "setA", "100%"],
+  ["pressedB", "setB", "110%"],
+  ["pressedC", "setC", "120%"],
 ];
-
-function ZoomIcon({ kind }) {
-  const common = {
-    width: 22,
-    height: 22,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2.2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": "true",
-    focusable: "false",
-  };
-  if (kind === "reset")
-    return (
-      <svg {...common}>
-        <path d="M4 12a8 8 0 1 0 2.6-5.9" />
-        <path d="M4 4v4.5h4.5" />
-      </svg>
-    );
-  return (
-    <svg {...common}>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M15.5 15.5 21 21" />
-      <path d="M7.5 10.5h6" />
-      {kind === "in" && <path d="M10.5 7.5v6" />}
-    </svg>
-  );
-}
 
 function TextSize({ v, className }) {
   const at = Math.max(
@@ -60,35 +30,40 @@ function TextSize({ v, className }) {
       className={"text-size " + className}
     >
       <span className="text-size-label">Text size</span>
+      <span className="ts-badge" aria-hidden="true">
+        <img src="/assets/ui/accessibility.svg" alt="" width="18" height="18" />
+      </span>
       <button
         type="button"
+        className="ts-step ts-minus"
         aria-label="Make text smaller"
         title="Make text smaller"
         disabled={at === 0}
         onClick={at > 0 ? go(at - 1) : undefined}
       >
-        <ZoomIcon kind="out" />
+        A−
       </button>
       <button
         type="button"
-        aria-label="Reset text size"
+        className="ts-reset"
+        aria-label={`Text size ${STEPS[at][2]}. Reset to 100%`}
         title="Reset text size"
-        disabled={at === 0}
         onClick={go(0)}
       >
-        <ZoomIcon kind="reset" />
+        {STEPS[at][2]}
       </button>
       <button
         type="button"
+        className="ts-step ts-plus"
         aria-label="Make text larger"
         title="Make text larger"
         disabled={at === STEPS.length - 1}
         onClick={at < STEPS.length - 1 ? go(at + 1) : undefined}
       >
-        <ZoomIcon kind="in" />
+        A+
       </button>
       <span className="text-size-status" role="status">
-        Text size: {STEPS[at][2]}
+        Text size {STEPS[at][2]}
       </span>
     </div>
   );

@@ -78,15 +78,14 @@ export default class HomePage extends Component {
     this.birdMove = (e) => {
       if (this.reduce || !this.birdEl) return;
       const r = e.currentTarget.getBoundingClientRect();
-      this.bt = { x: e.clientX - r.left + 20, y: e.clientY - r.top - 50 };
+      const x = e.clientX - r.left,
+        y = e.clientY - r.top;
+      this.birdEl.style.transform =
+        "translate(" + x + "px, " + y + "px) translate(-50%, -50%)";
       if (!this.birdShown) {
         this.birdShown = true;
-        this.bp = { x: this.bt.x + 40, y: this.bt.y - 30 };
-        this.birdEl.style.transform =
-          "translate(" + this.bp.x + "px, " + this.bp.y + "px)";
         this.birdEl.style.opacity = "1";
       }
-      this.flyBird();
     };
     this.birdLeave = () => {
       this.birdShown = false;
@@ -349,7 +348,7 @@ export default class HomePage extends Component {
         num: "03",
         line: "Your Kind of Feeling Good.",
         img: "/assets/pranayama-garden-deck.jpg",
-        pos: "50% 50%",
+        pos: "50% 18%",
         alt: "A resident practising pranayama on a garden deck",
       },
       {
@@ -357,7 +356,7 @@ export default class HomePage extends Component {
         num: "04",
         line: "Make Time for Your People.",
         img: "/assets/grandmother-granddaughter-hug.jpg",
-        pos: "40% 50%",
+        pos: "40% 25%",
         alt: "A grandmother hugging her granddaughter as the family arrives",
       },
       {
@@ -380,12 +379,12 @@ export default class HomePage extends Component {
         imgStyle:
           "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: " +
           d.pos +
-          "; display: block; z-index: " +
+          "; transform-origin: 50% 0%; display: block; z-index: " +
           (on ? 2 : 1) +
           "; clip-path: " +
           (on ? "inset(0 0 0 0)" : "inset(0 100% 0 0)") +
           "; transform: scale(" +
-          (on ? 1.08 : 1) +
+          (on ? 1.04 : 1) +
           "); transition: " +
           (on
             ? "clip-path 1.2s cubic-bezier(.65, 0, .25, 1), transform 8s linear"
@@ -728,6 +727,7 @@ export default class HomePage extends Component {
         img: d[1],
         alt: d[3],
         line: d[4],
+        imgPos: d[2],
         num: "0" + (i + 1),
         hidden: on ? "false" : "true",
         pressed: on ? "true" : "false",
@@ -864,19 +864,11 @@ export default class HomePage extends Component {
       "Gathering Spaces",
     ];
     const gf = this.state.galFilter || "All";
-    const galFilters = galNames.map((n) => {
-      const on = n === gf;
-      return {
-        name: n,
-        pressed: on ? "true" : "false",
-        go: () => this.setState({ galFilter: n }),
-        style:
-          "min-height: 44px; padding: 0 20px; border-radius: 999px; font-family: inherit; font-size: 0.86em; font-weight: 700; cursor: pointer; transition: background-color .3s, color .3s; " +
-          (on
-            ? "background: #BB9A58; color: #231F20; border: 2px solid #BB9A58;"
-            : "background: transparent; color: #FFFFFF; border: 2px solid rgba(255, 255, 255, 0.45);"),
-      };
-    });
+    const galFilters = galNames.map((name) => ({
+      name,
+      selected: name === gf,
+      go: () => this.setState({ galFilter: name }),
+    }));
     const galItems = galDefs
       .filter((d) => gf === "All" || d[0] === gf)
       .map((d) => ({

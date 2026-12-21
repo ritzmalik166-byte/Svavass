@@ -204,12 +204,14 @@ export default function DayAtSvavass({ v }) {
             }}
           >
             <img
-              src="/assets/club-library-reading.jpg"
-              alt="A resident reading the newspaper in the club library"
+              src="/assets/pickleball-doubles-garden.jpg"
+              alt="Two residents playing a doubles game of pickleball on the garden courts"
               style={{
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
+                objectPosition: "50% 30%",
+                transformOrigin: "50% 35%",
                 display: "block",
               }}
             />
@@ -223,11 +225,11 @@ export default function DayAtSvavass({ v }) {
               lineHeight: "1.2",
             }}
           >
-            Time Well Spent
+            One More Round
           </h3>
           <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
-            A favourite book in the library, a little music or a quiet hour of
-            your own.
+            Table tennis, carrom, pickleball or a friendly challenge you won’t
+            want to lose.
           </p>
         </article>
         <article
@@ -279,14 +281,12 @@ export default function DayAtSvavass({ v }) {
             }}
           >
             <img
-              src="/assets/pickleball-courts-b.jpg"
-              alt="A resident playing pickleball on the estate courts"
+              src="/assets/club-library-reading.jpg"
+              alt="A resident reading the newspaper in the club library"
               style={{
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                objectPosition: "62% 15%",
-                transformOrigin: "62% 30%",
                 display: "block",
               }}
             />
@@ -300,11 +300,11 @@ export default function DayAtSvavass({ v }) {
               lineHeight: "1.2",
             }}
           >
-            One More Round
+            Time Well Spent
           </h3>
           <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
-            Table tennis, carrom, pickleball or a friendly challenge you won’t
-            want to lose.
+            A favourite book in the library, a little music or a quiet hour of
+            your own.
           </p>
         </article>
         <article

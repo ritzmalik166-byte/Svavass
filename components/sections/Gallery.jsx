@@ -1,108 +1,70 @@
 import ImageNote from "@/components/ImageNote";
-import { Fragment } from "react";
 import Link from "next/link";
 import { sx } from "@/lib/sx";
 
-// Homepage preview: six visuals, one per category first, then the next ones in order.
-function pickSix(items) {
-  const seen = new Set();
-  const first = items.filter((it) => !seen.has(it.cat) && seen.add(it.cat));
-  const rest = items.filter((it) => !first.includes(it));
-  return [...first, ...rest].slice(0, 6);
-}
+export default function Gallery({ v: { galFilters, galItems } }) {
+  const active = galFilters.findIndex((tab) => tab.selected);
 
-export default function Gallery({ v }) {
-  const preview = pickSix(v.galItems);
+  function navigateTabs(event) {
+    const count = galFilters.length;
+    const next = {
+      ArrowLeft: (active + count - 1) % count,
+      ArrowRight: (active + 1) % count,
+      Home: 0,
+      End: count - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    event.currentTarget.children[next].focus();
+    galFilters[next].go();
+  }
+
   return (
-    <section
-      id="gallery"
-      className="pattern light"
-      style={{
-        backgroundColor: "#194339",
-        color: "#FFFFFF",
-        padding: "clamp(72px, 8vw, 120px) 0",
-      }}
-    >
-      <div className="wrap g">
-        <div style={{ gridColumn: "1 / span 7" }}>
-          <p
-            style={{
-              margin: "0",
-              fontSize: "0.72em",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#CDB27A",
-            }}
-          >
-            Location &amp; gallery
-          </p>
-          <h2
-            className="reveal"
-            style={{
-              margin: "18px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
-              color: "#FFFFFF",
-            }}
-          >
-            A Closer Look at Life Here
-          </h2>
-          <p
-            style={{
-              margin: "20px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
-              color: "#D6E2DE",
-            }}
-          >
-            Discover SVAVASS in the Bareilly region of Uttar Pradesh. Explore
-            the architecture, landscapes and spaces envisioned for everyday
-            living.
-          </p>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div className="wrap">
+        <div>
+          <p className="hs-eyebrow">The Gallery</p>
+          <h2 id="gallery-title">A Closer Look at Life Here</h2>
         </div>
         <div
-          className="gal-grid"
-          style={{
-            gridColumn: "1 / -1",
-            display: "grid",
-            gridTemplateColumns:
-              "repeat(auto-fill, minmax(min(300px, 100%), 1fr))",
-            gap: "24px",
-          }}
+          className="gal-tabs"
+          role="tablist"
+          aria-label="Gallery categories"
+          onKeyDown={navigateTabs}
         >
-          {preview.map((gi, i) => (
-            <Fragment key={i}>
-              <figure style={{ margin: "0", animation: "fadein .45s ease" }}>
-                <div
-                  className="zoom"
-                  style={{
-                    aspectRatio: "4 / 3",
-                    overflow: "hidden",
-                    borderRadius: "28px 28px 0 0",
-                    background: "#3C4A45",
-                  }}
-                >
-                  <img src={gi.img} alt={gi.alt} style={sx(gi.imgStyle)} />
-                </div>
-                <figcaption
-                  style={{
-                    marginTop: "10px",
-                    fontSize: "0.78em",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#CDB27A",
-                  }}
-                >
-                  {gi.cat}
-                </figcaption>
-              </figure>
-            </Fragment>
+          {galFilters.map(({ name, selected, go }, index) => (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              id={`gallery-tab-${index}`}
+              aria-selected={selected}
+              aria-controls="gallery-panel"
+              tabIndex={selected ? 0 : -1}
+              onClick={go}
+            >
+              {name}
+            </button>
           ))}
         </div>
-        <div style={{ gridColumn: "1 / -1", display: "flex", justifyContent: "center" }}>
+        <div
+          id="gallery-panel"
+          role="tabpanel"
+          aria-labelledby={`gallery-tab-${active}`}
+          tabIndex={0}
+        >
+          <div className="gal-grid" key={active}>
+            {galItems.map(({ img, alt, imgStyle, cat }, index) => (
+              <figure key={img} style={{ "--card-index": index }}>
+                <div className="zoom">
+                  <img src={img} alt={alt} style={sx(imgStyle)} loading="lazy" />
+                </div>
+                <figcaption>{cat}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+        <div style={{ marginTop: "48px", textAlign: "center" }}>
           <Link
             className="btn-gold"
             href="/gallery"
@@ -110,11 +72,11 @@ export default function Gallery({ v }) {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              minHeight: "52px",
-              padding: "0 26px",
+              minHeight: "45px",
+              padding: "0 21px",
               background: "#BB9A58",
               color: "#231F20",
-              fontSize: "0.95em",
+              fontSize: "0.87em",
               fontWeight: "700",
               textDecoration: "none",
               borderRadius: "999px",
@@ -123,7 +85,7 @@ export default function Gallery({ v }) {
             Explore the Gallery
           </Link>
         </div>
-        <ImageNote kind="both" light style={{ gridColumn: "1 / -1", textAlign: "center" }} />
+        <ImageNote kind="both" light style={{ textAlign: "center", marginTop: "24px" }} />
       </div>
     </section>
   );

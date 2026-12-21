@@ -74,7 +74,7 @@ export default function ScrollAnimations() {
     all("img").forEach((img) => {
       // Logos are not photos: no zoom, wipe or parallax drift.
       if (
-        img.closest(".g-scene, .map-card, .cr-art") ||
+        img.closest(".g-scene, .map-card, .cr-art, .wl, .gal-grid") ||
         img.classList.contains("logo") ||
         img.closest(".gl-lightbox") ||
         img.width < 60
@@ -116,7 +116,7 @@ export default function ScrollAnimations() {
       "article, figure, details, .stats-grid > div, #project dl > div, ul > li, ol > li, tbody > tr";
     const seen = new Map();
     all(`:is(${groups})`).forEach((el) => {
-      if (el.closest(".g-scene, .main-nav")) return;
+      if (el.closest(".g-scene, .main-nav, .gal-grid")) return;
       const i = seen.get(el.parentElement) || 0;
       seen.set(el.parentElement, i + 1);
       tag(
@@ -126,6 +126,7 @@ export default function ScrollAnimations() {
       );
     });
 
+    all(".ft-word").forEach((word) => tag(word, "wordmark"));
     root.classList.add("anim-on");
     const io = new IntersectionObserver(
       (entries) => {

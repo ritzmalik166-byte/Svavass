@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const FAQS = [
   ["What is SVAVASS?", "SVAVASS is a planned estate for wellbeing and senior living near Bareilly, bringing together private residences, shared lifestyle spaces and wellness-focused amenities."],
   ["Where is SVAVASS located?", "The RERA-registered project is located at Khasra Nos. 1263, 1264, 1266, 1267 and 1268, Village Meuri Khurd Kalan, Bisalpur Road, Bareilly, Uttar Pradesh."],
@@ -8,7 +12,18 @@ const FAQS = [
   ["What are the RERA registration and completion details?", "The registered project name is Senior Living, with RERA No. UPRERAPRJ151100/04/2026. The RERA-proposed completion date is 20 March 2028; this should not be represented as a confirmed possession date."],
 ];
 
+// Topic tabs group the existing questions (by index into FAQS).
+const TOPICS = [
+  ["About SVAVASS", [0, 1, 6]],
+  ["Homes & pricing", [2, 5]],
+  ["Living here", [3, 4]],
+];
+
 export default function Questions() {
+  const [topic, setTopic] = useState(0);
+  const [open, setOpen] = useState(0);
+  const list = TOPICS[topic][1];
+
   return (
     <section
       id="questions"
@@ -20,92 +35,66 @@ export default function Questions() {
       }}
     >
       <div className="wrap g" style={{ alignItems: "start" }}>
-        <div style={{ gridColumn: "1 / span 4" }}>
-          <p
-            style={{
-              margin: "0",
-              fontSize: "0.72em",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#CDB27A",
-            }}
-          >
+        <div className="fq-intro" style={{ gridColumn: "1 / span 4" }}>
+          <p className="hs-eyebrow" style={{ color: "#CDB27A" }}>
             FAQs
           </p>
-          <h2
-            className="reveal"
-            style={{
-              margin: "18px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
-              color: "#FFFFFF",
-            }}
-          >
+          <h2 className="reveal hs-title" style={{ color: "#FFFFFF" }}>
             Good Questions. Thoughtful Answers.
           </h2>
-          <p
-            style={{
-              margin: "20px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
-              color: "#D6E2DE",
-            }}
-          >
+          <p style={{ margin: "20px 0 0", fontSize: "1em", color: "#D6E2DE" }}>
             Here are a few useful things to know as you get to know SVAVASS.
           </p>
         </div>
-        <div
-          style={{ gridColumn: "6 / span 7", borderTop: "2px solid #BB9A58" }}
-        >
-          {FAQS.map(([q, a], i) => (
-            <details
-              key={q}
-              open={i === 0}
-              style={{ borderBottom: "1px solid rgba(187, 154, 88, 0.3)" }}
-            >
-              <summary
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "20px",
-                  minHeight: "68px",
-                  padding: "14px 0",
-                  fontSize: "1.05em",
-                  fontWeight: "700",
+        <div className="fq" style={{ gridColumn: "6 / span 7" }}>
+          <div className="fq-tabs" role="tablist" aria-label="FAQ topics">
+            {TOPICS.map(([label, ids], k) => (
+              <button
+                key={label}
+                type="button"
+                role="tab"
+                aria-selected={k === topic}
+                aria-controls="fq-list"
+                className={"fq-tab" + (k === topic ? " is-on" : "")}
+                onClick={() => {
+                  setTopic(k);
+                  setOpen(0);
                 }}
               >
-                {q}
-                <svg
-                  aria-hidden="true"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="#BB9A58"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  style={{ flex: "0 0 24px" }}
-                >
-                  <path d="M5 12h14" />
-                  <path className="plus-v" d="M12 5v14" />
-                </svg>
-              </summary>
-              <p
-                style={{
-                  margin: "0 0 22px",
-                  maxWidth: "36em",
-                  fontSize: "0.96em",
-                  color: "#D6E2DE",
-                }}
-              >
-                {a}
-              </p>
-            </details>
-          ))}
+                {label}
+                <span>{ids.length}</span>
+              </button>
+            ))}
+          </div>
+          <div className="fq-list" id="fq-list" role="tabpanel">
+            {list.map((qi, k) => {
+              const [q, a] = FAQS[qi];
+              const isOpen = open === k;
+              return (
+                <div key={q} className={"fq-item" + (isOpen ? " is-open" : "")}>
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={"fq-a-" + qi}
+                      onClick={() => setOpen(isOpen ? -1 : k)}
+                    >
+                      {q}
+                      <span className="fq-toggle" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                          <path d="M5 12h14" />
+                          {!isOpen && <path d="M12 5v14" />}
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div className="fq-a" id={"fq-a-" + qi} hidden={!isOpen}>
+                    <p>{a}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
