@@ -13,7 +13,7 @@ const SLIDES = [
       "Chair yoga for a gentler practice",
       "Quiet corners for meditation and breathwork",
     ],
-    alt: "Residents meditating together in a shaded garden pavilion",
+    alt: "Older residents meditating on yoga mats in an open garden pavilion beside a lake",
   },
   {
     key: "ayurveda",
@@ -21,7 +21,7 @@ const SLIDES = [
     eyebrow: "Traditional care, close to home",
     body: "Ayurvedic therapies and spa treatments are planned within the estate, so restorative care is a short walk from your door rather than a trip across the city.",
     points: ["Ayurvedic massage and oil therapies", "Relaxation rooms for unhurried recovery"],
-    alt: "A calm Ayurveda treatment room with a massage bed",
+    alt: "A carved wooden Ayurveda treatment bed in a calm spa room opening onto a garden",
   },
   {
     key: "panchakarma",
@@ -33,7 +33,7 @@ const SLIDES = [
       "Practitioner-led therapies",
       "Rest and diet guidance between sessions",
     ],
-    alt: "A practitioner giving a Panchakarma therapy",
+    alt: "A practitioner giving an older woman Shirodhara, a Panchakarma oil therapy",
   },
   {
     key: "naturopathy",
@@ -41,7 +41,7 @@ const SLIDES = [
     eyebrow: "Healing through natural routines",
     body: "Naturopathy uses diet, water, sunlight and rest to support everyday wellbeing. It sits naturally alongside the estate’s gardens and open green spaces.",
     points: ["Diet and lifestyle guidance", "Hydrotherapy and natural treatments"],
-    alt: "Two residents walking through a green garden",
+    alt: "An older couple walking barefoot on a garden path beside a water channel",
   },
   {
     key: "swimming",
@@ -53,7 +53,7 @@ const SLIDES = [
       "Low-impact fitness equipment",
       "Space for group activity classes",
     ],
-    alt: "The estate swimming pool surrounded by palms",
+    alt: "An older man swimming laps in the palm-lined estate pool",
   },
   {
     key: "physio",
@@ -61,7 +61,7 @@ const SLIDES = [
     eyebrow: "Support that keeps you moving",
     body: "Physiotherapy and health counselling are included in the wellness and care offering, helping residents recover well and stay confident in daily movement.",
     points: ["Mobility and recovery sessions", "Regular health conversations with experts"],
-    alt: "A physiotherapist helping a resident with a mobility session",
+    alt: "A physiotherapist guiding a seated resident through a resistance-band exercise",
   },
 ];
 
@@ -89,7 +89,7 @@ export default function WellnessSlider() {
           {SLIDES.map((d, k) => (
             <img
               key={d.key}
-              src={`/assets/wellness/${d.key}.jpg`}
+              src={`/assets/wellness/${d.key}.png`}
               alt={k === i ? d.alt : ""}
               aria-hidden={k !== i}
               className={k === i ? "is-on" : ""}
@@ -151,7 +151,7 @@ export default function WellnessSlider() {
             aria-pressed={k === i}
             onClick={() => setI(k)}
           >
-            <img src={`/assets/wellness/${d.key}.jpg`} alt="" loading="lazy" />
+            <img src={`/assets/wellness/${d.key}-thumb.png`} alt="" width="72" height="72" loading="lazy" />
             <span>
               <small>{pad(k + 1)}</small>
               {d.name}
