@@ -7,7 +7,7 @@ export default function Visit() {
       style={{ background: "#F7F2E8", padding: "clamp(72px, 8vw, 120px) 0" }}
     >
       <div className="wrap g" style={{ alignItems: "center" }}>
-        <div className="bleed-l" style={{ gridColumn: "1 / span 6" }}>
+        <div style={{ gridColumn: "1 / span 6" }}>
           <div
             className="zoom"
             style={{
@@ -47,7 +47,7 @@ export default function Visit() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "500",
+              fontWeight: "600",
               fontSize: "clamp(2em, 3.4vw, 3.2em)",
               lineHeight: "1.06",
             }}

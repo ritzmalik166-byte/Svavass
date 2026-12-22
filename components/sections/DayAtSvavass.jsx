@@ -27,7 +27,7 @@ export default function DayAtSvavass({ v }) {
             style={{
               margin: "19px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "500",
+              fontWeight: "600",
               fontSize: "clamp(28px, 2.5vw, 36px)",
               lineHeight: "46px",
             }}

@@ -32,7 +32,7 @@ export default function Homes({ v }) {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-body), sans-serif",
-              fontWeight: "500",
+              fontWeight: "600",
               fontSize: "clamp(28px, 2.5vw, 36px)",
               lineHeight: "1.28",
               color: "#FFFFFF",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const P = "/assets/pages/";
 
@@ -74,12 +74,41 @@ export default function GalleryAlbums() {
     };
   }, [open, close, step]);
 
+  const chipsRef = useRef(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(false);
+  const updateArrows = useCallback(() => {
+    const el = chipsRef.current;
+    if (!el) return;
+    setCanPrev(el.scrollLeft > 4);
+    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  }, []);
+  useEffect(() => {
+    updateArrows();
+    window.addEventListener("resize", updateArrows);
+    return () => window.removeEventListener("resize", updateArrows);
+  }, [updateArrows]);
+  const scrollChips = (dir) => {
+    const el = chipsRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.7, behavior: "smooth" });
+  };
+
   let n = -1;
   const cur = open >= 0 ? flat[open] : null;
 
   return (
     <>
-      <ul className="gl-chips" aria-label="Filter the gallery">
+      <div className="gl-chips-box">
+      <button
+        type="button"
+        className="gl-chips-arrow is-prev"
+        aria-label="Scroll filters left"
+        hidden={!canPrev}
+        onClick={() => scrollChips(-1)}
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <ul className="gl-chips" aria-label="Filter the gallery" ref={chipsRef} onScroll={updateArrows}>
         {FILTERS.map((f) => (
           <li key={f}>
             <button
@@ -93,6 +122,16 @@ export default function GalleryAlbums() {
           </li>
         ))}
       </ul>
+      <button
+        type="button"
+        className="gl-chips-arrow is-next"
+        aria-label="Scroll filters right"
+        hidden={!canNext}
+        onClick={() => scrollChips(1)}
+      >
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+      </div>
 
       {shown.map(([name, intro, layout, photos]) => {
         const idx = ALBUMS.findIndex((a) => a[0] === name) + 1;

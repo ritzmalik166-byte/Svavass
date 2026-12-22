@@ -32,7 +32,7 @@ export default function Estate({ v }) {
             style={{
               margin: "14px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "500",
+              fontWeight: "600",
               fontSize: "clamp(1.5em, 2.5vw, 1.895em)",
               lineHeight: "1.28",
               color: "#FFFFFF",

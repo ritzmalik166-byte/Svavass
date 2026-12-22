@@ -1,313 +1,139 @@
-import { Fragment } from "react";
-import { sx } from "@/lib/sx";
+"use client";
+
+import { useState } from "react";
+
+/* Pin centres on the photo (Figma 620:346, 618 x 675), in % */
+const PINS = {
+  1: [6.1, 55],
+  2: [23.1, 77.9],
+  3: [65, 45.9],
+  4: [42.6, 92],
+};
+
+const CHIPS = [
+  "Modular kitchen with chimney and hob",
+  "Wardrobes",
+  "Lift-lobby seating",
+  "Panic buttons",
+  "Selected study/attendant rooms",
+];
+
+function Leaf() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5864A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "0 0 16px" }}>
+      <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
+      <path d="M5 19l8-8" />
+    </svg>
+  );
+}
+
+function Chevron({ color }) {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "0 0 18px" }}>
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
+}
 
 export default function Residences({ v }) {
+  const [active, setActive] = useState(1);
+  const spots = v.spots;
+  const cur = spots.find((s) => s.n === active) || spots[0];
+  const [px, py] = PINS[cur.n] || [50, 50];
+  const cardRight = px > 50;
+
   return (
-    <section
-      id="residences"
-      className="pattern-cream"
-      style={{
-        background: "#FFFFFF",
-        padding: "clamp(72px, 8.3vw, 119px) 0 clamp(48px, 5vw, 72px)",
-        borderTop: "1px solid #E8E0CF",
-      }}
-    >
-      <div className="wrap g">
-        <div style={{ gridColumn: "1 / span 5", alignSelf: "center" }}>
-          <p
-            style={{
-              margin: "0",
-              fontSize: "0.72em",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#7A6232",
-            }}
-          >
-            The homes
-          </p>
-          <h2
-            className="reveal"
-            style={{
-              margin: "18px 0 0",
-              maxWidth: "445px",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "500",
-              fontSize: "clamp(28px, 2.5vw, 36px)",
-              lineHeight: "46px",
-            }}
-          >
-            A Home That Lets Life Feel Easier
-          </h2>
-          <p
-            style={{
-              margin: "30px 0 0",
-              maxWidth: "474px",
-              fontSize: "17.5px",
-              lineHeight: "30.4px",
-              color: "#3C4A45",
-            }}
-          >
+    <section id="residences" className="pattern-cream res">
+      <div className="wrap res-wrap">
+        <div className="res-left">
+          <h2 className="reveal res-title">A Home That Lets Life Feel Easier</h2>
+          <p className="res-intro">
             The most thoughtful features are often the ones that simply make an
             ordinary day better.
           </p>
-          <ol
-            style={{
-              listStyle: "none",
-              margin: "24px 0 0",
-              padding: "0",
-              borderBottom: "1px solid #D5C7A8",
-            }}
-          >
-            {v.spots.map((h, i) => (
-              <Fragment key={i}>
-                <li style={{ borderTop: "1px solid #D5C7A8" }}>
+
+          <ol className="res-list">
+            {spots.map((s) => {
+              const on = s.n === active;
+              return (
+                <li key={s.n}>
                   <button
                     type="button"
-                    aria-pressed={h.pressed}
-                    onMouseEnter={h.show}
-                    onFocus={h.show}
-                    onClick={h.show}
-                    onMouseLeave={v.clearSpot}
-                    style={sx(h.rowStyle)}
+                    aria-pressed={on}
+                    className={"res-row" + (on ? " is-on" : "")}
+                    onClick={() => setActive(s.n)}
+                    onFocus={() => setActive(s.n)}
                   >
-                    <span aria-hidden="true" style={sx(h.numStyle)}>
-                      {h.n}
+                    <span aria-hidden="true" className="res-num">{s.n}</span>
+                    <span className="res-text">
+                      <span className="res-label">{s.label}</span>
+                      <span className="res-desc">{s.desc}</span>
                     </span>
-                    <span>
-                      <span style={{ display: "block" }}>{h.label}</span>
-                      <span
-                        style={{
-                          display: "block",
-                          marginTop: "2px",
-                          fontSize: "0.86em",
-                          fontWeight: "400",
-                          color: "#56625E",
-                        }}
-                      >
-                        {h.desc}
-                      </span>
-                    </span>
+                    <Chevron color={on ? "#FFFFFF" : "#A5864A"} />
                   </button>
                 </li>
-              </Fragment>
-            ))}
+              );
+            })}
           </ol>
-          <p
-            style={{
-              margin: "28px 0 14px",
-              fontSize: "12.5px",
-              fontWeight: "700",
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
-              color: "#7A6232",
-            }}
-          >
-            Additional Home &amp; Common-Area Features
-          </p>
-          <ul
-            style={{
-              listStyle: "none",
-              margin: "0",
-              padding: "0",
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "10px",
-            }}
-          >
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "11px 18px 11px 16px",
-                border: "1px solid #E8E0CF",
-                borderRadius: "999px",
-                fontSize: "15px",
-                lineHeight: "22px",
-                color: "#194339",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A5864A"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flex: "0 0 16px" }}
-              >
-                <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
-                <path d="M5 19l8-8" />
-              </svg>
-              <span>Modular kitchen with chimney and hob</span>
-            </li>
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "11px 18px 11px 16px",
-                border: "1px solid #E8E0CF",
-                borderRadius: "999px",
-                fontSize: "15px",
-                lineHeight: "22px",
-                color: "#194339",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A5864A"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flex: "0 0 16px" }}
-              >
-                <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
-                <path d="M5 19l8-8" />
-              </svg>
-              <span>Wardrobes</span>
-            </li>
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "11px 18px 11px 16px",
-                border: "1px solid #E8E0CF",
-                borderRadius: "999px",
-                fontSize: "15px",
-                lineHeight: "22px",
-                color: "#194339",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A5864A"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flex: "0 0 16px" }}
-              >
-                <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
-                <path d="M5 19l8-8" />
-              </svg>
-              <span>Lift-lobby seating</span>
-            </li>
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "11px 18px 11px 16px",
-                border: "1px solid #E8E0CF",
-                borderRadius: "999px",
-                fontSize: "15px",
-                lineHeight: "22px",
-                color: "#194339",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A5864A"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flex: "0 0 16px" }}
-              >
-                <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
-                <path d="M5 19l8-8" />
-              </svg>
-              <span>Panic buttons</span>
-            </li>
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "10px",
-                padding: "11px 18px 11px 16px",
-                border: "1px solid #E8E0CF",
-                borderRadius: "999px",
-                fontSize: "15px",
-                lineHeight: "22px",
-                color: "#194339",
-              }}
-            >
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#A5864A"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                style={{ flex: "0 0 16px" }}
-              >
-                <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
-                <path d="M5 19l8-8" />
-              </svg>
-              <span>Selected study/attendant rooms</span>
-            </li>
+
+          <p className="res-also">Also in the residences</p>
+          <ul className="res-chips">
+            {CHIPS.map((c) => (
+              <li key={c} className="res-chip">
+                <Leaf />
+                <span>{c}</span>
+              </li>
+            ))}
           </ul>
         </div>
-        <figure
-          style={{ gridColumn: "7 / span 6", margin: "0", alignSelf: "start" }}
-        >
-          <div
-            className="photo-tall"
-            style={{
-              position: "relative",
-              aspectRatio: "618 / 675",
-              overflow: "hidden",
-              borderRadius: "40px 40px 0 0",
-            }}
-          >
+
+        <figure className="res-figure">
+          <div className="res-photo">
             <img
-              src="/assets/living-room-private-garden.jpg"
+              src="/assets/residences-interior.jpg"
               alt="A bright living room with a grab rail along the corridor and glass doors open to a private garden"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                display: "block",
-              }}
             />
-            {v.spots.map((h, i) => (
-              <Fragment key={i}>
-                <span aria-hidden="true" className="pin" style={sx(h.dotStyle)}>
-                  {h.n}
-                </span>
-              </Fragment>
-            ))}
-            {v.hasSpot && (
-              <>
-                <span aria-hidden="true" style={sx(v.spotTip.style)}>
-                  {v.spotTip.label}
-                </span>
-              </>
-            )}
+            <p className="res-hint">
+              <span aria-hidden="true" />
+              Tap a number to explore
+            </p>
+            {spots.map((s) => {
+              const [x, y] = PINS[s.n] || [50, 50];
+              const on = s.n === active;
+              return (
+                <button
+                  key={s.n}
+                  type="button"
+                  aria-label={s.label}
+                  aria-pressed={on}
+                  className={"res-pin" + (on ? " is-on" : "")}
+                  style={{ left: x + "%", top: y + "%" }}
+                  onClick={() => setActive(s.n)}
+                >
+                  {s.n}
+                </button>
+              );
+            })}
+            <div
+              key={cur.n}
+              className="res-card"
+              role="status"
+              style={{
+                top: `clamp(16px, calc(${py}% - 60px), calc(100% - 160px))`,
+                ...(cardRight
+                  ? { right: `calc(${100 - px}% + 40px)` }
+                  : { left: `calc(${px}% + 40px)` }),
+              }}
+            >
+              <p className="res-card-eyebrow">
+                Feature {String(cur.n).padStart(2, "0")} of {String(spots.length).padStart(2, "0")}
+              </p>
+              <p className="res-card-title">{cur.label}</p>
+              <p className="res-card-desc">{cur.desc}</p>
+            </div>
           </div>
-          <figcaption
-            style={{ marginTop: "9px", fontSize: "13px", lineHeight: "22.5px", color: "#566260" }}
-          >
-            Artist’s impression. Subject to change as per approved plans.
+          <figcaption className="res-caption">
+            Illustrative interior; approved specifications prevail.
           </figcaption>
         </figure>
       </div>

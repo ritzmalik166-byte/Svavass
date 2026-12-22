@@ -24,7 +24,7 @@ export default function About() {
           style={{
             margin: "18.7px 0 0",
             fontFamily: "var(--font-body), sans-serif",
-            fontWeight: "500",
+            fontWeight: "600",
             fontSize: "clamp(28px, 2.5vw, 36px)",
             lineHeight: "46px",
             color: "#231F20",

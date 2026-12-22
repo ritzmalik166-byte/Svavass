@@ -98,7 +98,6 @@ export default function Hero({ v }) {
       </div>
 
       <div
-        className="wrap"
         style={{
           position: "relative",
           zIndex: "1",
@@ -109,8 +108,9 @@ export default function Hero({ v }) {
           justifyContent: "space-between",
           gap: "20px",
         }}
+        className="wrap hero-ctrl"
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+        <div className="hero-progress" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
           <span style={{ fontSize: "15px", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
             {v.counter}
           </span>
@@ -132,6 +132,7 @@ export default function Hero({ v }) {
                   }}
                 >
                   <span
+                    className={"hero-bar" + (on ? " is-on" : "")}
                     style={{
                       display: "block",
                       width: on ? "72px" : "40px",
@@ -149,7 +150,7 @@ export default function Hero({ v }) {
             0{v.slides.length}
           </span>
         </div>
-        <div style={{ display: "flex", gap: "12px" }}>
+        <div className="hero-arrows" style={{ display: "flex", gap: "12px" }}>
           <button
             type="button"
             aria-label="Previous scene"

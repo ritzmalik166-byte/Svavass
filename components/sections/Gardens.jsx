@@ -27,7 +27,7 @@ export default function Gardens({ v }) {
       <div className="wrap g">
         <div style={{ gridColumn: "1 / span 7" }}>
           <p className="hs-eyebrow">The gardens</p>
-          <h2 className="reveal hs-title" style={{ fontFamily: "var(--font-body), sans-serif", fontWeight: 500, fontSize: "clamp(28px, 2.5vw, 36px)", lineHeight: "46px", color: "#231F20", maxWidth: "530px" }}>Take the Longer Way Home</h2>
+          <h2 className="reveal hs-title" style={{ fontFamily: "var(--font-body), sans-serif", fontWeight: 600, fontSize: "clamp(28px, 2.5vw, 36px)", lineHeight: "46px", color: "#231F20", maxWidth: "530px" }}>Take the Longer Way Home</h2>
         </div>
         <p
           style={{

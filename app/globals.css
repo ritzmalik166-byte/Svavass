@@ -30,6 +30,8 @@ a:hover {
   color: #10302a;
 }
 .wrap {
+  width: 100%;
+  max-width: calc(1264px + 2 * var(--gutter)); /* 1264px content, as in Figma */
   margin-left: auto;
   margin-right: auto;
   padding-left: var(--gutter);
@@ -1098,10 +1100,10 @@ html {
   color: #7a6232;
 }
 
-/* Section headings: medium (500), 36px, kept on one line where there is room */
+/* Section headings: semibold (600), 36px, kept on one line where there is room */
 section:not(:where(#club, #amenities)) h2 {
   font-size: 36px !important;
-  font-weight: 500 !important;
+  font-weight: 600 !important;
   line-height: 1.2 !important;
 }
 

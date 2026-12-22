@@ -333,6 +333,7 @@ export default class HomePage extends Component {
         line: "Take the Longer Way Home.",
         img: "/assets/couple-garden-path-water.jpg",
         pos: "50% 45%",
+        mpos: "48% 45%",
         alt: "An older couple walking hand in hand along a garden path beside the water",
       },
       {
@@ -341,6 +342,7 @@ export default class HomePage extends Component {
         line: "There’s Always Another Favourite.",
         img: "/assets/clubhouse-pool-dusk.jpg",
         pos: "50% 60%",
+        mpos: "55% 60%",
         alt: "The clubhouse pool and jacuzzi at dusk",
       },
       {
@@ -349,6 +351,7 @@ export default class HomePage extends Component {
         line: "Your Kind of Feeling Good.",
         img: "/assets/pranayama-garden-deck.jpg",
         pos: "50% 18%",
+        mpos: "30% 20%",
         alt: "A resident practising pranayama on a garden deck",
       },
       {
@@ -357,6 +360,7 @@ export default class HomePage extends Component {
         line: "Make Time for Your People.",
         img: "/assets/grandmother-granddaughter-hug.jpg",
         pos: "40% 25%",
+        mpos: "32% 25%",
         alt: "A grandmother hugging her granddaughter as the family arrives",
       },
       {
@@ -365,6 +369,7 @@ export default class HomePage extends Component {
         line: "Come Back to a Place That’s Yours.",
         img: "/assets/living-room-private-garden.jpg",
         pos: "50% 62%",
+        mpos: "60% 62%",
         alt: "A bright living room with glass doors open to a private garden",
       },
     ];
@@ -377,8 +382,10 @@ export default class HomePage extends Component {
         selected: on ? "true" : "false",
         go: () => this.goTo(i),
         imgStyle:
-          "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: " +
+          "position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; --pos: " +
           d.pos +
+          "; --mpos: " +
+          (d.mpos || d.pos) +
           "; transform-origin: 50% 0%; display: block; z-index: " +
           (on ? 2 : 1) +
           "; clip-path: " +
