@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Gohdtail";
+  src: url("/fonts/gohdtail-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 /* ------------------------------------------------------------------
    Homepage sections: Wellness slider, Amenities explorer, Gardens
    slider, FAQ explorer and the Enquiry card.
@@ -1466,8 +1473,8 @@
 .ft-word {
   margin: 56px 0 0;
   padding-top: 0.25em;
-  font-family: var(--font-body), sans-serif;
-  font-weight: 500;
+  font-family: "Gohdtail", serif;
+  font-weight: 400;
   font-size: min(15.3vw, 220px);
   white-space: nowrap;
   line-height: 0.86;
@@ -1500,16 +1507,15 @@
     transition: background-color 250ms ease;
   }
   .ft-word span {
-    transition: color 450ms, translate 450ms;
-    transition-delay: calc(var(--letter) * 40ms);
+    transition: color 300ms ease, translate 300ms ease;
   }
   .ft-word[data-anim="wordmark"][data-in] span {
     animation: ft-rise 850ms cubic-bezier(0.16, 0.8, 0.24, 1) calc(var(--letter) * 65ms) backwards;
   }
   @media (hover: hover) {
-    .ft-word:hover span {
-      color: rgb(190 190 190 / 60%);
-      translate: 0 -0.045em;
+    .ft-word span:hover {
+      color: #cda54e;
+      translate: 0 -0.06em;
     }
   }
 }
