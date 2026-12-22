@@ -523,12 +523,35 @@
 .ct-hero-grid .sp-arch {
   aspect-ratio: 460 / 534;
 }
+.ct-hero-grid .ct-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* keep grandmother, granddaughter and the parents in the frame */
+  object-position: 52% 35%;
+}
 @media (max-width: 900px) {
   .ct-hero-grid > div:first-child {
     padding-bottom: 0;
   }
+  /* tablet: wider frame so the whole family fits */
   .ct-hero-grid .sp-arch {
-    max-width: 460px;
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 3.4;
+  }
+  .ct-hero-grid .ct-hero-img {
+    object-position: 55% 40%;
+  }
+}
+@media (max-width: 560px) {
+  /* phone: a little taller, centred on grandmother and granddaughter */
+  .ct-hero-grid .sp-arch {
+    aspect-ratio: 1 / 1.05;
+  }
+  .ct-hero-grid .ct-hero-img {
+    object-position: 38% 40%;
   }
 }
 
@@ -1943,4 +1966,11 @@ fieldset.ct-field {
 }
 .gl-chips-arrow.is-next {
   right: 0;
+}
+
+@media (max-width: 900px) {
+  .ct-map {
+    min-height: 240px;
+    padding: 32px 24px;
+  }
 }

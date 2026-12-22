@@ -1680,16 +1680,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
+  .gal-tabs button {
+    flex: none;
+    padding-inline: 16px;
+  }
+}
+@media (max-width: 600px) {
   .gal-tabs {
     flex-wrap: nowrap;
     overflow-x: auto;
     padding: 6px;
     margin-inline: -6px;
     scrollbar-width: thin;
-  }
-  .gal-tabs button {
-    flex: none;
-    padding-inline: 16px;
   }
 }
 
@@ -2032,5 +2034,50 @@
   .hero-arrows button {
     width: 44px !important;
     height: 44px !important;
+  }
+}
+
+/* ---------- Tablet fixes (≤ 900px) ---------- */
+@media (max-width: 900px) {
+  /* Homes: smaller dot grid */
+  .homes-dots {
+    max-width: 420px !important;
+  }
+  /* Amenities: category tabs as a 2-column grid instead of a clipped row */
+  .am-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .am-tab {
+    max-width: none;
+    width: 100%;
+  }
+  /* Location: shorter map card */
+  .loc-map {
+    min-height: 260px !important;
+  }
+}
+@media (max-width: 520px) {
+  .am-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .homes-dots {
+    max-width: 100% !important;
+  }
+}
+/* FAQ help card: left column on desktop, after the FAQ list on tablet/phone */
+.fq-help.is-mob {
+  display: none;
+}
+@media (max-width: 900px) {
+  .fq-help.is-desk {
+    display: none;
+  }
+  .fq-help.is-mob {
+    display: block;
   }
 }

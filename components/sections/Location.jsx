@@ -83,6 +83,7 @@ export default function Location() {
         </div>
         <div style={{ gridColumn: "7 / span 6" }}>
           <div
+            className="loc-map"
             role="img"
             aria-label="SVAVASS, Bareilly Region, Uttar Pradesh"
             style={{

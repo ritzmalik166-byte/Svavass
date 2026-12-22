@@ -67,7 +67,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div className="sp-ph sp-arch is-top">
-              <img src="/assets/pages/contact-banner-1536x600.jpg" srcSet="/assets/pages/contact-banner-750x600.jpg 750w, /assets/pages/contact-banner-1536x600.jpg 1536w, /assets/pages/contact-banner-1920x450.jpg 1920w" sizes="(max-width: 767px) 100vw, 50vw" alt="A grandmother hugging her granddaughter as the family arrives" />
+              <img className="ct-hero-img" src="/assets/grandmother-granddaughter-hug.jpg" alt="A grandmother hugging her granddaughter as the family arrives" />
             </div>
           </div>
         </div>
