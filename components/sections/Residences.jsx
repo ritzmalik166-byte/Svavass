@@ -8,7 +8,7 @@ export default function Residences({ v }) {
       className="pattern-cream"
       style={{
         background: "#FFFFFF",
-        padding: "clamp(72px, 8vw, 120px) 0",
+        padding: "clamp(72px, 8.3vw, 119px) 0 clamp(48px, 5vw, 72px)",
         borderTop: "1px solid #E8E0CF",
       }}
     >
@@ -30,19 +30,21 @@ export default function Residences({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
+              maxWidth: "445px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
+              fontWeight: "600",
+              fontSize: "clamp(28px, 2.5vw, 36px)",
+              lineHeight: "46px",
             }}
           >
             A Home That Lets Life Feel Easier
           </h2>
           <p
             style={{
-              margin: "16px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
+              margin: "30px 0 0",
+              maxWidth: "474px",
+              fontSize: "17.5px",
+              lineHeight: "30.4px",
               color: "#3C4A45",
             }}
           >
@@ -93,8 +95,8 @@ export default function Residences({ v }) {
           </ol>
           <p
             style={{
-              margin: "26px 0 6px",
-              fontSize: "0.7em",
+              margin: "28px 0 14px",
+              fontSize: "12.5px",
               fontWeight: "700",
               letterSpacing: "0.16em",
               textTransform: "uppercase",
@@ -108,21 +110,21 @@ export default function Residences({ v }) {
               listStyle: "none",
               margin: "0",
               padding: "0",
-              display: "grid",
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(200px, 100%), 1fr))",
-              columnGap: "28px",
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "10px",
             }}
           >
             <li
               style={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: "12px",
-                padding: "12px 0",
-                borderBottom: "1px solid #E8E0CF",
-                fontSize: "0.88em",
-                lineHeight: "1.4",
+                alignItems: "center",
+                gap: "10px",
+                padding: "11px 18px 11px 16px",
+                border: "1px solid #E8E0CF",
+                borderRadius: "999px",
+                fontSize: "15px",
+                lineHeight: "22px",
                 color: "#194339",
               }}
             >
@@ -136,7 +138,7 @@ export default function Residences({ v }) {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ flex: "0 0 16px", marginTop: "3px" }}
+                style={{ flex: "0 0 16px" }}
               >
                 <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                 <path d="M5 19l8-8" />
@@ -146,12 +148,13 @@ export default function Residences({ v }) {
             <li
               style={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: "12px",
-                padding: "12px 0",
-                borderBottom: "1px solid #E8E0CF",
-                fontSize: "0.88em",
-                lineHeight: "1.4",
+                alignItems: "center",
+                gap: "10px",
+                padding: "11px 18px 11px 16px",
+                border: "1px solid #E8E0CF",
+                borderRadius: "999px",
+                fontSize: "15px",
+                lineHeight: "22px",
                 color: "#194339",
               }}
             >
@@ -165,7 +168,7 @@ export default function Residences({ v }) {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ flex: "0 0 16px", marginTop: "3px" }}
+                style={{ flex: "0 0 16px" }}
               >
                 <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                 <path d="M5 19l8-8" />
@@ -175,12 +178,13 @@ export default function Residences({ v }) {
             <li
               style={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: "12px",
-                padding: "12px 0",
-                borderBottom: "1px solid #E8E0CF",
-                fontSize: "0.88em",
-                lineHeight: "1.4",
+                alignItems: "center",
+                gap: "10px",
+                padding: "11px 18px 11px 16px",
+                border: "1px solid #E8E0CF",
+                borderRadius: "999px",
+                fontSize: "15px",
+                lineHeight: "22px",
                 color: "#194339",
               }}
             >
@@ -194,7 +198,7 @@ export default function Residences({ v }) {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ flex: "0 0 16px", marginTop: "3px" }}
+                style={{ flex: "0 0 16px" }}
               >
                 <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                 <path d="M5 19l8-8" />
@@ -204,12 +208,13 @@ export default function Residences({ v }) {
             <li
               style={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: "12px",
-                padding: "12px 0",
-                borderBottom: "1px solid #E8E0CF",
-                fontSize: "0.88em",
-                lineHeight: "1.4",
+                alignItems: "center",
+                gap: "10px",
+                padding: "11px 18px 11px 16px",
+                border: "1px solid #E8E0CF",
+                borderRadius: "999px",
+                fontSize: "15px",
+                lineHeight: "22px",
                 color: "#194339",
               }}
             >
@@ -223,7 +228,7 @@ export default function Residences({ v }) {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ flex: "0 0 16px", marginTop: "3px" }}
+                style={{ flex: "0 0 16px" }}
               >
                 <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                 <path d="M5 19l8-8" />
@@ -233,12 +238,13 @@ export default function Residences({ v }) {
             <li
               style={{
                 display: "flex",
-                alignItems: "flex-start",
-                gap: "12px",
-                padding: "12px 0",
-                borderBottom: "1px solid #E8E0CF",
-                fontSize: "0.88em",
-                lineHeight: "1.4",
+                alignItems: "center",
+                gap: "10px",
+                padding: "11px 18px 11px 16px",
+                border: "1px solid #E8E0CF",
+                borderRadius: "999px",
+                fontSize: "15px",
+                lineHeight: "22px",
                 color: "#194339",
               }}
             >
@@ -252,7 +258,7 @@ export default function Residences({ v }) {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                style={{ flex: "0 0 16px", marginTop: "3px" }}
+                style={{ flex: "0 0 16px" }}
               >
                 <path d="M5 19c0-8.3 5.7-14 14-14 0 8.3-5.7 14-14 14z" />
                 <path d="M5 19l8-8" />
@@ -262,13 +268,13 @@ export default function Residences({ v }) {
           </ul>
         </div>
         <figure
-          style={{ gridColumn: "7 / span 6", margin: "0", alignSelf: "center" }}
+          style={{ gridColumn: "7 / span 6", margin: "0", alignSelf: "start" }}
         >
           <div
             className="photo-tall"
             style={{
               position: "relative",
-              aspectRatio: "4 / 5",
+              aspectRatio: "618 / 675",
               overflow: "hidden",
               borderRadius: "40px 40px 0 0",
             }}
@@ -299,7 +305,7 @@ export default function Residences({ v }) {
             )}
           </div>
           <figcaption
-            style={{ marginTop: "10px", fontSize: "0.74em", color: "#56625E" }}
+            style={{ marginTop: "9px", fontSize: "13px", lineHeight: "22.5px", color: "#566260" }}
           >
             Artist’s impression. Subject to change as per approved plans.
           </figcaption>

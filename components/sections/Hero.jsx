@@ -23,7 +23,7 @@ export default function Hero({ v }) {
         position: "relative",
         background: "#10302A",
         color: "#FFFFFF",
-        height: "max(560px, calc(100svh - 160px))",
+        height: "clamp(560px, calc(100svh - 80px), 680px)",
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",

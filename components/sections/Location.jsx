@@ -3,16 +3,17 @@ export default function Location() {
     <section
       id="location"
       className="pattern-cream"
-      style={{ background: "#F7F2E8", padding: "clamp(72px, 8vw, 120px) 0" }}
+      style={{ background: "#F7F2E8", padding: "clamp(72px, 8vw, 116px) 0" }}
     >
       <div className="wrap g" style={{ alignItems: "center" }}>
         <div style={{ gridColumn: "1 / span 5" }}>
           <p
             style={{
               margin: "0",
-              fontSize: "0.72em",
+              fontSize: "13px",
               fontWeight: "700",
-              letterSpacing: "0.16em",
+              lineHeight: "22px",
+              letterSpacing: "2.19px",
               textTransform: "uppercase",
               color: "#7A6232",
             }}
@@ -23,10 +24,12 @@ export default function Location() {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
+              fontFamily: "var(--font-body), sans-serif",
+              fontWeight: "600",
+              fontSize: "clamp(28px, 2.5vw, 36px)",
+              lineHeight: "46px",
+              color: "#231F20",
+              maxWidth: "372px",
             }}
           >
             An Address for a More Fulfilled Life
@@ -34,8 +37,9 @@ export default function Location() {
           <p
             style={{
               margin: "18px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
+              maxWidth: "512px",
+              fontSize: "17.5px",
+              lineHeight: "30.4px",
               color: "#3C4A45",
             }}
           >
@@ -62,12 +66,12 @@ export default function Location() {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "10px",
-                minHeight: "45px",
-                padding: "0 21px",
+                gap: "12px",
+                minHeight: "52px",
+                padding: "0 28px",
                 background: "#BB9A58",
                 color: "#231F20",
-                fontSize: "0.87em",
+                fontSize: "16.5px",
                 fontWeight: "700",
                 textDecoration: "none",
                 borderRadius: "999px",
@@ -83,7 +87,7 @@ export default function Location() {
             aria-label="SVAVASS, Bareilly Region, Uttar Pradesh"
             style={{
               position: "relative",
-              aspectRatio: "4 / 3",
+              minHeight: "405px",
               borderRadius: "40px 40px 0 0",
               overflow: "hidden",
               background: "#F1EBDF",
@@ -94,7 +98,7 @@ export default function Location() {
               gap: "14px",
               padding: "32px",
               textAlign: "center",
-              border: "1px solid #D5C7A8",
+              border: "1px solid #A5864A",
             }}
           >
             <span
@@ -126,8 +130,10 @@ export default function Location() {
             <p
               style={{
                 margin: "0",
-                fontFamily: "var(--font-heading), Georgia, serif",
-                fontSize: "1.3em",
+                fontFamily: "var(--font-body), sans-serif",
+                fontSize: "21px",
+                lineHeight: "39.5px",
+                color: "#231F20",
               }}
             >
               Bareilly Region, Uttar Pradesh

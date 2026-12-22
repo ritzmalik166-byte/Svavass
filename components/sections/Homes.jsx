@@ -9,17 +9,18 @@ export default function Homes({ v }) {
       style={{
         backgroundColor: "#194339",
         color: "#FFFFFF",
-        padding: "clamp(72px, 8vw, 120px) 0",
+        padding: "56px 0",
       }}
     >
-      <div className="wrap g" style={{ alignItems: "center" }}>
-        <div style={{ gridColumn: "1 / span 6" }}>
+      <div className="wrap g" style={{ alignItems: "start", rowGap: "48px" }}>
+        <div style={{ gridColumn: "1 / span 6", maxWidth: "600px" }}>
           <p
             style={{
               margin: "0",
-              fontSize: "0.72em",
+              fontSize: "13px",
+              lineHeight: "21.89px",
               fontWeight: "700",
-              letterSpacing: "0.16em",
+              letterSpacing: "2.19px",
               textTransform: "uppercase",
               color: "#CDB27A",
             }}
@@ -30,10 +31,10 @@ export default function Homes({ v }) {
             className="reveal"
             style={{
               margin: "18px 0 0",
-              fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
+              fontFamily: "var(--font-body), sans-serif",
+              fontWeight: "600",
+              fontSize: "clamp(28px, 2.5vw, 36px)",
+              lineHeight: "1.28",
               color: "#FFFFFF",
             }}
           >
@@ -41,9 +42,10 @@ export default function Homes({ v }) {
           </h2>
           <p
             style={{
-              margin: "20px 0 0",
-              maxWidth: "32em",
-              fontSize: "1em",
+              margin: "18px 0 0",
+              maxWidth: "600px",
+              fontSize: "17.5px",
+              lineHeight: "30.4px",
               color: "#D6E2DE",
             }}
           >
@@ -61,7 +63,7 @@ export default function Homes({ v }) {
               display: "grid",
               gridTemplateColumns: "repeat(10, minmax(0, 1fr))",
               gap: "10px",
-              maxWidth: "440px",
+              maxWidth: "476px",
               marginLeft: "auto",
             }}
           >
@@ -75,12 +77,12 @@ export default function Homes({ v }) {
             className="homes-dots"
             style={{
               listStyle: "none",
-              margin: "18px 0 0 auto",
+              margin: "24px 0 0 auto",
               padding: "0",
-              maxWidth: "440px",
+              maxWidth: "476px",
               display: "flex",
               flexWrap: "wrap",
-              gap: "8px 20px",
+              gap: "10px 24px",
             }}
           >
             <li
@@ -88,7 +90,8 @@ export default function Homes({ v }) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                fontSize: "0.86em",
+                fontSize: "15px",
+                lineHeight: "26px",
                 color: "#D6E2DE",
               }}
             >
@@ -109,7 +112,8 @@ export default function Homes({ v }) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                fontSize: "0.86em",
+                fontSize: "15px",
+                lineHeight: "26px",
                 color: "#D6E2DE",
               }}
             >
@@ -130,7 +134,8 @@ export default function Homes({ v }) {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "10px",
-                fontSize: "0.86em",
+                fontSize: "15px",
+                lineHeight: "26px",
                 color: "#D6E2DE",
               }}
             >
@@ -151,10 +156,9 @@ export default function Homes({ v }) {
         <div
           style={{
             gridColumn: "1 / -1",
-            marginTop: "16px",
             display: "grid",
             gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(280px, 100%), 1fr))",
+              "repeat(auto-fit, minmax(min(320px, 100%), 1fr))",
             gap: "24px",
           }}
         >
@@ -163,8 +167,16 @@ export default function Homes({ v }) {
               <article
                 onMouseEnter={k.show}
                 onMouseLeave={v.clearType}
-                style={sx(k.cardStyle)}
+                style={{
+                  ...sx(k.cardStyle),
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                  minHeight: "340px",
+                  padding: "28px 28px 26px",
+                }}
               >
+                <div>
                 <div
                   style={{
                     display: "flex",
@@ -176,9 +188,10 @@ export default function Homes({ v }) {
                   <p
                     style={{
                       margin: "0",
-                      fontSize: "0.78em",
+                      fontSize: "14px",
+                      lineHeight: "24px",
                       fontWeight: "700",
-                      letterSpacing: "0.14em",
+                      letterSpacing: "2.07px",
                       textTransform: "uppercase",
                       color: "#7A6232",
                     }}
@@ -190,12 +203,13 @@ export default function Homes({ v }) {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: "8px",
-                      padding: "7px 14px",
+                      padding: "6px 12px 6px 8px",
                       borderRadius: "999px",
                       background: "#194339",
                       color: "#FFFFFF",
-                      fontSize: "0.76em",
-                      fontWeight: "700",
+                      fontSize: "13px",
+                      lineHeight: "20px",
+                      fontWeight: "600",
                     }}
                   >
                     <span aria-hidden="true" style={sx(k.swatch)} />
@@ -204,11 +218,12 @@ export default function Homes({ v }) {
                 </div>
                 <h3
                   style={{
-                    margin: "16px 0 0",
-                    fontFamily: "var(--font-heading), Georgia, serif",
-                    fontWeight: "400",
-                    fontSize: "1.55em",
-                    lineHeight: "1.15",
+                    margin: "22px 0 0",
+                    fontFamily: "var(--font-body), sans-serif",
+                    fontWeight: "600",
+                    fontSize: "20px",
+                    lineHeight: "28px",
+                    color: "#194339",
                   }}
                 >
                   {k.headline}
@@ -216,27 +231,30 @@ export default function Homes({ v }) {
                 <p
                   style={{
                     margin: "10px 0 0",
-                    fontSize: "0.92em",
+                    fontSize: "16px",
+                    lineHeight: "26px",
                     color: "#3C4A45",
                   }}
                 >
                   {k.desc}
                 </p>
+                </div>
                 <dl
                   style={{
-                    margin: "20px 0 0",
+                    margin: "24px 0 0",
                     display: "grid",
                     gridTemplateColumns: k.size ? "repeat(2, minmax(0, 1fr))" : "1fr",
-                    gap: "0 16px",
+                    gap: "0 24px",
                     borderTop: "1px solid #E8E0CF",
                   }}
                 >
-                  {k.size && (<div style={{ paddingTop: "14px" }}>
+                  {k.size && (<div style={{ paddingTop: "16px" }}>
                     <dt
                       style={{
-                        fontSize: "0.7em",
+                        fontSize: "12.5px",
+                        lineHeight: "20px",
                         fontWeight: "700",
-                        letterSpacing: "0.1em",
+                        letterSpacing: "1.33px",
                         textTransform: "uppercase",
                         color: "#7A6232",
                       }}
@@ -245,20 +263,22 @@ export default function Homes({ v }) {
                     </dt>
                     <dd
                       style={{
-                        margin: "6px 0 0",
-                        fontSize: "0.98em",
+                        margin: "4px 0 0",
+                        fontSize: "16.5px",
+                        lineHeight: "26px",
                         fontWeight: "700",
                       }}
                     >
                       {k.size}
                     </dd>
                   </div>)}
-                  <div style={{ paddingTop: "14px" }}>
+                  <div style={{ paddingTop: "16px" }}>
                     <dt
                       style={{
-                        fontSize: "0.7em",
+                        fontSize: "12.5px",
+                        lineHeight: "20px",
                         fontWeight: "700",
-                        letterSpacing: "0.1em",
+                        letterSpacing: "1.33px",
                         textTransform: "uppercase",
                         color: "#7A6232",
                       }}
@@ -267,8 +287,9 @@ export default function Homes({ v }) {
                     </dt>
                     <dd
                       style={{
-                        margin: "6px 0 0",
-                        fontSize: "0.98em",
+                        margin: "4px 0 0",
+                        fontSize: "16.5px",
+                        lineHeight: "26px",
                         fontWeight: "700",
                       }}
                     >
@@ -297,12 +318,14 @@ export default function Homes({ v }) {
               alignItems: "center",
               justifyContent: "center",
               gap: "10px",
-              minHeight: "45px",
-              padding: "0 21px",
-              border: "2px solid #FFFFFF",
+              minHeight: "48px",
+              padding: "0 24px",
+              gap: "8px",
+              border: "1.5px solid rgba(255, 255, 255, 0.85)",
               color: "#FFFFFF",
-              fontSize: "0.87em",
-              fontWeight: "700",
+              fontSize: "15px",
+              lineHeight: "24px",
+              fontWeight: "600",
               textDecoration: "none",
               borderRadius: "999px",
             }}
@@ -310,8 +333,8 @@ export default function Homes({ v }) {
             Explore Residences
             <svg
               aria-hidden="true"
-              width="20"
-              height="20"
+              width="18"
+              height="18"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -330,12 +353,13 @@ export default function Homes({ v }) {
               alignItems: "center",
               justifyContent: "center",
               gap: "10px",
-              minHeight: "45px",
-              padding: "0 21px",
+              minHeight: "48px",
+              padding: "0 24px",
               background: "#BB9A58",
               color: "#231F20",
-              fontSize: "0.87em",
-              fontWeight: "700",
+              fontSize: "15px",
+              lineHeight: "24px",
+              fontWeight: "600",
               textDecoration: "none",
               borderRadius: "999px",
             }}

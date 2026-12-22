@@ -6,10 +6,10 @@ export default function DayAtSvavass({ v }) {
     <section
       id="day"
       className="pattern-cream"
-      style={{ background: "#FFFFFF", padding: "clamp(72px, 8vw, 120px) 0" }}
+      style={{ background: "#FFFFFF", padding: "56px 0" }}
     >
       <div className="wrap g">
-        <div style={{ gridColumn: "1 / span 7" }}>
+        <div style={{ gridColumn: "1 / span 4", alignSelf: "center" }}>
           <p
             style={{
               margin: "0",
@@ -25,11 +25,11 @@ export default function DayAtSvavass({ v }) {
           <h2
             className="reveal"
             style={{
-              margin: "18px 0 0",
+              margin: "19px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
+              fontWeight: "600",
+              fontSize: "clamp(28px, 2.5vw, 36px)",
+              lineHeight: "46px",
             }}
           >
             No Two Days Need to Look Alike.
@@ -37,10 +37,11 @@ export default function DayAtSvavass({ v }) {
         </div>
         <p
           style={{
-            gridColumn: "9 / span 4",
-            alignSelf: "end",
+            gridColumn: "7 / span 6",
+            alignSelf: "center",
             margin: "0",
-            fontSize: "0.95em",
+            fontSize: "16px",
+            lineHeight: "28px",
             color: "#56625E",
           }}
         >
@@ -55,7 +56,7 @@ export default function DayAtSvavass({ v }) {
             gridColumn: "1 / -1",
             position: "relative",
             height: "104px",
-            margin: "8px 0 -20px",
+            margin: "34px 0 3px",
           }}
         >
           <svg
@@ -90,7 +91,7 @@ export default function DayAtSvavass({ v }) {
               style={{
                 margin: "0",
                 fontFamily: "var(--font-heading), Georgia, serif",
-                fontSize: "1.9em",
+                fontSize: "32.5px",
                 lineHeight: "1",
               }}
             >
@@ -122,7 +123,7 @@ export default function DayAtSvavass({ v }) {
             className="zoom"
             style={{
               marginTop: "20px",
-              aspectRatio: "1 / 1",
+              aspectRatio: "298 / 258",
               borderRadius: "999px 999px 0 0",
               overflow: "hidden",
               background: "#F1EBDF",
@@ -141,7 +142,7 @@ export default function DayAtSvavass({ v }) {
           </div>
           <h3
             style={{
-              margin: "20px 0 6px",
+              margin: "19px 0 10px",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "24px",
               fontWeight: "400",
@@ -150,7 +151,7 @@ export default function DayAtSvavass({ v }) {
           >
             The Long Way Around
           </h3>
-          <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
+          <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", color: "#56625E" }}>
             Start with a garden walk. Stop by the lotus pond. Take the scenic
             route for no particular reason.
           </p>
@@ -165,7 +166,7 @@ export default function DayAtSvavass({ v }) {
               style={{
                 margin: "0",
                 fontFamily: "var(--font-heading), Georgia, serif",
-                fontSize: "1.9em",
+                fontSize: "32.5px",
                 lineHeight: "1",
               }}
             >
@@ -197,7 +198,7 @@ export default function DayAtSvavass({ v }) {
             className="zoom"
             style={{
               marginTop: "20px",
-              aspectRatio: "1 / 1",
+              aspectRatio: "298 / 258",
               borderRadius: "999px 999px 0 0",
               overflow: "hidden",
               background: "#F1EBDF",
@@ -218,7 +219,7 @@ export default function DayAtSvavass({ v }) {
           </div>
           <h3
             style={{
-              margin: "20px 0 6px",
+              margin: "19px 0 10px",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "24px",
               fontWeight: "400",
@@ -227,7 +228,7 @@ export default function DayAtSvavass({ v }) {
           >
             One More Round
           </h3>
-          <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
+          <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", color: "#56625E" }}>
             Table tennis, carrom, pickleball or a friendly challenge you won’t
             want to lose.
           </p>
@@ -242,7 +243,7 @@ export default function DayAtSvavass({ v }) {
               style={{
                 margin: "0",
                 fontFamily: "var(--font-heading), Georgia, serif",
-                fontSize: "1.9em",
+                fontSize: "32.5px",
                 lineHeight: "1",
               }}
             >
@@ -274,7 +275,7 @@ export default function DayAtSvavass({ v }) {
             className="zoom"
             style={{
               marginTop: "20px",
-              aspectRatio: "1 / 1",
+              aspectRatio: "298 / 258",
               borderRadius: "999px 999px 0 0",
               overflow: "hidden",
               background: "#F1EBDF",
@@ -293,7 +294,7 @@ export default function DayAtSvavass({ v }) {
           </div>
           <h3
             style={{
-              margin: "20px 0 6px",
+              margin: "19px 0 10px",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "24px",
               fontWeight: "400",
@@ -302,7 +303,7 @@ export default function DayAtSvavass({ v }) {
           >
             Time Well Spent
           </h3>
-          <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
+          <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", color: "#56625E" }}>
             A favourite book in the library, a little music or a quiet hour of
             your own.
           </p>
@@ -317,7 +318,7 @@ export default function DayAtSvavass({ v }) {
               style={{
                 margin: "0",
                 fontFamily: "var(--font-heading), Georgia, serif",
-                fontSize: "1.9em",
+                fontSize: "32.5px",
                 lineHeight: "1",
               }}
             >
@@ -349,7 +350,7 @@ export default function DayAtSvavass({ v }) {
             className="zoom"
             style={{
               marginTop: "20px",
-              aspectRatio: "1 / 1",
+              aspectRatio: "298 / 258",
               borderRadius: "999px 999px 0 0",
               overflow: "hidden",
               background: "#F1EBDF",
@@ -368,7 +369,7 @@ export default function DayAtSvavass({ v }) {
           </div>
           <h3
             style={{
-              margin: "20px 0 6px",
+              margin: "19px 0 10px",
               fontFamily: "var(--font-heading), Georgia, serif",
               fontSize: "24px",
               fontWeight: "400",
@@ -377,7 +378,7 @@ export default function DayAtSvavass({ v }) {
           >
             Good Company
           </h3>
-          <p style={{ margin: "0", fontSize: "0.9em", color: "#56625E" }}>
+          <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", color: "#56625E" }}>
             Meet for dinner at the community restaurant, enjoy an evening
             gathering or head home to unwind.
           </p>

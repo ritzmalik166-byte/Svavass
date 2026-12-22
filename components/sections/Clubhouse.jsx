@@ -68,8 +68,8 @@ export default function Clubhouse({ v }) {
                     <span aria-hidden="true" style={sx(c.dotStyle)} />
                     <span
                       style={{
-                        fontSize: "0.95em",
-                        lineHeight: "1.1",
+                        fontSize: "17px",
+                        lineHeight: "20.53px",
                       }}
                     >
                       {c.name}
@@ -77,7 +77,8 @@ export default function Clubhouse({ v }) {
                   </span>
                   <span
                     style={{
-                      fontSize: "0.7em",
+                      fontSize: "13.33px",
+                      lineHeight: "16px",
                       color: "#7A6232",
                     }}
                   >
@@ -89,10 +90,11 @@ export default function Clubhouse({ v }) {
           </div>
           <p
             style={{
-              margin: "26px 0 0",
-              fontSize: "0.7em",
+              margin: "25px 0 0",
+              fontSize: "12.5px",
+              lineHeight: "21.28px",
               fontWeight: "700",
-              letterSpacing: "0.16em",
+              letterSpacing: "2.13px",
               textTransform: "uppercase",
               color: "#7A6232",
             }}
@@ -121,8 +123,8 @@ export default function Clubhouse({ v }) {
                     padding: "13px 0",
                     minHeight: "50px",
                     borderBottom: "1px solid #E8E0CF",
-                    fontSize: "0.84em",
-                    lineHeight: "1.35",
+                    fontSize: "15.5px",
+                    lineHeight: "23.09px",
                     color: "#194339",
                     animation: "fadein .45s ease",
                   }}
@@ -157,11 +159,12 @@ export default function Clubhouse({ v }) {
                 justifyContent: "center",
                 gap: "10px",
                 minHeight: "52px",
-                padding: "0 26px",
+                padding: "0 28px",
+                gap: "15.8px",
                 marginLeft: "clamp(0px, 100% - 360px, 24px)",
                 border: "2px solid #194339",
                 color: "#194339",
-                fontSize: "0.87em",
+                fontSize: "16.5px",
                 fontWeight: "700",
                 textDecoration: "none",
                 borderRadius: "999px",

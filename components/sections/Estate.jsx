@@ -9,17 +9,18 @@ export default function Estate({ v }) {
       style={{
         backgroundColor: "#194339",
         color: "#FFFFFF",
-        padding: "clamp(72px, 8vw, 120px) 0",
+        padding: "clamp(48px, 4vw, 56px) 0",
       }}
     >
-      <div className="wrap g" style={{ alignItems: "center" }}>
-        <div style={{ gridColumn: "1 / span 4" }}>
+      <div className="wrap g" style={{ alignItems: "center", rowGap: "clamp(28px, 2.5vw, 36px)" }}>
+        <header style={{ gridColumn: "1 / -1" }}>
           <p
             style={{
               margin: "0",
-              fontSize: "0.72em",
+              fontSize: "0.684em",
               fontWeight: "700",
-              letterSpacing: "0.16em",
+              lineHeight: "1.68",
+              letterSpacing: "0.168em",
               textTransform: "uppercase",
               color: "#CDB27A",
             }}
@@ -29,21 +30,24 @@ export default function Estate({ v }) {
           <h2
             className="reveal"
             style={{
-              margin: "18px 0 0",
+              margin: "14px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
-              fontSize: "clamp(2em, 3.2vw, 3em)",
-              lineHeight: "1.1",
+              fontWeight: "600",
+              fontSize: "clamp(1.5em, 2.5vw, 1.895em)",
+              lineHeight: "1.28",
               color: "#FFFFFF",
             }}
           >
             So Much Around You. All Yours to Explore.
           </h2>
+        </header>
+        <div style={{ gridColumn: "1 / span 5", maxWidth: "471px" }}>
           <p
             style={{
-              margin: "20px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
+              margin: "0",
+              maxWidth: "442px",
+              fontSize: "0.842em",
+              lineHeight: "1.9",
               color: "#D6E2DE",
             }}
           >
@@ -53,10 +57,11 @@ export default function Estate({ v }) {
           <p
             style={{
               margin: "24px 0 0",
+              padding: "11px 0 10px",
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              fontSize: "0.82em",
+              fontSize: "0.763em",
               fontWeight: "600",
               color: "#CDB27A",
             }}
@@ -76,7 +81,7 @@ export default function Estate({ v }) {
             </svg>
             Select a space to explore
           </p>
-          <ol style={{ listStyle: "none", margin: "14px 0 0", padding: "0" }}>
+          <ol style={{ listStyle: "none", margin: "0", padding: "0" }}>
             {v.places.map((p, i) => (
               <Fragment key={i}>
                 <li style={{ borderTop: "1px solid rgba(187, 154, 88, 0.3)" }}>
@@ -99,10 +104,9 @@ export default function Estate({ v }) {
           </ol>
         </div>
         <figure
-          className="bleed-r"
           onMouseLeave={v.clearPlace}
           style={{
-            gridColumn: "5 / span 8",
+            gridColumn: "6 / span 7",
             margin: "0",
             position: "relative",
           }}
@@ -114,7 +118,7 @@ export default function Estate({ v }) {
                 aspectRatio: "1448 / 1086",
                 borderRadius: "18px",
                 overflow: "hidden",
-                boxShadow: "0 18px 40px rgba(0, 0, 0, 0.28)",
+                boxShadow: "0 18px 20px rgba(0, 0, 0, 0.28)",
               }}
             >
               <div className="zoomwrap" style={sx(v.zoomStyle)}>
@@ -249,7 +253,7 @@ export default function Estate({ v }) {
             )}
           </div>
           <figcaption
-            style={{ marginTop: "12px", fontSize: "0.74em", color: "#BFD0CA" }}
+            style={{ marginTop: "11px", fontSize: "0.684em", lineHeight: "1.73", color: "#BFD0CA" }}
           >
             <strong style={{ display: "block", fontSize: "1.25em", color: "#FFFFFF" }}>
               Discover the Estate
@@ -264,10 +268,10 @@ export default function Estate({ v }) {
         <h3
           style={{
             gridColumn: "1 / -1",
-            margin: "0",
+            margin: "clamp(28px, 3.5vw, 44px) 0 -16px",
             fontFamily: "var(--font-heading), Georgia, serif",
-            fontWeight: "400",
-            fontSize: "clamp(1.5em, 2.2vw, 2em)",
+            fontWeight: "600",
+            fontSize: "clamp(1.3em, 1.8vw, 1.5em)",
             lineHeight: "1.15",
             color: "#FFFFFF",
           }}
@@ -281,20 +285,23 @@ export default function Estate({ v }) {
             gridColumn: "1 / -1",
             display: "grid",
             gridTemplateColumns:
-              "repeat(auto-fit, minmax(min(170px, 100%), 1fr))",
-            gap: "0 24px",
+              "repeat(auto-fit, minmax(min(150px, 100%), max-content))",
+            justifyContent: "center",
+            gap: "24px clamp(32px, 6.8vw, 98px)",
+            paddingTop: "20px",
             borderTop: "1px solid rgba(187, 154, 88, 0.45)",
           }}
         >
           {v.stats.map((t, i) => (
             <Fragment key={i}>
-              <div style={{ paddingTop: "26px" }}>
+              <div style={{ maxWidth: "200px" }}>
                 <p
                   style={{
                     margin: "0",
                     fontFamily: "var(--font-heading), Georgia, serif",
-                    fontSize: "2.1em",
-                    lineHeight: "1",
+                    fontSize: "1.895em",
+                    fontWeight: "700",
+                    lineHeight: "1.11",
                     color: "#CDB27A",
                     fontVariantNumeric: "tabular-nums",
                   }}
@@ -315,14 +322,15 @@ export default function Estate({ v }) {
                     </span>
                   )}
                   {t.v}
-                  <span style={{ marginLeft: "6px", fontSize: "0.5em" }}>
+                  <span style={{ marginLeft: "5px", fontSize: "0.5em", fontWeight: "500" }}>
                     {t.unit}
                   </span>
                 </p>
                 <p
                   style={{
-                    margin: "8px 0 0",
-                    fontSize: "0.8em",
+                    margin: "9px 0 0",
+                    fontSize: "0.737em",
+                    lineHeight: "1.74",
                     color: "#D6E2DE",
                   }}
                 >

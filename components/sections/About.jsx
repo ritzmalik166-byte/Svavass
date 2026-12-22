@@ -5,13 +5,14 @@ export default function About() {
       className="pattern-cream"
       style={{ background: "#FFFFFF", padding: "clamp(72px, 8vw, 120px) 0" }}
     >
-      <div className="wrap" style={{ maxWidth: "1180px", textAlign: "center" }}>
+      <div className="wrap" style={{ maxWidth: "753px", textAlign: "center" }}>
         <p
           style={{
             margin: "0",
-            fontSize: "0.72em",
+            fontSize: "13px",
             fontWeight: "700",
-            letterSpacing: "0.16em",
+            lineHeight: "22px",
+            letterSpacing: "2.19px",
             textTransform: "uppercase",
             color: "#7A6232",
           }}
@@ -21,20 +22,21 @@ export default function About() {
         <h2
           className="reveal"
           style={{
-            margin: "18px 0 0",
-            fontFamily: "var(--font-heading), Georgia, serif",
-            fontWeight: "400",
-            fontSize: "clamp(2em, 3.2vw, 3em)",
-            lineHeight: "1.1",
+            margin: "18.7px 0 0",
+            fontFamily: "var(--font-body), sans-serif",
+            fontWeight: "600",
+            fontSize: "clamp(28px, 2.5vw, 36px)",
+            lineHeight: "46px",
+            color: "#231F20",
           }}
         >
           A Strong Foundation. A Human Purpose.
         </h2>
         <p
           style={{
-            margin: "18px auto 0",
-            maxWidth: "52em",
-            fontSize: "1.05em",
+            margin: "16px auto 0",
+            fontSize: "18.5px",
+            lineHeight: "31.92px",
             color: "#3C4A45",
           }}
         >
@@ -43,7 +45,7 @@ export default function About() {
           SVAVASS brings this experience into a new chapter of wellbeing-led
           living.
         </p>
-        <div style={{ marginTop: "28px" }}>
+        <div style={{ marginTop: "60px" }}>
           <a
             className="btn-line"
             href="https://www.dfplgroup.com/"
@@ -53,12 +55,12 @@ export default function About() {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              gap: "10px",
-              minHeight: "45px",
-              padding: "0 21px",
+              gap: "12px",
+              minHeight: "52px",
+              padding: "0 28px",
               border: "2px solid #194339",
               color: "#194339",
-              fontSize: "0.87em",
+              fontSize: "16.5px",
               fontWeight: "700",
               textDecoration: "none",
               borderRadius: "999px",

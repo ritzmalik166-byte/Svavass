@@ -15,7 +15,7 @@ export default function Rera() {
       aria-label="RERA and project disclosure"
       style={{
         background: "#F7F2E8",
-        padding: "40px 0",
+        padding: "40px 0 41.6px",
         borderTop: "1px solid #E8E0CF",
         borderBottom: "1px solid #E8E0CF",
       }}
@@ -34,7 +34,8 @@ export default function Rera() {
           style={{
             margin: "0",
             fontFamily: "var(--font-heading), Georgia, serif",
-            fontSize: "1.35em",
+            fontSize: "23.5px",
+            lineHeight: "41px",
           }}
         >
           RERA &amp; Project Disclosure
@@ -45,23 +46,23 @@ export default function Rera() {
             margin: "0",
             display: "flex",
             flexWrap: "wrap",
-            gap: "10px 40px",
+            gap: "10px 76px",
           }}
         >
           {RERA_FACTS.map(([label, value]) => (
             <div key={label}>
               <dt
                 style={{
-                  fontSize: "0.7em",
+                  fontSize: "12.5px",
                   fontWeight: "700",
-                  letterSpacing: "0.14em",
+                  letterSpacing: "1.86px",
                   textTransform: "uppercase",
                   color: "#7A6232",
                 }}
               >
                 {label}
               </dt>
-              <dd style={{ margin: "4px 0 0", fontWeight: "700" }}>{value}</dd>
+              <dd style={{ margin: "3px 0 0", fontWeight: "700", fontSize: "17.5px", lineHeight: "30.4px" }}>{value}</dd>
             </div>
           ))}
         </dl>
@@ -74,12 +75,12 @@ export default function Rera() {
             display: "inline-flex",
             alignItems: "center",
             justifyContent: "center",
-            gap: "10px",
-            minHeight: "45px",
-            padding: "0 21px",
+            gap: "15.7px",
+            minHeight: "52px",
+            padding: "0 28px",
             border: "2px solid #194339",
             color: "#194339",
-            fontSize: "0.87em",
+            fontSize: "16.5px",
             fontWeight: "700",
             textDecoration: "none",
             borderRadius: "999px",

@@ -11,7 +11,7 @@ export default function Visit() {
           <div
             className="zoom"
             style={{
-              aspectRatio: "4 / 3",
+              aspectRatio: "670 / 504",
               borderRadius: "999px 999px 0 0",
               overflow: "hidden",
             }}
@@ -33,9 +33,9 @@ export default function Visit() {
           <p
             style={{
               margin: "0",
-              fontSize: "0.72em",
+              fontSize: "13px",
               fontWeight: "700",
-              letterSpacing: "0.16em",
+              letterSpacing: "2.19px",
               textTransform: "uppercase",
               color: "#7A6232",
             }}
@@ -47,7 +47,7 @@ export default function Visit() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
+              fontWeight: "600",
               fontSize: "clamp(2em, 3.4vw, 3.2em)",
               lineHeight: "1.06",
             }}
@@ -57,8 +57,9 @@ export default function Visit() {
           <p
             style={{
               margin: "18px 0 0",
-              maxWidth: "38em",
-              fontSize: "1em",
+              maxWidth: "493px",
+              fontSize: "17.5px",
+              lineHeight: "30.4px",
               color: "#3C4A45",
             }}
           >
@@ -78,7 +79,7 @@ export default function Visit() {
                 padding: "0 21px",
                 background: "#BB9A58",
                 color: "#231F20",
-                fontSize: "0.87em",
+                fontSize: "16.5px",
                 fontWeight: "700",
                 textDecoration: "none",
                 borderRadius: "999px",

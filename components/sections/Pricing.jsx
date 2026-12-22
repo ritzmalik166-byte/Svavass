@@ -24,7 +24,7 @@ export default function Pricing() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "400",
+              fontWeight: "600",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
             }}

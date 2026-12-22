@@ -22,7 +22,7 @@
 .hs-title {
   margin: 18px 0 0;
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2em, 3.2vw, 3em);
   line-height: 1.1;
 }
@@ -1299,7 +1299,7 @@
 .ft-title {
   margin: 16px 0 0;
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(2.2em, 3.9vw, 2.95em);
   line-height: 1.12;
   color: #fff;
@@ -1690,5 +1690,22 @@
   .gal-tabs button {
     flex: none;
     padding-inline: 16px;
+  }
+}
+
+/* ---------- Header bar (Figma 458:756): divider + text size control ---------- */
+@media (min-width: 1361px) {
+  .site-header .header-end {
+    gap: 24px;
+  }
+  .site-header .header-end .bar-text-size.hdr-ts {
+    display: flex !important;
+  }
+  .site-header .header-end::before {
+    content: "";
+    width: 1px;
+    height: 24px;
+    background: #e2d9c6;
+    order: -1;
   }
 }
