@@ -20,7 +20,7 @@
   background: #f7f2e8 url("/assets/pages/pattern-light.png") top left / 84px 56px;
 }
 .sp-pat-dark {
-  background: #194339 url("/assets/pages/pattern-dark.png") top left / 84px 56px;
+  background: #194339;
   color: #ffffff;
 }
 

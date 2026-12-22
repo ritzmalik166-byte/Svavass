@@ -134,7 +134,7 @@ export default function Header({ v }) {
           </a>
         </nav>
         <div className="header-end">
-          <TextSize v={v} className="bar-text-size hdr-ts" />
+          <TextSize v={v} className="bar-text-size" />
           <a
             className="btn-gold header-cta bar-cta"
             href="/contact#visit"

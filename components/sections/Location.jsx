@@ -25,7 +25,7 @@ export default function Location() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-body), sans-serif",
-              fontWeight: "600",
+              fontWeight: "500",
               fontSize: "clamp(28px, 2.5vw, 36px)",
               lineHeight: "46px",
               color: "#231F20",

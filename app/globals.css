@@ -69,6 +69,7 @@ a:hover {
   mask-repeat: repeat;
 }
 .pattern::before {
+  display: none;
   background: linear-gradient(
     180deg,
     rgba(60, 110, 96, 0.16) 0%,
@@ -1097,10 +1098,10 @@ html {
   color: #7a6232;
 }
 
-/* Section headings: bold, 36px, kept on one line where there is room */
+/* Section headings: medium (500), 36px, kept on one line where there is room */
 section:not(:where(#club, #amenities)) h2 {
   font-size: 36px !important;
-  font-weight: 700 !important;
+  font-weight: 500 !important;
   line-height: 1.2 !important;
 }
 

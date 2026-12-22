@@ -22,7 +22,7 @@
 .hs-title {
   margin: 18px 0 0;
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(2em, 3.2vw, 3em);
   line-height: 1.1;
 }
@@ -35,7 +35,7 @@
 #care h2 {
   margin: 16px 0 0;
   font-size: clamp(1.55em, 2.5vw, 1.9em);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   color: #231f20;
 }
@@ -334,7 +334,7 @@
 }
 .facilities-layout h2 {
   margin: 18px 0 0;
-  font: 600 clamp(1.6em, 2.6vw, 1.9em) / 1.27 var(--font-body), sans-serif;
+  font: 500 clamp(1.6em, 2.6vw, 1.9em) / 1.27 var(--font-body), sans-serif;
   text-wrap: wrap;
 }
 .facilities-intro {
@@ -1299,7 +1299,7 @@
 .ft-title {
   margin: 16px 0 0;
   font-family: var(--font-heading), Georgia, serif;
-  font-weight: 600;
+  font-weight: 500;
   font-size: clamp(2.2em, 3.9vw, 2.95em);
   line-height: 1.12;
   color: #fff;
@@ -1611,7 +1611,7 @@
 .gal-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px clamp(12px, 2vw, 28px);
+  gap: 14px;
   margin: clamp(32px, 4vw, 52px) 0 clamp(28px, 3.4vw, 48px);
 }
 .gal-tabs button {
@@ -1693,19 +1693,41 @@
   }
 }
 
-/* ---------- Header bar (Figma 458:756): divider + text size control ---------- */
-@media (min-width: 1361px) {
-  .site-header .header-end {
-    gap: 24px;
-  }
-  .site-header .header-end .bar-text-size.hdr-ts {
-    display: flex !important;
-  }
-  .site-header .header-end::before {
-    content: "";
-    width: 1px;
-    height: 24px;
-    background: #e2d9c6;
-    order: -1;
-  }
+
+/* FAQ "Still have a question?" card */
+.fq-help {
+  margin-top: 40px;
+  padding: 24px 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.fq-help h3 {
+  margin: 0;
+  font-size: 1.15em;
+  font-weight: 600;
+  color: #ffffff;
+}
+.fq-help p {
+  margin: 10px 0 0;
+  font-size: 0.85em;
+  line-height: 1.6;
+  color: #d6e2de;
+}
+.fq-help a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: #bb9a58;
+  color: #194339;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.fq-help a:hover {
+  background: #cdb27a;
 }

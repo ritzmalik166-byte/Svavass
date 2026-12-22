@@ -32,7 +32,7 @@ export default function Residences({ v }) {
               margin: "18px 0 0",
               maxWidth: "445px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "600",
+              fontWeight: "500",
               fontSize: "clamp(28px, 2.5vw, 36px)",
               lineHeight: "46px",
             }}

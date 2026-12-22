@@ -47,7 +47,7 @@ export default function Visit() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "600",
+              fontWeight: "500",
               fontSize: "clamp(2em, 3.4vw, 3.2em)",
               lineHeight: "1.06",
             }}

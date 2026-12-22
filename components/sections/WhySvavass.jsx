@@ -24,7 +24,7 @@ export default function WhySvavass() {
             style={{
               margin: "18px 0 0",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontWeight: "600",
+              fontWeight: "500",
               fontSize: "clamp(2em, 3.2vw, 3em)",
               lineHeight: "1.1",
             }}
