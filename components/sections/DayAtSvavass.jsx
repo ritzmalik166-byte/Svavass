@@ -143,7 +143,7 @@ export default function DayAtSvavass({ v }) {
             style={{
               margin: "20px 0 6px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontSize: "1.35em",
+              fontSize: "24px",
               fontWeight: "400",
               lineHeight: "1.2",
             }}
@@ -220,7 +220,7 @@ export default function DayAtSvavass({ v }) {
             style={{
               margin: "20px 0 6px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontSize: "1.35em",
+              fontSize: "24px",
               fontWeight: "400",
               lineHeight: "1.2",
             }}
@@ -295,7 +295,7 @@ export default function DayAtSvavass({ v }) {
             style={{
               margin: "20px 0 6px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontSize: "1.35em",
+              fontSize: "24px",
               fontWeight: "400",
               lineHeight: "1.2",
             }}
@@ -370,7 +370,7 @@ export default function DayAtSvavass({ v }) {
             style={{
               margin: "20px 0 6px",
               fontFamily: "var(--font-heading), Georgia, serif",
-              fontSize: "1.35em",
+              fontSize: "24px",
               fontWeight: "400",
               lineHeight: "1.2",
             }}
