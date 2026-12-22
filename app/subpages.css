@@ -1974,3 +1974,108 @@ fieldset.ct-field {
     padding: 32px 24px;
   }
 }
+
+/* ------------------------------------------------------------------
+   Match the homepage type scale on every inner page
+   (About, Contact, Gallery, Careers). Same sizes as the home
+   sections: eyebrow 0.72em, h1 hero 56px max, section h2 36px/600,
+   card titles 1.15–1.5em/600, body 0.85em, small labels 0.72em.
+   All in em so the header's text-size control scales them.
+   ------------------------------------------------------------------ */
+.sp .sp-eyebrow { font-size: 0.72em; letter-spacing: 0.16em; }
+
+.sp .sp-h1,
+.sp .sp-h1.is-xl,
+.sp .sp-photo-hero.has-overlay .sp-h1 {
+  font-size: clamp(2.2rem, 3.9vw, 56px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* Section headings, including h3s styled as h2 */
+.sp .sp-h2,
+.sp .sp-h2.is-lg,
+.sp .sp-h3,
+.sp .cr-h2 {
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Card / block titles */
+.sp .ab-approach h3,
+.sp .ct-ways h3,
+.sp .ct-steps h3,
+.sp .ct-map strong,
+.sp .ct-faq summary {
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.sp .ab-leaders h3,
+.sp .ct-office-card h2,
+.sp .cr-form-head h2 {
+  font-size: 1.4em !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+.sp .ab-promise p:last-child,
+.sp .ab-hero-promise,
+.sp .ab-dev-panel p {
+  font-size: 1.15em;
+}
+
+/* Body copy */
+.sp .sp-lead,
+.sp .sp-photo-hero .sp-lead,
+.sp .ct-hero .sp-lead,
+.sp .ab-approach p,
+.sp .ct-ways p,
+.sp .ct-steps p,
+.sp .ct-map p,
+.sp .ct-faq details p,
+.sp .gl-poster p,
+.sp .ab-leaders p:last-child,
+.sp .ab-companies li,
+.sp .ab-stats span:last-child,
+.sp .cr-form-head p,
+.sp .ct-input,
+.sp .ct-choice,
+.sp .dd-list li,
+.sp .gl-cap,
+.sp .gl-lightbox figcaption {
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+.sp .sp-note,
+.sp .ct-ways .go,
+.sp .gl-chip,
+.sp .cr-card li,
+.sp .ct-office-card dd,
+.sp .ab-rera-card dd {
+  font-size: 0.8em;
+}
+
+/* Small labels and meta text */
+.sp .ab-stats .pre,
+.sp .ab-approach .num,
+.sp .ab-rera-card dt,
+.sp .ct-ways .label,
+.sp .ct-field legend,
+.sp .ct-err,
+.sp .ct-legal,
+.sp .ct-office-card dt,
+.sp .ct-summary,
+.sp .ct-count,
+.sp .gl-disclaimer,
+.sp .gl-lightbox figcaption span,
+.sp .ab-leaders .role {
+  font-size: 0.72em;
+}
+
+@media (max-width: 640px) {
+  .sp .sp-h2,
+  .sp .sp-h2.is-lg,
+  .sp .sp-h3,
+  .sp .cr-h2 { font-size: 28px; }
+}

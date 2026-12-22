@@ -9,7 +9,6 @@ import DayAtSvavass from "./sections/DayAtSvavass";
 import Care from "./sections/Care";
 import Residences from "./sections/Residences";
 import Homes from "./sections/Homes";
-import Clubhouse from "./sections/Clubhouse";
 import Amenities from "./sections/Amenities";
 import Gardens from "./sections/Gardens";
 import Location from "./sections/Location";
@@ -1168,11 +1167,10 @@ export default class HomePage extends Component {
         <Header v={v} />
         <Hero v={v} />
         <Estate v={v} />
-        <DayAtSvavass v={v} />
         <Care v={v} />
         <Residences v={v} />
         <Homes v={v} />
-        <Clubhouse v={v} />
+        <DayAtSvavass v={v} />
         <Amenities />
         <Gardens v={v} />
         <Location />
