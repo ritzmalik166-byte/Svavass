@@ -258,9 +258,8 @@ export default function AboutPage() {
       <section className="sp-sec sp-pat-light" aria-labelledby="ab-dev">
         <div className="sp-wrap">
           <div className="sp-split ab-dev">
-            <div className="ab-dev-panel">
-              <img className="logo" src="/assets/pages/logo-dfpl-footer.png" alt="DFPL Group" />
-              <p>Since 2005</p>
+            <div className="ab-dev-panel ab-dev-photo">
+              <img src="/assets/pages/about-dfpl-sign.jpg" alt="The DFPL Group stone sign set in a landscaped garden" />
             </div>
             <div>
               <Eyebrow>Our foundation | DFPL Group</Eyebrow>

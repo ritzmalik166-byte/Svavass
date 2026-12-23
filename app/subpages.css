@@ -445,6 +445,18 @@
   font-size: 18px;
   color: #cdb27a;
 }
+.ab-dev-panel.ab-dev-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+}
+.ab-dev-panel.ab-dev-photo img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
 .ab-dev .sp-lead {
   max-width: none;
 }

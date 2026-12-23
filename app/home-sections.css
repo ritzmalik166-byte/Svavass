@@ -1298,8 +1298,9 @@
 }
 .ft-title {
   margin: 16px 0 0;
-  font-family: var(--font-heading), Georgia, serif;
-  font-weight: 600;
+  font-family: "Gohdtail", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   font-size: clamp(2.2em, 3.9vw, 2.95em);
   line-height: 1.12;
   color: #fff;
@@ -2148,4 +2149,40 @@
 .wl-badge img {
   width: 52px;
   height: 52px;
+}
+
+/* 404 page */
+.nf-hero {
+  min-height: clamp(560px, calc(100svh - 80px), 760px);
+  display: flex;
+  align-items: center;
+  text-align: center;
+}
+.nf-hero .sp-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.nf-code {
+  margin: 0;
+  font-family: "Gohdtail", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(6rem, 18vw, 220px);
+  line-height: 0.9;
+  color: #cdb27a;
+}
+.nf-hero .sp-h1 {
+  margin: 0;
+  font-family: "Gohdtail", Georgia, serif;
+  font-weight: 400;
+}
+.nf-hero .sp-lead {
+  margin: 0 auto;
+  max-width: 34em;
+  color: rgb(255 255 255 / 85%);
+}
+.nf-hero .sp-btns {
+  justify-content: center;
+  margin-top: 12px;
 }
