@@ -54,33 +54,6 @@ export default function Estate({ v }) {
             A walk, a swim, a moment in the gardens or an evening with friends.
             Different plans. One thoughtfully connected setting.
           </p>
-          <p
-            style={{
-              margin: "24px 0 0",
-              padding: "11px 0 10px",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              fontSize: "0.763em",
-              fontWeight: "600",
-              color: "#CDB27A",
-            }}
-          >
-            <svg
-              aria-hidden="true"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4 15.5a1.6 1.6 0 0 1 2.4-2.1L9 16" />
-            </svg>
-            Select a space to explore
-          </p>
           <ol style={{ listStyle: "none", margin: "0", padding: "0" }}>
             {v.places.map((p, i) => (
               <Fragment key={i}>
@@ -260,9 +233,6 @@ export default function Estate({ v }) {
             </strong>
             Thoughtfully planned to bring residences, wellness spaces,
             recreation and community experiences together.
-            <span style={{ display: "block", marginTop: "6px" }}>
-              Artist’s impression. Subject to change as per approved plans.
-            </span>
           </figcaption>
         </figure>
         <h3

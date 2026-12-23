@@ -2081,3 +2081,71 @@
     display: block;
   }
 }
+
+/* Homepage gallery: a single row of four, the rest on /gallery */
+.gal-grid.gal-row {
+  margin-top: 40px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+@media (max-width: 900px) {
+  .gal-grid.gal-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Footer: even, aligned columns */
+.ft-grid {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px clamp(32px, 5vw, 80px);
+}
+.ft-grid .ft-head,
+.ft-social .ft-head {
+  margin: 0;
+  font-size: 0.68em;
+  line-height: 1.4;
+}
+.ft-social {
+  margin-top: 32px;
+}
+.ft-cols {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 32px;
+}
+.ft-cols ul:first-child {
+  padding-right: 0;
+}
+.ft-contact {
+  gap: 20px;
+}
+.ft-contact > div:first-of-type {
+  margin-top: 0;
+}
+@media (max-width: 1100px) {
+  .ft-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .ft-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Wellness slider: original icon, no circle, larger */
+.wl-badge {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  background: none;
+  border-radius: 0;
+}
+.wl-badge img {
+  width: 52px;
+  height: 52px;
+}

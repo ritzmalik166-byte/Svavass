@@ -1128,3 +1128,9 @@ section:not(:where(#club, #amenities)) h2 {
     white-space: nowrap;
   }
 }
+
+/* ---------- Equal vertical spacing for every homepage section ---------- */
+.page > section:not(#top) {
+  padding-top: clamp(64px, 7vw, 96px) !important;
+  padding-bottom: clamp(64px, 7vw, 96px) !important;
+}

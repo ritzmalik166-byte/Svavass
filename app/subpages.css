@@ -1308,7 +1308,6 @@ fieldset.ct-field {
   }
   .sp-card:hover .ct-ico {
     scale: 1.08;
-    background: #10302a;
   }
   .ab-approach-ph img {
     transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -2078,4 +2077,121 @@ fieldset.ct-field {
   .sp .sp-h2.is-lg,
   .sp .sp-h3,
   .sp .cr-h2 { font-size: 28px; }
+}
+
+/* ---------- About: tighter story paragraphs ---------- */
+.ab-story .sp-lead + .sp-lead {
+  margin-top: 14px;
+}
+.ab-story .sp-lead {
+  margin-top: 14px;
+}
+
+/* ---------- About: Group at a glance (split layout) ---------- */
+.ab-glance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.ab-glance .ab-companies {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-top: 32px;
+}
+.ab-glance .ab-companies li {
+  width: 100%;
+  padding: 14px 0 14px 28px;
+  border: 0;
+  border-bottom: 1px solid rgba(205, 178, 122, 0.25);
+  border-radius: 0;
+  position: relative;
+}
+.ab-glance .ab-companies li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cdb27a;
+  transform: translateY(-50%);
+}
+.ab-glance .sp-btns {
+  margin-top: 32px;
+}
+.ab-glance .ab-stats-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+.ab-glance .ab-stats li {
+  padding: 36px 32px;
+  border: 1px solid rgba(205, 178, 122, 0.35);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+}
+.ab-glance .ab-stats li:nth-child(1),
+.ab-glance .ab-stats li:nth-child(4) {
+  background: rgba(205, 178, 122, 0.12);
+}
+.ab-glance .ab-stats li:hover {
+  border-color: #cdb27a;
+  transform: translateY(-4px);
+}
+.ab-glance .ab-stats strong {
+  color: #cdb27a;
+}
+@media (max-width: 900px) {
+  .ab-glance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 520px) {
+  .ab-glance .ab-stats-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact: smaller hero */
+.ct-hero {
+  padding-block: 72px 0;
+}
+.ct-hero .sp-crumb {
+  margin-bottom: 20px;
+}
+.ct-hero-grid > div:first-child {
+  padding-bottom: 56px;
+}
+@media (min-width: 901px) {
+  .ct-hero-grid .sp-arch {
+    aspect-ratio: 460 / 400;
+  }
+}
+/* Contact cards: bare, larger icon */
+.ct-ico,
+.sp-card:hover .ct-ico {
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  justify-content: flex-start;
+}
+.ct-ico img {
+  width: 48px;
+  height: 48px;
+}
+
+/* Contact page: no hover effects on cards or icons */
+.ct-ways.sp-card:hover,
+.ct-map.sp-card:hover,
+.ct-office-card.sp-card:hover {
+  translate: none;
+  box-shadow: 0 10px 30px rgba(15, 48, 41, 0.08);
+}
+.sp-card:hover .ct-ico {
+  scale: none;
 }

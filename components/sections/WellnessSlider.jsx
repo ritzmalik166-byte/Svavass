@@ -67,6 +67,7 @@ const SLIDES = [
 
 const pad = (n) => String(n).padStart(2, "0");
 
+
 export default function WellnessSlider() {
   const [i, setI] = useState(0);
   const track = useRef(null);
@@ -104,7 +105,7 @@ export default function WellnessSlider() {
           <div>
             <div className="wl-eyebrow">
               <span className="wl-badge">
-                <img src={`/assets/wellness/icon-${s.key}.png`} alt="" width="26" height="26" />
+                <img src={`/assets/icon-${s.key === "physio" ? "physiotherapy" : s.key}.png`} alt="" width="52" height="52" />
               </span>
               <p>{s.eyebrow}</p>
             </div>

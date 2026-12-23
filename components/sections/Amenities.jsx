@@ -74,7 +74,6 @@ const GROUPS = [
   ],
 ];
 
-const pad = (n) => String(n).padStart(2, "0");
 const Chevron = () => (
   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M9 6l6 6-6 6" />
@@ -129,10 +128,8 @@ export default function Amenities() {
                 className={"am-tab" + (k === on ? " is-on" : "")}
                 onClick={() => setOn(k)}
               >
-                <span className="am-num">{pad(k + 1)}</span>
                 <span className="am-text">
                   <span className="am-name">{t}</span>
-                  <span className="am-count">{list.length} amenities</span>
                 </span>
                 <Chevron />
               </button>
@@ -141,10 +138,8 @@ export default function Amenities() {
 
           <div className="am-panel" id="am-panel" role="tabpanel" aria-labelledby={"am-tab-" + on}>
             <div className="am-head">
-              <span className="am-badge">{pad(on + 1)}</span>
               <div>
                 <h3>{title}</h3>
-                <p>{items.length} planned amenities</p>
               </div>
             </div>
             <ul className="am-items" key={on}>
@@ -157,9 +152,6 @@ export default function Amenities() {
                 </li>
               ))}
             </ul>
-            <p className="am-note">
-              Planned amenities, shown for illustration. Final specifications as approved.
-            </p>
           </div>
         </div>
       </div>

@@ -56,11 +56,6 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <p className="sp-wrap gl-disclaimer">
-        Photographs and visuals are representative and for illustration only.
-        Plans, areas, proposed amenities and visuals are subject to applicable
-        approvals and final specifications.
-      </p>
     </SubPageShell>
   );
 }

@@ -48,8 +48,9 @@ export default function Hero({ v }) {
           display: "flex",
           flexDirection: "column",
           alignItems: "flex-start",
-          gap: "28px",
-          paddingTop: "clamp(64px, 7.8vw, 112px)",
+          justifyContent: "flex-end",
+          gap: "20px",
+          paddingBottom: "clamp(24px, 3vw, 40px)",
         }}
       >
         <div aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -57,7 +58,8 @@ export default function Hero({ v }) {
           <span
             style={{
               fontSize: "13px",
-              fontWeight: "700",
+              fontFamily: "'Gohdtail', Georgia, serif",
+              fontWeight: "400",
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color: "#CDB27A",
@@ -69,8 +71,9 @@ export default function Hero({ v }) {
         <h1
           style={{
             margin: "0",
-            fontWeight: "600",
-            fontSize: "clamp(2.2rem, 3.9vw, 56px)",
+            fontFamily: "'Gohdtail', Georgia, serif",
+            fontWeight: "400",
+            fontSize: "clamp(2.6rem, 4.6vw, 68px)",
             lineHeight: "1.1",
             textTransform: "capitalize",
             color: "#FFFFFF",
@@ -78,23 +81,6 @@ export default function Hero({ v }) {
         >
           Ab Zindagi Aur Bhi Apni
         </h1>
-        <a
-          className="btn-gold"
-          href="#visit"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            padding: "17px 30px",
-            background: "#BB9A58",
-            color: "#231F20",
-            fontSize: "16px",
-            fontWeight: "700",
-            textDecoration: "none",
-            borderRadius: "999px",
-          }}
-        >
-          Plan a private visit
-        </a>
       </div>
 
       <div
@@ -149,28 +135,6 @@ export default function Hero({ v }) {
           <span style={{ fontSize: "15px", fontWeight: "500", color: "rgba(255, 255, 255, 0.6)" }}>
             0{v.slides.length}
           </span>
-        </div>
-        <div className="hero-arrows" style={{ display: "flex", gap: "12px" }}>
-          <button
-            type="button"
-            aria-label="Previous scene"
-            onClick={v.prevSlide}
-            style={{ ...arrowBtn, background: "transparent", border: "1px solid rgba(255, 255, 255, 0.45)", color: "#FFFFFF" }}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            aria-label="Next scene"
-            onClick={v.nextSlide}
-            style={{ ...arrowBtn, background: "#BB9A58", border: "0", color: "#231F20" }}
-          >
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9 6l6 6-6 6" />
-            </svg>
-          </button>
         </div>
       </div>
     </section>

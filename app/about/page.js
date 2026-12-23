@@ -299,12 +299,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="sp-sec sp-pat-dark" aria-labelledby="ab-glance">
-        <div className="sp-wrap">
-          <Eyebrow light center>The Group at a glance</Eyebrow>
-          <h2 id="ab-glance" className="sp-h2 sp-center">
-            Different Businesses. A Shared Purpose.
-          </h2>
+      <section className="sp-sec sp-pat-dark ab-glance" aria-labelledby="ab-glance">
+        <div className="sp-wrap ab-glance-grid">
+          <div className="ab-glance-intro">
+            <Eyebrow light>The Group at a glance</Eyebrow>
+            <h2 id="ab-glance" className="sp-h2">
+              Different Businesses. A Shared Purpose.
+            </h2>
+            <ul className="ab-companies" aria-label="Group companies">
+              {COMPANIES.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+            <div className="sp-btns">
+              <a
+                className="sp-btn is-line-light btn-line-light"
+                href="https://www.dfplgroup.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Explore DFPL Group <Arrow light />
+              </a>
+            </div>
+          </div>
           <ul className="ab-stats ab-stats-4" aria-label="DFPL Group in numbers">
             {GLANCE.map(([v, l]) => (
               <li key={l}>
@@ -313,21 +330,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-          <ul className="ab-companies" aria-label="Group companies">
-            {COMPANIES.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
-          <div className="sp-btns sp-center ab-center-btns">
-            <a
-              className="sp-btn is-line-light btn-line-light"
-              href="https://www.dfplgroup.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Explore DFPL Group <Arrow light />
-            </a>
-          </div>
         </div>
       </section>
 
@@ -364,40 +366,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="sp-pat-light ab-rera" aria-label="Project disclosure">
-        <div className="sp-wrap">
-        <div className="ab-rera-card">
-          <div>
-            <p className="sp-eyebrow">Project disclosure</p>
-            <dl>
-              <dt>Registered Project</dt>
-              <dd>Senior Living</dd>
-            </dl>
-            <span className="divider" aria-hidden="true" />
-            <dl>
-              <dt>RERA No.</dt>
-              <dd>UPRERAPRJ151100/04/2026</dd>
-            </dl>
-            <span className="divider" aria-hidden="true" />
-            <dl>
-              <dt>Registered Promoter</dt>
-              <dd>CIPL Services Private Limited</dd>
-            </dl>
-            <span className="divider" aria-hidden="true" />
-            <dl>
-              <dt>RERA Proposed Completion</dt>
-              <dd>20 March 2028</dd>
-            </dl>
-          </div>
-          <a className="sp-btn is-line btn-line" href="https://www.up-rera.in/Projectsummary?IRSAHEB=D6PY3lyims8%3D&NPJ6RAme=EusSIsJ3LWlYWJ0PurBGfw%3D%3D&PaURJEMAN4=ZL9MNERkNdahd4b2pG%2FFpiFivl1nFcOC&UI0aPA1ISD=JwgseQAawlE%3D&hfFlag=l6PcCWcVUkHesJ6Vd+wf+Q%3D%3D" target="_blank" rel="noopener noreferrer">
-            View RERA Registration <Arrow />
-          </a>
-        </div>
-        </div>
-      </section>
-
       {/* 09. Closing invitation */}
-      <section className="sp-sec sp-pat-cream" aria-labelledby="ab-visit">
+      <section className="sp-sec sp-pat-light" aria-labelledby="ab-visit">
         <div className="sp-wrap sp-split sp-cta">
           <div>
             <Eyebrow>Ab Zindagi Aur Bhi Apni</Eyebrow>

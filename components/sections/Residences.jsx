@@ -132,9 +132,6 @@ export default function Residences({ v }) {
               <p className="res-card-desc">{cur.desc}</p>
             </div>
           </div>
-          <figcaption className="res-caption">
-            Illustrative interior; approved specifications prevail.
-          </figcaption>
         </figure>
       </div>
     </section>

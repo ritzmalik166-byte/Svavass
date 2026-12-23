@@ -551,7 +551,7 @@ export default class HomePage extends Component {
       [3.6, "Acres", "Residential community"],
       [100, "", "Planned residences"],
       [3, "", "G+4 towers"],
-      [68700, "Sq. Ft.", "Planned clubhouse", "Approx."],
+      [68700, "Sq. Ft.", "Planned clubhouse"],
     ];
     const sp = this.state.statsP;
     const stats = statDefs.map((d) => ({
