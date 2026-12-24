@@ -36,7 +36,7 @@ const FAQS = [
   ],
   [
     "What are the RERA registration details?",
-    "The project is registered as Senior Living under RERA No. UPRERAPRJ151100/04/2026. The registered promoter is CIPL Services Private Limited. The RERA-proposed completion date is 20 March 2028.",
+    "The project is registered as Senior Living under RERA No. UPRERAPRJ151100/04/2026. The registered promoter is CIPL Services Private Limited.",
   ],
 ];
 
