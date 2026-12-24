@@ -2350,3 +2350,11 @@ fieldset.ct-field {
 
 /* Keep the player and paddle in view in narrow frames */
 .gl-frame.is-focus-right img { object-position: 72% 50%; }
+
+/* Promise card: keep the tagline on one line */
+.sp .ab-promise { width: auto; max-width: none; }
+.sp .ab-promise p:last-child { font-size: 18px; white-space: nowrap; }
+@media (max-width: 480px) { .sp .ab-promise p:last-child { font-size: 16px; } }
+
+/* Promise card: shifted a little to the left */
+@media (min-width: 1201px) { .ab-promise { right: -110px; } }

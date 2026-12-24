@@ -173,9 +173,8 @@ export default function AboutPage() {
       {/* 04. Our identity */}
       <section className="sp-sec sp-pat-light" aria-labelledby="ab-identity">
         <div className="sp-wrap sp-split ab-dev">
-          <div className="ab-dev-panel">
-            <p className="ab-identity-mark">SVAVASS</p>
-            <p>Ab Zindagi Aur Bhi Apni</p>
+          <div className="ab-dev-panel ab-dev-photo">
+            <img src="/assets/pages/about-svavass-sign.jpg" alt="The SVAVASS stone entrance wall with its gold bird emblem, set in flowering gardens" />
           </div>
           <div>
             <Eyebrow>Our identity</Eyebrow>

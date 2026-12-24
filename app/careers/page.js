@@ -30,8 +30,8 @@ export default function CareersPage() {
             <span className="cr-paper" aria-hidden="true" />
             <div className="sp-ph cr-arch">
               <img
-                src="/assets/pages/careers-team.jpg"
-                alt="Paper-art illustration of the SVAVASS care and hospitality team in the estate gardens"
+                src="/assets/pages/careers-hero-gardens.jpg"
+                alt="A SVAVASS team member serving tea to a resident in the garden gazebo while others practise yoga on the lawn and a couple walks by the lotus pond"
               />
             </div>
             <div className="cr-card">

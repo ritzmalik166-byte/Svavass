@@ -118,6 +118,12 @@ export default function Footer() {
         <div className="ft-bottom">
           <div className="ft-legal">
             <p className="ft-copy">© 2026 DFPL Group. All rights reserved.</p>
+            <p className="ft-credit">
+              Developed by{" "}
+              <a href="https://ritzmediaworld.com" target="_blank" rel="noopener">
+                Ritz Media World
+              </a>
+            </p>
             <p className="ft-rera">
               <b>RERA</b>
               <span>

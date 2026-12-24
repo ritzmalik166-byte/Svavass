@@ -2292,3 +2292,8 @@
     gap: 16px;
   }
 }
+
+/* Footer credit */
+.ft-legal .ft-credit { margin-top: 4px; font-size: 0.66em; color: rgba(255, 255, 255, 0.6); }
+.ft-legal .ft-credit a { color: #cdb27a; text-decoration: underline; text-underline-offset: 2px; }
+.ft-legal .ft-credit a:hover { color: #ffffff; }
