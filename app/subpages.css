@@ -2358,3 +2358,21 @@ fieldset.ct-field {
 
 /* Promise card: shifted a little to the left */
 @media (min-width: 1201px) { .ab-promise { right: -110px; } }
+
+/* Contact page map: show the whole image, no zoom/parallax */
+.ct-map.has-img > img,
+.anim-on .ct-map.has-img[data-par] > img,
+.anim-on .ct-map.has-img[data-anim="img"][data-in] img {
+  scale: 1 !important;
+  translate: none !important;
+  animation: none !important;
+}
+
+/* Ways to Reach Us: two cards, centred under the heading */
+.sp-cards4.ct-ways-3 {
+  grid-template-columns: repeat(2, minmax(0, 405px));
+  justify-content: center;
+}
+@media (max-width: 900px) {
+  .sp-cards4.ct-ways-3 { grid-template-columns: minmax(0, 1fr); }
+}
