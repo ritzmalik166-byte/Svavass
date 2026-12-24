@@ -32,7 +32,14 @@ export default function Hero({ v }) {
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "0" }}>
         {v.slides.map((s, i) => (
           <Fragment key={i}>
-            <img className="slide-img" src={s.img} alt="" style={sx(s.imgStyle)} />
+            {s.mimg ? (
+              <picture>
+                <source media="(max-width: 700px)" srcSet={s.mimg} />
+                <img className="slide-img" src={s.img} alt="" style={sx(s.imgStyle)} />
+              </picture>
+            ) : (
+              <img className="slide-img" src={s.img} alt="" style={sx(s.imgStyle)} />
+            )}
           </Fragment>
         ))}
         <div className="hero-shade" style={{ position: "absolute", inset: "0", zIndex: "3" }} />

@@ -332,7 +332,8 @@ export default class HomePage extends Component {
         line: "Take the Longer Way Home.",
         img: "/assets/pages/hero-couple-garden.jpg",
         pos: "50% 30%",
-        mpos: "58% 30%",
+        mpos: "50% 25%",
+        mimg: "/assets/pages/hero-couple-garden-mobile.jpg",
         alt: "An older couple walking hand in hand through a landscaped garden",
       },
       {
@@ -350,7 +351,8 @@ export default class HomePage extends Component {
         line: "Your Kind of Feeling Good.",
         img: "/assets/pages/hero-wellness-yoga.jpg",
         pos: "50% 30%",
-        mpos: "76% 30%",
+        mpos: "50% 25%",
+        mimg: "/assets/pages/hero-wellness-yoga-mobile.jpg",
         alt: "A resident meditating cross-legged on the lawn among the gardens",
       },
       {
