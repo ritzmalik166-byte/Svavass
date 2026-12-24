@@ -54,10 +54,10 @@ export default function Estate({ v }) {
             A walk, a swim, a moment in the gardens or an evening with friends.
             Different plans. One thoughtfully connected setting.
           </p>
-          <ol style={{ listStyle: "none", margin: "0", padding: "0" }}>
+          <ol style={{ listStyle: "none", margin: "20px 0 0", padding: "0" }}>
             {v.places.map((p, i) => (
               <Fragment key={i}>
-                <li style={{ borderTop: "1px solid rgba(187, 154, 88, 0.3)" }}>
+                <li style={{ borderTop: i === 0 ? "none" : "1px solid rgba(187, 154, 88, 0.3)" }}>
                   <button
                     type="button"
                     aria-pressed={p.pressed}
