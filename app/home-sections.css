@@ -2044,28 +2044,60 @@
   .homes-dots {
     max-width: 420px !important;
   }
-  /* Amenities: category tabs as a 2-column grid instead of a clipped row */
+  /* Amenities: accordion. Each category opens its list right below it,
+     so there is no need to scroll down to a separate panel. */
   .am-tabs {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex !important;
+    flex-direction: column;
     gap: 10px;
     overflow: visible;
     margin: 0;
     padding: 0;
   }
+  .am-row {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    overflow: hidden;
+  }
   .am-tab {
     max-width: none;
     width: 100%;
+    border: 0 !important;
+    border-radius: 0;
+    padding: 16px 18px;
+    scroll-margin-top: 96px;
   }
-  /* Location: shorter map card */
+  .am-tab.is-on {
+    box-shadow: none;
+  }
+  .am-tab svg {
+    display: block !important;
+    opacity: 1;
+    transform: rotate(90deg);
+  }
+  .am-tab.is-on svg {
+    transform: rotate(-90deg);
+  }
+  .am-inline {
+    padding: 14px;
+  }
+  .am-inline .am-items {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .am-inline .am-items li {
+    padding: 10px 14px 10px 10px;
+  }
+  .am-panel {
+    display: none !important;
+  }
+  /* Location: the map card fits the image instead of a fixed height */
   .loc-map {
-    min-height: 260px !important;
+    min-height: 0 !important;
   }
 }
 @media (max-width: 520px) {
-  .am-tabs {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .homes-dots {
     max-width: 100% !important;
   }
@@ -2185,4 +2217,78 @@
 .nf-hero .sp-btns {
   justify-content: center;
   margin-top: 12px;
+}
+
+/* The location map is a reference image: show all of it, no zoom/parallax */
+.loc-map > img,
+.anim-on .loc-map[data-par] > img,
+.anim-on .loc-map[data-anim="img"][data-in] img {
+  scale: 1 !important;
+  translate: none !important;
+  animation: none !important;
+}
+.am-inline {
+  display: none;
+}
+@media (max-width: 900px) {
+  .am-inline {
+    display: block;
+  }
+}
+
+/* Footer on phones: full-width, evenly aligned blocks */
+@media (max-width: 640px) {
+  .ft-statement {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+  .ft-actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .ft-btn {
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+  }
+  .ft-grid {
+    margin-top: 40px;
+    padding-top: 36px;
+    gap: 0;
+  }
+  .ft-grid > * {
+    padding: 28px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .ft-grid > :first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .ft-logo {
+    width: 200px;
+  }
+  .ft-social {
+    margin-top: 24px;
+  }
+  .ft-social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: none;
+  }
+  .ft-social-links a {
+    justify-content: center;
+    min-height: 44px;
+  }
+  .ft-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+  .ft .ft-link {
+    font-size: 0.85em;
+  }
+  .ft-contact {
+    gap: 16px;
+  }
 }

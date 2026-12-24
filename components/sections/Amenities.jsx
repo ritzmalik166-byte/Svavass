@@ -88,7 +88,32 @@ const Leaf = () => (
 
 export default function Amenities() {
   const [on, setOn] = useState(0);
-  const [title, items] = GROUPS[on];
+  // On small screens the tabs work as an accordion; -1 means all closed.
+  const [title, items] = GROUPS[on < 0 ? 0 : on];
+
+  const pick = (k, e) => {
+    const mobile = window.matchMedia("(max-width: 900px)").matches;
+    if (!mobile) return setOn(k);
+    const next = k === on ? -1 : k;
+    setOn(next);
+    if (next >= 0) {
+      const btn = e.currentTarget;
+      requestAnimationFrame(() => btn.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
+  };
+
+  const list = (group, key) => (
+    <ul className="am-items" key={key}>
+      {group.map((a) => (
+        <li key={a}>
+          <span className="am-ico">
+            <Leaf />
+          </span>
+          <span>{a}</span>
+        </li>
+      ))}
+    </ul>
+  );
 
   return (
     <section
@@ -117,22 +142,25 @@ export default function Amenities() {
 
         <div className="am" style={{ gridColumn: "1 / -1" }}>
           <div className="am-tabs" role="tablist" aria-label="Amenity categories">
-            {GROUPS.map(([t, list], k) => (
+            {GROUPS.map(([t, group], k) => (
+              <div key={t} className="am-row">
               <button
-                key={t}
                 type="button"
                 role="tab"
                 id={"am-tab-" + k}
                 aria-selected={k === on}
+                aria-expanded={k === on}
                 aria-controls="am-panel"
                 className={"am-tab" + (k === on ? " is-on" : "")}
-                onClick={() => setOn(k)}
+                onClick={(e) => pick(k, e)}
               >
                 <span className="am-text">
                   <span className="am-name">{t}</span>
                 </span>
                 <Chevron />
               </button>
+              {k === on && <div className="am-inline">{list(group, "m" + k)}</div>}
+              </div>
             ))}
           </div>
 
@@ -142,16 +170,7 @@ export default function Amenities() {
                 <h3>{title}</h3>
               </div>
             </div>
-            <ul className="am-items" key={on}>
-              {items.map((a) => (
-                <li key={a}>
-                  <span className="am-ico">
-                    <Leaf />
-                  </span>
-                  <span>{a}</span>
-                </li>
-              ))}
-            </ul>
+            {list(items, on)}
           </div>
         </div>
       </div>

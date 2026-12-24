@@ -80,7 +80,7 @@ export default function Hero({ v }) {
             margin: "0",
             fontFamily: "'Gohdtail', Georgia, serif",
             fontWeight: "400",
-            fontSize: "clamp(2.6rem, 4.6vw, 68px)",
+            fontSize: "clamp(2rem, 3.6vw, 52px)",
             lineHeight: "1.1",
             textTransform: "capitalize",
             color: "#FFFFFF",
