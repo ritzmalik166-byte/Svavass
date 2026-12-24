@@ -9,7 +9,7 @@ const LINKS = [
   ["/contact", "Contact Us"],
 ];
 
-// Text size (Figma "Text Size Control"): accessibility badge, A−, the current
+// Text size (Figma "Text Size Control"): zoom badge, A−, the current
 // percentage (click to reset) and A+, stepping through HomePage's three sizes.
 const STEPS = [
   ["pressedA", "setA", "100%"],
@@ -31,7 +31,19 @@ function TextSize({ v, className }) {
     >
       <span className="text-size-label">Text size</span>
       <span className="ts-badge" aria-hidden="true">
-        <img src="/assets/ui/accessibility.svg" alt="" width="18" height="18" />
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#ffffff"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="10.5" cy="10.5" r="7" />
+          <path d="M15.8 15.8L21 21M10.5 7.5v6M7.5 10.5h6" />
+        </svg>
       </span>
       <button
         type="button"
