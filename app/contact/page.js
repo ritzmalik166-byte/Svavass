@@ -156,12 +156,15 @@ export default function ContactPage() {
         <div className="sp-wrap sp-split ct-loc">
           <div>
             <Eyebrow>Location</Eyebrow>
-            <h2 id="ct-loc" className="sp-h2" style={{ maxWidth: 330 }}>
-              Green Around You. The World Within Reach
+            <h2 id="ct-loc" className="sp-h2" style={{ maxWidth: 420 }}>
+              Close to What Matters.
+              <br />
+              Away from the Everyday Rush.
             </h2>
             <p className="sp-lead">
-              SVAVASS is planned at Village Meuri Khurd Kalan, Bisalpur Road,
-              Bareilly, Uttar Pradesh.
+              Located on Bisalpur Road, Bareilly, SVAVASS brings together
+              peaceful surroundings and convenient access to the city, so you
+              can enjoy life at your own pace.
             </p>
           </div>
           <div className="ct-map has-img">

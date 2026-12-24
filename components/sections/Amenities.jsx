@@ -131,7 +131,7 @@ export default function Amenities() {
             Amenities &amp; services
           </p>
           <h2>
-            Complete Amenities &amp; Services
+            Everything for Your Kind of Life
           </h2>
         </div>
         <p className="facilities-intro">

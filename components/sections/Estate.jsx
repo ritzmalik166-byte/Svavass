@@ -17,7 +17,7 @@ export default function Estate({ v }) {
           <p
             style={{
               margin: "0",
-              fontSize: "0.684em",
+              fontSize: "13px",
               fontWeight: "700",
               lineHeight: "1.68",
               letterSpacing: "0.168em",

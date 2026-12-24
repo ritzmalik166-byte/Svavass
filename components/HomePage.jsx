@@ -602,8 +602,8 @@ export default class HomePage extends Component {
       [1, 7, 55, "Grab Rails", "Support at practical touchpoints."],
       [
         2,
-        22,
-        78,
+        50,
+        60,
         "Wheelchair-Friendly Planning",
         "Community spaces considered for everyday movement.",
       ],

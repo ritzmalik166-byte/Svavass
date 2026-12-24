@@ -64,7 +64,7 @@ export default function Hero({ v }) {
           <span style={{ width: "36px", height: "1.5px", background: "#CDB27A" }} />
           <span
             style={{
-              fontSize: "13px",
+              fontSize: "16px",
               fontFamily: "'Gohdtail', Georgia, serif",
               fontWeight: "400",
               letterSpacing: "0.18em",

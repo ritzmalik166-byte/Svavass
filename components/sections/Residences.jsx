@@ -5,7 +5,7 @@ import { useState } from "react";
 /* Pin centres on the photo (Figma 620:346, 618 x 675), in % */
 const PINS = {
   1: [6.1, 55],
-  2: [23.1, 77.9],
+  2: [52, 48],
   3: [65, 45.9],
   4: [42.6, 92],
 };

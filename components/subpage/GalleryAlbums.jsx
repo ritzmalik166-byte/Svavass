@@ -140,9 +140,6 @@ export default function GalleryAlbums() {
           <section key={name} className="gl-album" aria-labelledby={id}>
             <div className="sp-split gl-album-head">
               <div>
-                <p className="sp-eyebrow">
-                  0{idx}&nbsp;&nbsp;·&nbsp;&nbsp;{photos.length} visuals
-                </p>
                 <h2 id={id} className="sp-h3">
                   {name}
                 </h2>

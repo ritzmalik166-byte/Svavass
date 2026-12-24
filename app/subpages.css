@@ -900,7 +900,9 @@ fieldset.ct-field {
   gap: 6px;
   max-width: none;
   margin: 0;
-  padding: 22px 28px 24px;
+  padding:  36px 28px 28px;
+  position: relative;
+  z-index: 1;
   line-height: 1.6;
   background: #f1ebdf;
   border-top: 1px solid #a5864a;
