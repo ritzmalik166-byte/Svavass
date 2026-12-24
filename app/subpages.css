@@ -2347,3 +2347,6 @@ fieldset.ct-field {
 .ab-leaders li.has-photo .role {
   margin-bottom: 12px;
 }
+
+/* Keep the player and paddle in view in narrow frames */
+.gl-frame.is-focus-right img { object-position: 72% 50%; }

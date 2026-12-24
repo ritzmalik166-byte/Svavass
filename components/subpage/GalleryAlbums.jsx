@@ -17,7 +17,7 @@ const ALBUMS = [
   ["Clubhouse", "Approximately 68,700 sq. ft. of places to swim, play, read and gather.", "is-three", [
     [P + "clubhouse-pool.jpg", "The clubhouse pool and jacuzzi at dusk", "There’s always another favourite.", ""],
     [P + "library.jpg", "A resident reading the newspaper in the club library", "Time well spent.", "is-arch-sm"],
-    [P + "pickleball.jpg", "A resident playing pickleball on the estate courts", "One more round.", ""],
+    [P + "pickleball.jpg", "A resident playing pickleball on the estate courts", "One more round.", "is-focus-right"],
   ]],
   ["Wellness", "Time for movement, rest and a little care, whenever you want it.", "is-wide-arch", [
     [P + "pranayama.jpg", "A resident practising pranayama on a garden deck", "Your kind of feeling good.", ""],
