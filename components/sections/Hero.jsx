@@ -50,7 +50,7 @@ export default function Hero({ v }) {
           alignItems: "flex-start",
           justifyContent: "flex-end",
           gap: "20px",
-          paddingBottom: "clamp(24px, 3vw, 40px)",
+          paddingBottom: "clamp(40px, 5vw, 72px)",
         }}
       >
         <div aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -83,60 +83,6 @@ export default function Hero({ v }) {
         </h1>
       </div>
 
-      <div
-        style={{
-          position: "relative",
-          zIndex: "1",
-          width: "100%",
-          paddingBottom: "20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "20px",
-        }}
-        className="wrap hero-ctrl"
-      >
-        <div className="hero-progress" style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          <span style={{ fontSize: "15px", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
-            {v.counter}
-          </span>
-          <div role="group" aria-label="Choose a scene" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            {v.slides.map((s, i) => {
-              const on = s.selected === "true";
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  aria-label={`Scene ${s.num}: ${s.tab}`}
-                  aria-pressed={s.selected}
-                  onClick={s.go}
-                  style={{
-                    padding: "10px 0",
-                    background: "none",
-                    border: "0",
-                    cursor: "pointer",
-                  }}
-                >
-                  <span
-                    className={"hero-bar" + (on ? " is-on" : "")}
-                    style={{
-                      display: "block",
-                      width: on ? "72px" : "40px",
-                      height: on ? "3px" : "2px",
-                      borderRadius: "2px",
-                      background: on ? "#BB9A58" : "rgba(255, 255, 255, 0.35)",
-                      transition: "width .4s ease, background .4s ease",
-                    }}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          <span style={{ fontSize: "15px", fontWeight: "500", color: "rgba(255, 255, 255, 0.6)" }}>
-            0{v.slides.length}
-          </span>
-        </div>
-      </div>
     </section>
   );
 }

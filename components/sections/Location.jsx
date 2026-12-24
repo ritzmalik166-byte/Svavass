@@ -84,61 +84,22 @@ export default function Location() {
         <div style={{ gridColumn: "7 / span 6" }}>
           <div
             className="loc-map"
-            role="img"
-            aria-label="SVAVASS, Bareilly Region, Uttar Pradesh"
             style={{
-              position: "relative",
-              minHeight: "405px",
               borderRadius: "40px 40px 0 0",
               overflow: "hidden",
-              background: "#F1EBDF",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "14px",
-              padding: "32px",
-              textAlign: "center",
               border: "1px solid #A5864A",
+              background: "#F1EBDF",
             }}
           >
-            <span
-              aria-hidden="true"
-              style={{
-                width: "64px",
-                height: "64px",
-                borderRadius: "50%",
-                background: "#194339",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              <svg
-                width="28"
-                height="28"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="#BB9A58"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </svg>
-            </span>
-            <p
-              style={{
-                margin: "0",
-                fontFamily: "var(--font-body), sans-serif",
-                fontSize: "21px",
-                lineHeight: "39.5px",
-                color: "#231F20",
-              }}
-            >
-              Bareilly Region, Uttar Pradesh
-            </p>
+            <img
+              src="/assets/bareilly-city-map.jpg"
+              alt="Bareilly city map showing the SVAVASS location on Bisalpur Road, Uttar Pradesh"
+              title="SVAVASS location, Bareilly"
+              width="1573"
+              height="1000"
+              loading="lazy"
+              style={{ display: "block", width: "100%", height: "auto" }}
+            />
           </div>
         </div>
       </div>

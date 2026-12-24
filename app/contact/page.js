@@ -164,12 +164,19 @@ export default function ContactPage() {
               Bareilly, Uttar Pradesh.
             </p>
           </div>
-          <div className="ct-map">
-            <span className="ct-ico">
-              <img src="/assets/pages/icon-map.svg" alt="" width="28" height="28" />
-            </span>
-            <strong>Project Address</strong>
-            <p>{PROJECT_ADDRESS}</p>
+          <div className="ct-map has-img">
+            <img
+              src="/assets/bareilly-city-map.jpg"
+              alt="Bareilly city map showing the SVAVASS location on Bisalpur Road, Uttar Pradesh"
+              title="SVAVASS location, Bareilly"
+              width="1573"
+              height="1000"
+              loading="lazy"
+            />
+            <p className="ct-map-addr">
+              <strong>Project Address</strong>
+              {PROJECT_ADDRESS}
+            </p>
           </div>
         </div>
       </section>

@@ -10,13 +10,24 @@ const FAQS = [
   ["Can family and friends visit?", "The planned estate includes guest accommodation and gathering spaces. Please contact the team to discuss family visits and applicable arrangements."],
   ["How can I request floor plans and pricing?", "Use the \u201cRequest Floor Plans & Pricing\u201d enquiry option. The team will contact you with the available approved residence information."],
   ["What are the RERA registration and completion details?", "The registered project name is Senior Living, with RERA No. UPRERAPRJ151100/04/2026. The RERA-proposed completion date is 20 March 2028; this should not be represented as a confirmed possession date."],
+  ["How is SVAVASS different from a traditional old-age home?", "SVAVASS is envisioned as an independent senior living community, offering private residences, thoughtfully planned amenities and opportunities for social interaction. The focus is on personal freedom, wellbeing and living life on your own terms."],
+  ["Can residents maintain their own daily routines and independence?", "Yes. SVAVASS is designed to encourage independent living, allowing residents to follow their preferred routines, pursue their interests and spend each day as they choose."],
+  ["Does SVAVASS offer both privacy and community living?", "Yes. Residents can enjoy the comfort and privacy of their own homes while having access to shared spaces for recreation, wellness and social interaction."],
+  ["Is SVAVASS suitable for seniors who prefer an active lifestyle?", "Yes. The community is planned with walking tracks, fitness facilities, yoga spaces, swimming and recreational amenities that encourage an active and engaging lifestyle."],
+  ["Are there opportunities to pursue hobbies and personal interests?", "Yes. SVAVASS includes proposed spaces for reading, music, art, indoor games and recreational activities, encouraging residents to explore their interests and discover new ones."],
+  ["What dining and everyday support services are planned at SVAVASS?", "SVAVASS includes a planned community restaurant and everyday convenience facilities. Details of service availability, inclusions and operating arrangements can be obtained from the project team."],
+  ["Are there additional charges for clubhouse facilities and services?", "Details regarding clubhouse access, included amenities, optional services and applicable charges will be shared by the project team as part of the approved offering."],
+  ["What opportunities are available for social interaction and community activities?", "SVAVASS is planned with gathering spaces, recreational facilities, dining areas and an amphitheatre, creating opportunities for residents to connect, celebrate and spend meaningful time together."],
+  ["Can residents personalise their homes according to their preferences?", "Residents can make their private residences feel personal through their furnishings and décor. Any changes to the original layout or specifications would be subject to the developer's applicable guidelines."],
+  ["What makes SVAVASS suitable for long-term senior living?", "SVAVASS brings together private residences, age-friendly design features, wellness amenities and planned support facilities to create an environment designed around comfort, independence and evolving lifestyle needs."],
 ];
 
 // Topic tabs group the existing questions (by index into FAQS).
 const TOPICS = [
-  ["About SVAVASS", [0, 1, 6]],
-  ["Homes & pricing", [2, 5]],
-  ["Living here", [3, 4]],
+  ["About SVAVASS", [0, 7, 1, 16, 6]],
+  ["Homes & pricing", [2, 5, 15, 13]],
+  ["Living here", [8, 9, 10, 11, 3, 4]],
+  ["Community & services", [14, 12]],
 ];
 
 export default function Questions() {
