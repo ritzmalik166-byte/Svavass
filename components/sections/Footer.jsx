@@ -97,12 +97,6 @@ export default function Footer() {
                 <a href="tel:+919004929926">+91 90049 29926</a>
               </p>
             </div>
-            <div>
-              <small>Email</small>
-              <p>
-                <a href="mailto:info@svavass.com">info@svavass.com</a>
-              </p>
-            </div>
           </div>
         </div>
 

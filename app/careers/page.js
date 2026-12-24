@@ -69,9 +69,6 @@ export default function CareersPage() {
               Tell us a little about your experience and the kind of opportunity
               you are looking for. We would love to hear from you.
             </p>
-            <p className="ct-legal cr-hr">
-              Prefer email? Write to <a href="mailto:hr@dfplgroup.com">hr@dfplgroup.com</a>.
-            </p>
           </div>
           <CareersForm />
         </div>

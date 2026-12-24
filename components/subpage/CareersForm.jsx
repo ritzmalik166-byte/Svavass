@@ -4,7 +4,6 @@ import { useState } from "react";
 import Dropdown from "./Dropdown";
 
 const AREAS = ["Wellbeing & Care", "Hospitality", "Operations", "Administration", "Other"];
-const HR_EMAIL = "hr@dfplgroup.com";
 const MAX_RESUME = 5 * 1024 * 1024;
 
 // Sends to /api/careers (routed to HR). Resolves only when delivery is confirmed.
@@ -182,8 +181,7 @@ export default function CareersForm() {
           Thank you for your interest in SVAVASS. Your application has been received.
         </p>
         <p className="ct-done ct-fail" role="alert" hidden={status !== "fail"}>
-          Sorry, we could not submit your application right now. Please try again, or email your resume to{" "}
-          <a href={`mailto:${HR_EMAIL}`}>{HR_EMAIL}</a>.
+          Sorry, we could not submit your application right now. Please try again in a little while.
         </p>
         <p className="ct-legal">
           We will use the details you share to review your application and contact you about relevant opportunities.

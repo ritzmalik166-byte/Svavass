@@ -30,10 +30,6 @@ export default function Contact() {
                 <span className="enq-dot" aria-hidden="true" />
                 <a href="tel:+919004929926">+91 90049 29926</a>
               </p>
-              <p>
-                <span className="enq-dot" aria-hidden="true" />
-                <a href="mailto:info@svavass.com">info@svavass.com</a>
-              </p>
             </div>
           </div>
           <div className="enq-form">
