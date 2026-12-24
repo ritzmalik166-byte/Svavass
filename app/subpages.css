@@ -2246,3 +2246,102 @@ fieldset.ct-field {
 .sp-card:hover .ct-ico {
   scale: none;
 }
+
+/* ---------- About: leader cards stacked, photo inside the founder's card ---------- */
+.ab-leaders {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1080px;
+  margin-inline: auto;
+}
+.ab-leaders li {
+  padding: 36px;
+}
+.ab-leaders li.has-photo {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+.ab-leader-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #1b1b1b;
+  aspect-ratio: 1 / 1;
+  max-width: 360px;
+}
+.ab-leader-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ab-leader-text p:last-child {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .ab-leaders li,
+  .ab-leaders li.has-photo {
+    padding: 24px 20px;
+  }
+  .ab-leaders li.has-photo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .ab-leader-photo {
+    max-width: none;
+  }
+}
+
+/* ---------- About: both leader cards side by side, photo on top ---------- */
+.ab-leaders {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1200px;
+  gap: 28px;
+  align-items: stretch;
+}
+.ab-leaders li.has-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 28px;
+}
+.ab-leaders .ab-leader-photo {
+  width: 100%;
+  max-width: 420px; /* stays below the 600px source, so no upscaling blur */
+  margin-inline: auto;
+}
+@media (max-width: 900px) {
+  .ab-leaders {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 640px;
+  }
+}
+
+/* ---------- About: full-bleed photo at the top of each leader card ---------- */
+.ab-leaders {
+  max-width: 1040px;
+}
+.ab-leaders li.has-photo {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+.ab-leaders li.has-photo .ab-leader-photo {
+  max-width: none;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* matches the 600x600 source: nothing is cropped */
+  border-radius: 0;
+}
+.ab-leaders li.has-photo .ab-leader-photo img {
+  object-fit: contain;
+}
+.ab-leaders li.has-photo .ab-leader-text {
+  padding: 24px 28px 28px;
+}
+.ab-leaders li.has-photo h3 {
+  margin-bottom: 4px;
+}
+.ab-leaders li.has-photo .role {
+  margin-bottom: 12px;
+}

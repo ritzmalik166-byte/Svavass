@@ -11,8 +11,8 @@ export const metadata = {
 export const PROJECT_ADDRESS =
   "Khasra Nos. 1263, 1264, 1266, 1267 and 1268, Village Meuri Khurd Kalan, Bisalpur Road, Bareilly, Uttar Pradesh.";
 const WAYS = [
-  ["DFPL Group Enquiries", "Call Us", ["+91 11 41982300"], "/assets/pages/icon-phone.svg", "Call Now", "tel:+911141982300"],
-  ["DFPL Group Enquiries", "Write to Us", ["contact@dfplgroup.com"], "/assets/pages/icon-mail.svg", "Send an Email", "mailto:contact@dfplgroup.com"],
+  ["Contact Us", "Call Us", ["+91 90049 29926"], "/assets/pages/icon-phone.svg", "Call Now", "tel:+919004929926"],
+  ["Contact Us", "Write to Us", ["info@svavass.com"], "/assets/pages/icon-mail.svg", "Send an Email", "mailto:info@svavass.com"],
   ["Site", "Project Address", [PROJECT_ADDRESS], "/assets/pages/icon-pin.svg", "View Location", "#location"],
 ];
 
@@ -25,7 +25,7 @@ const STEPS = [
 const FAQS = [
   [
     "How do I get a floor plan, price list or arrange a visit?",
-    "Use the enquiry form, call +91 11 41982300 or write to contact@dfplgroup.com. The team can share approved floor plans, availability, pricing and visit arrangements when released.",
+    "Use the enquiry form, call +91 90049 29926 or write to info@svavass.com. The team can share approved floor plans, availability, pricing and visit arrangements when released.",
   ],
   [
     "Can family come along on a visit?",
@@ -219,11 +219,11 @@ export default function ContactPage() {
             </dl>
             <dl>
               <dt>Phone</dt>
-              <dd><a href="tel:+911141982300">+91 11 41982300</a></dd>
+              <dd><a href="tel:+919004929926">+91 90049 29926</a></dd>
             </dl>
             <dl>
               <dt>Email</dt>
-              <dd><a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a></dd>
+              <dd><a href="mailto:info@svavass.com">info@svavass.com</a></dd>
             </dl>
           </div>
         </div>

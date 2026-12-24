@@ -24,15 +24,15 @@ export default function Contact() {
             </div>
             <div className="enq-contact">
               <p className="hs-eyebrow" style={{ color: "#CDB27A", marginBottom: "10px" }}>
-                DFPL Group Enquiries
+                Contact Us
               </p>
               <p>
                 <span className="enq-dot" aria-hidden="true" />
-                <a href="tel:+911141982300">+91 11 41982300</a>
+                <a href="tel:+919004929926">+91 90049 29926</a>
               </p>
               <p>
                 <span className="enq-dot" aria-hidden="true" />
-                <a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a>
+                <a href="mailto:info@svavass.com">info@svavass.com</a>
               </p>
             </div>
           </div>

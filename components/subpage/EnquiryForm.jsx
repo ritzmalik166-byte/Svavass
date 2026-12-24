@@ -286,8 +286,8 @@ export default function EnquiryForm() {
         {done}
       </p>
       <p className="ct-done ct-fail" role="alert" hidden={!failed}>
-        Sorry, we could not send your enquiry right now. Please try again, call +91 11 41982300 or write to{" "}
-        <a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a>.
+        Sorry, we could not send your enquiry right now. Please try again, call +91 90049 29926 or write to{" "}
+        <a href="mailto:info@svavass.com">info@svavass.com</a>.
       </p>
       <p className="ct-legal is-full">
         We will use the details you share to respond to your SVAVASS enquiry.

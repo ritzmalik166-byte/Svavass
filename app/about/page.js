@@ -38,11 +38,13 @@ const LEADERS = [
     "Mr. Naveen Khandelwal",
     "Founder & Chairman, DFPL Group",
     "Mr. Naveen Khandelwal is the Founder and Chairman of DFPL Group. Under his leadership, the Group has diversified across food processing, nutrition, warehousing and infrastructure development. His entrepreneurial vision has shaped the Group’s expansion into businesses that address evolving societal and economic needs. SVAVASS represents a new direction for this vision, bringing the Group’s established capabilities together with a focus on independent senior living, meaningful experiences and holistic wellbeing.",
+    "/assets/NM.jpg",
   ],
   [
     "Mrs. Sangeeta Khandelwal",
     "Co-promoter, DFPL Group",
     "An entrepreneur with experience in real estate, Mrs. Sangeeta Khandelwal is a co-promoter of DFPL Group. Her entrepreneurial background brings a complementary perspective to the Group’s business journey, particularly as it explores opportunities within the residential and wellbeing sectors. Through SVAVASS, this experience finds a new expression in the vision for a living environment centred on individuality, comfort and quality of life.",
+    "/assets/SM.jpg",
   ],
 ];
 
@@ -243,11 +245,25 @@ export default function AboutPage() {
             everyday life.
           </p>
           <ul className="ab-leaders">
-            {LEADERS.map(([name, role, bio]) => (
-              <li key={name} className="sp-card">
-                <h3>{name}</h3>
-                <p className="role">{role}</p>
-                <p>{bio}</p>
+            {LEADERS.map(([name, role, bio, photo]) => (
+              <li key={name} className={"sp-card" + (photo ? " has-photo" : "")}>
+                {photo && (
+                  <figure className="ab-leader-photo">
+                    <img
+                      src={photo}
+                      alt={`${name}, ${role}`}
+                      title={`${name}, ${role}`}
+                      width="600"
+                      height="600"
+                      loading="lazy"
+                    />
+                  </figure>
+                )}
+                <div className="ab-leader-text">
+                  <h3>{name}</h3>
+                  <p className="role">{role}</p>
+                  <p>{bio}</p>
+                </div>
               </li>
             ))}
           </ul>

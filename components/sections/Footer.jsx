@@ -92,15 +92,15 @@ export default function Footer() {
           <div className="ft-contact">
             <p className="ft-head">Contact</p>
             <div>
-              <small>DFPL Group Enquiries</small>
+              <small>Contact Us</small>
               <p>
-                <a href="tel:+911141982300">+91 11 41982300</a>
+                <a href="tel:+919004929926">+91 90049 29926</a>
               </p>
             </div>
             <div>
               <small>Email</small>
               <p>
-                <a href="mailto:contact@dfplgroup.com">contact@dfplgroup.com</a>
+                <a href="mailto:info@svavass.com">info@svavass.com</a>
               </p>
             </div>
           </div>
